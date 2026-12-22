@@ -1,0 +1,37 @@
+{
+  "started": "2026-12-21T15:36:58.840Z",
+  "status": "failed",
+  "steps": [
+    {
+      "name": "regression",
+      "exitCode": 0,
+      "ok": true
+    },
+    {
+      "name": "check",
+      "exitCode": 0,
+      "ok": true
+    },
+    {
+      "name": "wallet-check",
+      "exitCode": 0,
+      "ok": true
+    },
+    {
+      "name": "integration",
+      "exitCode": 0,
+      "ok": true
+    },
+    {
+      "name": "html-check",
+      "exitCode": 0,
+      "ok": true
+    },
+    {
+      "name": "install browser",
+      "exitCode": 1,
+      "ok": false
+    }
+  ],
+  "finished": "2026-12-21T15:37:02.152Z"
+}

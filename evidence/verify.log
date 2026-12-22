@@ -1,0 +1,86 @@
+Checking regression
+PASS 1 seed count => 8
+PASS 2 MISSING producer register => 400
+PASS 3 WRONG producer register => 400
+PASS 4 BIG producer register => 400
+PASS 5 ZERO producer register => 400
+PASS 6 NEG producer register => 400
+PASS 7 LAT producer register => 400
+PASS 8 LNG producer register => 400
+PASS 9 DATE producer register => 400
+PASS 10 FUTURE producer register => 400
+PASS 11 QA-01 producer register => 200
+PASS 12 QA-01 producer register => 400
+PASS 13 QA-01 producer initiateHandover => 400
+PASS 14 QA-01 carrier approveQuality => 400
+PASS 15 QA-01 inspector approveQuality => 200
+PASS 16 QA-01 producer initiateHandover => 200
+PASS 17 QA-01 retailer confirmHandover => 400
+PASS 18 QA-01 carrier confirmHandover => 400
+PASS 19 QA-01 carrier confirmHandover => 200
+PASS 20 QA-01 carrier initiateHandover => 400
+PASS 21 QA-01 carrier measure => 200
+PASS 22 QA-01 carrier initiateHandover => 400
+PASS 23 QA-01 carrier initiateHandover => 200
+PASS 24 QA-01 retailer sell => 400
+PASS 25 QA-01 retailer confirmHandover => 200
+PASS 26 QA-01 retailer sell => 400
+PASS 27 QA-01 retailer measure => 200
+PASS 28 QA-01 retailer sell => 200
+PASS 29 sold => 5
+PASS 30 QA-01 producer recallBatch => 200
+PASS 31 QA-01 retailer sell => 400
+PASS 32 DL-2605 inspector rejectQuality => 200
+PASS 33 DL-2605 inspector approveQuality => 400
+PASS 34 DL-2607 producer initiateHandover => 200
+PASS 35 DL-2607 inspector recallBatch => 200
+PASS 36 DL-2607 carrier confirmHandover => 400
+PASS 37 DL-2602 retailer measure => 200
+PASS 38 DL-2602 retailer sell => 400
+PASS 39 DL-2604 carrier measure => 200
+PASS 40 RH lock => 4
+PASS 41 temp lock => 4
+PASS 42 history no synthetic transaction hash => true
+PASS 43 origin mismatch => 400
+PASS 44 QR generated => true
+PASS 45 passport shell => 200
+PASS 46 recall persisted after restart => 6
+PASS 47 changed metadata => false
+PASS 48 recall preserved => Lỗi bao bì
+TOTAL 48 HTTP/demo assertions passed
+Checking check
+Demo API + QR OK
+Checking wallet-check
+PASS mock admin organization create, suspend, restore, assign, revoke and unauthorized role
+PASS mock wallet rejection (4001)
+PASS wallet, upload, roles, wrong network, handover and units (mock signer, contract and Kubo)
+(node:185) ExperimentalWarning: stripTypeScriptTypes is an experimental feature and might change at any time
+(Use `node --trace-warnings ...` to show where the warning was created)
+Checking integration
+PASS mock group suspension preserves registered wallets and historical roles
+PASS: API mapping, measurements, recall, tampering, IPFS failure, absent contract and network mismatch (mock RPC/IPFS)
+PASS simulated RPC outage returns HTTP 503
+(node:193) ExperimentalWarning: stripTypeScriptTypes is an experimental feature and might change at any time
+(Use `node --trace-warnings ...` to show where the warning was created)
+Checking html-check
+PASS offline HTML rendering in Node VM with DOM stubs: dashboard, registration, inspection, transport, retail, recalled, compromised, QR, unknown, reload
+Checking install browser
+node:internal/modules/cjs/loader:1580
+  throw err;
+  ^
+
+Error: Cannot find module '/workspace/scratch/b4c2ac6be943/AgriChain/node_modules/playwright/cli.js'
+    at Module._resolveFilename (node:internal/modules/cjs/loader:1576:15)
+    at wrapResolveFilename (node:internal/modules/cjs/loader:1118:27)
+    at defaultResolveImplForCJSLoading (node:internal/modules/cjs/loader:1142:10)
+    at resolveForCJSWithHooks (node:internal/modules/cjs/loader:1169:12)
+    at Module._load (node:internal/modules/cjs/loader:1343:5)
+    at wrapModuleLoad (node:internal/modules/cjs/loader:261:19)
+    at Module.executeUserEntryPoint [as runMain] (node:internal/modules/run_main:154:5)
+    at node:internal/main/run_main_module:33:47 {
+  code: 'MODULE_NOT_FOUND',
+  requireStack: []
+}
+
+Node.js v24.24.0
+install browser failed

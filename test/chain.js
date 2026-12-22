@@ -1,0 +1,100 @@
+const assert=require('node:assert/strict')
+const {ethers}=require('hardhat')
+describe('AgriChain',()=>{
+ let a,p,c,r,b,admin,other
+ const proof=[1000,1600000000,12000000,108000000,ethers.id("doc")],cid="bafy"+"a".repeat(52)
+ const h=ethers.id('sample'),k='DL-1'
+ beforeEach(async()=>{
+  ;[admin,p,c,r,a,other]=await ethers.getSigners()
+  b=await ethers.deployContract('AgriChain',[p.address,c.address,r.address,a.address])
+  b=b.connect(a)
+  await b.connect(p).register(k,h,cid,proof)
+ })
+ async function hand(from,to){
+  const code='secret-'+to.address;await b.connect(from).initiateHandover(k,to.address,ethers.id(code))
+  await assert.rejects(b.connect(to).confirmHandover(k,'wrong'))
+  await b.connect(to).confirmHandover(k,code)
+ }
+ it('rejects wrong role, duplicate, unapproved and rejected batches',async()=>{
+  await assert.rejects(b.connect(c).approveQuality(k,h))
+  await assert.rejects(b.connect(p).register(k,h,cid,proof))
+  await assert.rejects(b.approveQuality(k,ethers.id('modified')))
+  await assert.rejects(b.connect(p).initiateHandover(k,c.address,h))
+  await b.rejectQuality(k,'invalid')
+  await assert.rejects(b.approveQuality(k,h))
+ })
+ it('allows recall after sale',async()=>{
+  await b.approveQuality(k,h)
+  await hand(p,c)
+  await b.connect(c).measure(k,150,650,125)
+  await hand(c,r)
+  await assert.rejects(b.connect(r).sell(k))
+  await b.connect(r).measure(k,210,500,110)
+  await b.connect(r).sell(k)
+  await b.connect(p).recallBatch(k,'recall')
+  assert.equal((await b.get(k)).state,6n)
+ })
+ it('clears pending transfers',async()=>{
+  await b.approveQuality(k,h)
+  await b.connect(p).initiateHandover(k,c.address,h)
+  await b.connect(p).cancelHandover(k)
+  await assert.rejects(b.connect(c).confirmHandover(k,'sample'))
+  await assert.rejects(b.connect(p).initiateHandover(k,c.address,h))
+  await b.connect(p).initiateHandover(k,c.address,ethers.id('second'))
+  await b.recallBatch(k,'recall')
+  await assert.rejects(b.connect(c).confirmHandover(k,'sample'))
+ })
+ for(const values of [[149,650,125],[251,650,125],[200,651,125],[200,650,126]]){
+  it('locks '+values,async()=>{
+   await b.approveQuality(k,h)
+   await hand(p,c)
+   await assert.rejects(b.connect(c).initiateHandover(k,r.address,h))
+   await b.connect(c).measure(k,200,600,100)
+   await b.connect(c).initiateHandover(k,r.address,h)
+   await b.connect(c).measure(k,...values)
+   assert.equal((await b.get(k)).state,4n)
+   await assert.rejects(b.connect(r).confirmHandover(k,'sample'))
+   await assert.rejects(b.connect(c).initiateHandover(k,r.address,h))
+  })
+ }
+ it('separates admin and inspection; supports second carrier and suspension',async()=>{
+  await b.connect(admin).createOrg('B')
+  await assert.rejects(b.assign(other.address,3,'B'))
+  await b.connect(admin).assign(other.address,3,'B')
+  await assert.rejects(b.connect(admin).approveQuality(k,h))
+  await b.approveQuality(k,h)
+  await b.connect(p).initiateHandover(k,other.address,h)
+  await b.connect(admin).revoke(other.address)
+  await assert.rejects(b.connect(other).confirmHandover(k,'sample'))
+  await assert.rejects(b.connect(admin).assign(other.address,4,'C'))
+  await b.connect(admin).assign(other.address,3,'B')
+  await b.connect(other).confirmHandover(k,'sample')
+  await b.connect(other).measure(k,200,600,100)
+  await assert.rejects(b.connect(other).initiateHandover(k,r.address,h))
+  await assert.rejects(b.connect(admin).revoke(admin.address))
+ })
+ it('rejects invalid declarations',async()=>{
+  for(const [index,x] of [[0,0],[1,4000000000],[2,90000001],[3,-180000001],[4,ethers.ZeroHash]]){
+   const bad=proof.slice();bad[index]=x
+   await assert.rejects(b.connect(p).register('NEW',h,cid,bad))
+  }
+ })
+
+ it('suspends the group without restoring wallets revoked individually',async()=>{
+  const root=b.connect(admin)
+  await assert.rejects(b.createOrg('X'))
+  await assert.rejects(root.createOrg('Lab'))
+  await assert.rejects(root.setOrg('AgriChain',false))
+  await root.assign(other.address,3,'Transport 01')
+  await root.setOrg('Transport 01',false)
+  assert.equal(await b.role(c.address),0n)
+  assert.equal(await b.role(other.address),0n)
+  await b.approveQuality(k,h)
+  await assert.rejects(b.connect(p).initiateHandover(k,c.address,h))
+  await root.revoke(other.address)
+  await root.setOrg('Transport 01',true)
+  assert.equal(await b.role(c.address),3n)
+  assert.equal(await b.role(other.address),0n)
+  await hand(p,c)
+ })
+})

@@ -1,0 +1,116 @@
+﻿
+Version
+=======
+> solidity-coverage: v0.8.17
+
+Instrumenting for coverage...
+=============================
+
+> AgriChain.sol
+
+Compilation:
+============
+
+Compiled 1 Solidity file successfully (evm target: paris).
+
+Network Info
+============
+> HardhatEVM: v2.30.0
+> network:    hardhat
+
+      fuzz seed 20261222 runs 1
+
+
+  AgriChain extra
+    deployment
+      √ sets administrator, immutable constants and initial roles
+      √ rejects a zero address or duplicate wallet at deployment (88ms)
+    register
+      √ stores hash, CID, proof and emits History
+      √ only a producer can register (a refused)
+      √ only a producer can register (c refused)
+      √ only a producer can register (r refused)
+      √ only a producer can register (admin refused)
+      √ only a producer can register (other refused)
+      √ validates id, hash, CID and proof fields (88ms)
+      √ cannot overwrite an existing batch even after recall
+    quality gate
+      √ approve requires matching hash and Pending state
+      √ only inspector can approve/reject (p)
+      √ only inspector can approve/reject (c)
+      √ only inspector can approve/reject (r)
+      √ only inspector can approve/reject (admin)
+      √ only inspector can approve/reject (other)
+      √ reject needs a real reason and blocks circulation
+      √ unapproved batch cannot be handed over, measured or sold
+    two-step handover
+      √ producer may only hand to a carrier, carrier only to a retailer
+      √ only the current owner can initiate; no double pending handover
+      √ code must match, be at least 6 chars, and only the named recipient confirms
+      √ short code cannot be confirmed
+      √ a handover code can never be reused, even after cancel
+      √ cancel only by owner while pending
+      √ emits Destination and History events with actor
+      √ revoked recipient cannot confirm
+    storage conditions
+      √ values exactly at the limits are safe; one step over locks
+      √ rejects non-physical readings
+      √ only the holding carrier/retailer measures (p)
+      √ only the holding carrier/retailer measures (a)
+      √ only the holding carrier/retailer measures (r)
+      √ only the holding carrier/retailer measures (admin)
+      √ only the holding carrier/retailer measures (other)
+      √ compromised batch freezes: no measure, handover, confirm or sale, but recall still works
+      √ reading is recorded as History with the numbers
+      √ carrier needs a fresh reading for each custody leg
+    retail and recall
+      √ retailer must measure then sell; only the holder sells; cannot sell twice (89ms)
+      √ recall: only inspector or the producer of that batch, with a reason, once (68ms)
+      √ a different producer cannot recall someone elses batch
+      √ recalled batch stays frozen: nothing can move it (71ms)
+      √ recall clears a pending handover
+    membership and organizations
+      √ only the administrator manages organizations and roles (39ms)
+      √ organization names are validated and unique
+      √ setOrg needs a known org and a real change; AgriChain org is protected
+      √ assign cannot create admins, cannot target AgriChain org, cannot stack roles, zero address, unknown or disabled org
+      √ a revoked wallet can only regain its original role and organization
+      √ revoke needs an active non-admin wallet and emits Permission
+      √ revoked producer can no longer register
+      √ history and ownership survive permission changes (48ms)
+    tamper evidence
+      √ stored hash is immutable: no function overwrites metadataHash or cid (50ms)
+      √ approval of a modified document is impossible
+
+  AgriChain
+    √ rejects wrong role, duplicate, unapproved and rejected batches
+    √ allows recall after sale (82ms)
+    √ clears pending transfers (39ms)
+    √ locks 149,650,125 (48ms)
+    √ locks 251,650,125 (49ms)
+    √ locks 200,651,125 (53ms)
+    √ locks 200,650,126 (51ms)
+    √ separates admin and inspection; supports second carrier and suspension (40ms)
+    √ rejects invalid declarations
+    √ suspends the group without restoring wallets revoked individually (50ms)
+
+  AgriChain fuzz and properties
+    √ register accepts exactly the valid profiles (random boundary inputs) (530ms)
+    √ measure locks a batch exactly when a reading leaves the limits (1791ms)
+      random walk: 720 steps in 8 episodes, states reached: Pending, Approved, Rejected, Recalled
+    √ random walk: invariants hold after every step (terminal states, immutability, no outsider access) (13933ms)
+    √ events: addresses are indexed, filterable and still decode by name (39ms)
+
+
+  65 passing (22s)
+
+----------------|----------|----------|----------|----------|----------------|
+File            |  % Stmts | % Branch |  % Funcs |  % Lines |Uncovered Lines |
+----------------|----------|----------|----------|----------|----------------|
+ contracts\     |      100 |    95.38 |      100 |      100 |                |
+  AgriChain.sol |      100 |    95.38 |      100 |      100 |                |
+----------------|----------|----------|----------|----------|----------------|
+All files       |      100 |    95.38 |      100 |      100 |                |
+----------------|----------|----------|----------|----------|----------------|
+
+> Istanbul reports written to ./coverage/ and ./coverage.json

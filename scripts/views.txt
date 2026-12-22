@@ -1,0 +1,76 @@
+let directory={members:[],permissions:[]},page=1,partner='',days=0
+const members=type=>directory.members.filter(x=>x.active&&x.role===type)
+const selectPartner=type=>{
+ const options=web?members(type).map(x=>[x.address,x.org+' · '+x.address]):(type==='carrier'?['Xe Cao Nguyên','Xe Ban Mê']:['Quầy An','Quầy Mộc']).map(x=>[x,x])
+ return '<label>Đơn vị nhận<select required name="partner"><option value="">Chọn đối tác</option>'+options.map(([value,name])=>'<option value="'+esc(value)+'">'+esc(name)+'</option>').join('')+'</select></label>'
+}
+function admin(){
+ const active=directory.members.filter(x=>x.active&&x.role!=='admin')
+ return '<section><h2>Tổ chức và ví</h2><p>Quyền quản trị cố định. Ví bị thu hồi chỉ được cấp lại đúng tổ chức và vai trò cũ. Kiểm tra lô đang giữ trước khi tạm khóa ví.</p>'+
+ form('assign',field('org','Tổ chức','text','maxlength="36"')+field('wallet','Ví Ethereum','text','pattern="0x[a-fA-F0-9]{40}"')+'<label>Vai trò<select name="level">'+['inspector','producer','carrier','retailer'].map((v,i)=>'<option value="'+(i+1)+'">'+roles[v]+'</option>').join('')+'</select></label>')+
+ (active.length?form('revoke','<select required name="wallet"><option value="">Chọn ví tạm khóa</option>'+active.map(x=>'<option value="'+esc(x.address)+'">'+esc(x.org)+' · '+esc(x.address)+'</option>').join('')+'</select>',true):'')+
+ directory.members.map(x=>'<article>'+esc(x.org)+' · '+roles[x.role]+' · '+(x.active?'Hoạt động':'Đã khóa')+copy(x.address)+'</article>').join('')+'</section>'
+}
+const copy=value=>value?'<code>'+esc(value)+' <button type="button" class="copy" data-copy="'+esc(value)+'">Chép</button></code>':''
+function tx(x){
+ if(!web)return '<small>Demo · không có giao dịch blockchain</small>'
+ return '<small>'+esc(x.org)+' · Block '+esc(x.block)+' · Đã xác nhận</small>'+copy(x.actor)+copy(x.tx)+(web.chain===11155111?'<a class="back" href="https://sepolia.etherscan.io/tx/'+esc(x.tx)+'" target="_blank" rel="noopener">Etherscan ↗</a>':'')
+}
+function network(){
+ return web?'<section><b>'+web.network+' · Chain ID '+web.chain+' · Block '+esc(directory.block)+'</b>'+copy(web.address)+'</section>':''
+}
+function explorer(){
+ return network()+'<section><h1>Sổ giao dịch</h1><input id="txq" placeholder="Mã lô, ví hoặc transaction hash" aria-label="Tìm giao dịch"><div id="events"></div></section>'
+}
+const allEvents=items=>items.flatMap(b=>b.history.map(x=>({...x,key:b.id}))).sort((a,b)=>b.time-a.time)
+function historyView(){
+ const q=$('#txq').value.trim().toLowerCase()
+ const entries=[...allEvents(rows),...directory.permissions].sort((a,b)=>b.time-a.time).filter(x=>[x.tx,x.actor,x.key,x.note].join(' ').toLowerCase().includes(q))
+ $('#events').innerHTML=entries.map(x=>'<details><summary>'+esc(x.key||'Quản trị')+' · '+esc(actions[x.action])+' · '+new Date(x.time).toLocaleString('vi-VN')+'</summary>'+esc(x.note)+' '+esc(x.values?.join(' / '))+tx(x)+'</details>').join('')||'<p>Chưa có giao dịch phù hợp.</p>'
+}
+function bars(items){
+ const max=Math.max(1,...items.map(x=>x[1]))
+ return items.map(([k,n])=>'<div class="bar"><span>'+esc(k)+'</span><meter min="0" max="'+max+'" value="'+n+'"></meter><b>'+n+'</b></div>').join('')
+}
+function chart(b){
+ const readings=b.history.filter(x=>x.values).reverse()
+ if(!readings.length)return '<p>Chưa có dữ liệu đo.</p>'
+ return '<h3>Điều kiện theo thời gian</h3>'+readings.map(x=>'<article><small>'+new Date(x.time).toLocaleString('vi-VN')+' · '+roles[x.role]+'</small>'+bars([['Nhiệt (°C)',x.values[0]],['RH (%)',x.values[1]],['Ẩm hạt (%)',x.values[2]]])+'</article>').join('')
+}
+function analytics(items){
+ const stats=[['Tổng lô',items.length],['Chờ duyệt',1],['Đã duyệt',2],['Đang vận chuyển','carrier'],['Đã giao','retailer'],['Đã bán',5],['Từ chối',3],['Thu hồi',6],['Vi phạm',4]].map(([k,v],i)=>[k,!i?v:items.filter(b=>typeof v==='string'?b.state===2&&b.owner===v:b.state===v).length])
+ const dates={}
+ for(const b of items){const d=new Date(b.history.at(-1).time).toLocaleDateString('sv-SE',{timeZone:'Asia/Ho_Chi_Minh'});dates[d]=(dates[d]||0)+1}
+ const link=(key,name)=>'<a class="entry" href="/'+role+'?id='+key+'">'+esc(key)+' · '+esc(name)+'</a>'
+ return '<div class="stats">'+stats.map(([k,n])=>'<div><small>'+k+'</small><strong>'+n+'</strong></div>').join('')+'</div><div class="two"><section><h2>Phân bố trạng thái</h2>'+bars(stats.filter((_,i)=>i&&i!==3&&i!==4))+'<small>Đã duyệt gồm các lô đang vận chuyển hoặc đã giao, chưa bán.</small></section><section><h2>Đăng ký theo ngày</h2>'+(bars(Object.entries(dates).sort().slice(-7))||'Chưa có dữ liệu')+'</section><section><h2>Hoạt động gần đây</h2>'+allEvents(items).slice(0,5).map(x=>link(x.key,actions[x.action]+' · '+new Date(x.time).toLocaleDateString('vi-VN'))).join('')+'</section><section><h2>Trung tâm cảnh báo</h2>'+(items.filter(danger).slice(0,5).map(b=>link(b.id,status(b))).join('')||'Không có cảnh báo')+'</section></div>'
+}
+function bindExtras(b){
+ if($('#txq')){$('#txq').oninput=historyView;historyView()}
+ if($('#download'))$('#download').onclick=()=>{
+  const a=document.createElement('a'),svg=$('#qr svg')
+  a.href=svg?'data:image/svg+xml;charset=utf-8,'+encodeURIComponent(new XMLSerializer().serializeToString(svg)):$('#qr img').src
+  a.download=b.id+'.svg';a.click()
+ }
+ if($('#scan'))$('#scan').onclick=async()=>{
+  const video=$('video')
+  let stream
+  try{
+   const reader=new BarcodeDetector({formats:['qr_code']})
+   stream=await navigator.mediaDevices.getUserMedia({video:{facingMode:{ideal:'environment'}}})
+   video.hidden=false;video.srcObject=stream;await video.play()
+   const stop=()=>{stream.getTracks().forEach(t=>t.stop());video.hidden=true;$('#stop').hidden=true}
+   $('#stop').hidden=false;$('#stop').onclick=stop
+   window.addEventListener('pagehide',stop,{once:true})
+   while(!video.hidden){
+    const [hit]=await reader.detect(video)
+    if(hit){stop();const id=hit.rawValue.match(/\/verify\/([A-Z0-9-]{1,32})$/)?.[1];if(!id)throw Error('Mã QR không hợp lệ.');location.href='/verify/'+id;break}
+    await new Promise(ok=>setTimeout(ok,220))
+   }
+  }catch(e){stream?.getTracks().forEach(t=>t.stop());video.hidden=true;error(e)}
+ }
+ try{const note=sessionStorage.getItem('agri-result');if(note){sessionStorage.removeItem('agri-result');$('#msg').textContent=note;$('#msg').className='notice'}}catch{}
+}
+root.onclick=async e=>{
+ const val=e.target.dataset.copy
+ if(val)try{await navigator.clipboard.writeText(val);e.target.textContent='Đã chép'}catch{error(Error('Trình duyệt không cho chép. Hãy chọn chuỗi thủ công.'))}
+}

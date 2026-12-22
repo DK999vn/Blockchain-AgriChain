@@ -1,0 +1,5 @@
+npm warn Unknown env config "http-proxy". This will stop working in the next major version of npm. See `npm help npmrc` for supported config options.
+npm error code E403
+npm error 403 403 Forbidden - GET https://registry.npmjs.org/@nomicfoundation%2fhardhat-ethers
+npm error 403 In most cases, you or one of your dependencies are requesting a package version that is forbidden by your security policy, or on a server you do not have access to.
+npm error A complete log of this run can be found in: /tmp/agri-npm/_logs/2026-12-21T15_30_19_095Z-debug-0.log

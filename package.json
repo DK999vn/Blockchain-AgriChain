@@ -1,0 +1,54 @@
+{
+  "name": "agrichain",
+  "private": true,
+  "scripts": {
+    "demo": "node demo.cjs",
+    "dev": "next dev",
+    "build": "next build",
+    "start": "next start",
+    "test": "hardhat test",
+    "chain": "hardhat node",
+    "deploy": "hardhat run scripts/deploy.js --network localhost",
+    "local": "node scripts/local.cjs",
+    "smoke": "node scripts/smoke.cjs",
+    "browser": "node scripts/browser.mjs",
+    "qa": "node scripts/regression.mjs && node scripts/check.mjs && node scripts/wallet-check.mjs && node scripts/integration.mjs && node scripts/html-check.mjs",
+    "verify": "node scripts/verify.cjs",
+    "live": "node scripts/live-failures.cjs && node scripts/ui-e2e.mjs && node scripts/ui-lifecycle.mjs",
+    "metamask": "node scripts/metamask-e2e.mjs",
+    "security": "node scripts/security-check.mjs",
+    "a11y": "node scripts/a11y-check.mjs",
+    "rehearse-public": "node scripts/rehearse-public.mjs",
+    "public-check": "node scripts/public-check.mjs",
+    "persistence": "node scripts/persistence-check.cjs",
+    "gas": "npx hardhat run scripts/gas.cjs"
+  },
+  "overrides": {
+    "next": {
+      "postcss": "^8.5.35"
+    }
+  },
+  "dependencies": {
+    "ethers": "^6.15.0",
+    "next": "^15.5.10",
+    "qrcode.react": "^4.2.0",
+    "react": "^19.2.4",
+    "react-dom": "^19.2.4"
+  },
+  "devDependencies": {
+    "@nomicfoundation/hardhat-ethers": "^3.1.0",
+    "@types/node": "^22",
+    "@types/react": "^19",
+    "@types/react-dom": "^19",
+    "autoprefixer": "^10.4.21",
+    "axe-core": "^4.14.1",
+    "hardhat": "^2.27.0",
+    "kubo": "latest",
+    "playwright": "^1.51.0",
+    "postcss": "^8.5.3",
+    "solc": "0.8.24",
+    "solidity-coverage": "^0.8.17",
+    "tailwindcss": "^3.4.17",
+    "typescript": "^5.8.0"
+  }
+}

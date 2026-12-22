@@ -1,0 +1,141 @@
+{
+  "when": "2026-12-21T21:47:50.892Z",
+  "contract": "0x5FbDB2315678afecb367f032d93F642f64180aa3",
+  "results": [
+    {
+      "name": "carrier cannot register",
+      "ok": true,
+      "detail": "reverted InvalidTransition"
+    },
+    {
+      "name": "inspector cannot register",
+      "ok": true,
+      "detail": "reverted InvalidTransition"
+    },
+    {
+      "name": "zero weight rejected",
+      "ok": true,
+      "detail": "reverted InvalidProfile"
+    },
+    {
+      "name": "latitude out of range rejected",
+      "ok": true,
+      "detail": "reverted InvalidProfile"
+    },
+    {
+      "name": "lowercase batch id rejected",
+      "ok": true,
+      "detail": "reverted InvalidTransition"
+    },
+    {
+      "name": "duplicate batch id rejected",
+      "ok": true,
+      "detail": "reverted InvalidTransition"
+    },
+    {
+      "name": "producer cannot approve quality",
+      "ok": true,
+      "detail": "reverted InvalidTransition"
+    },
+    {
+      "name": "inspector approve with wrong hash rejected",
+      "ok": true,
+      "detail": "reverted InvalidTransition"
+    },
+    {
+      "name": "handover blocked before approval",
+      "ok": true,
+      "detail": "reverted InvalidTransition"
+    },
+    {
+      "name": "cannot approve twice (state order)",
+      "ok": true,
+      "detail": "reverted InvalidTransition"
+    },
+    {
+      "name": "retailer cannot sell batch it does not own",
+      "ok": true,
+      "detail": "reverted InvalidTransition"
+    },
+    {
+      "name": "producer cannot hand over straight to retailer",
+      "ok": true,
+      "detail": "reverted Unauthorized"
+    },
+    {
+      "name": "wrong confirmation code rejected",
+      "ok": true,
+      "detail": "reverted InvalidTransition"
+    },
+    {
+      "name": "non-recipient cannot confirm",
+      "ok": true,
+      "detail": "reverted InvalidTransition"
+    },
+    {
+      "name": "handover code cannot be reused",
+      "ok": true,
+      "detail": "reverted InvalidCode"
+    },
+    {
+      "name": "admin cannot approve quality",
+      "ok": true,
+      "detail": "reverted InvalidTransition"
+    },
+    {
+      "name": "non-admin cannot assign roles",
+      "ok": true,
+      "detail": "reverted Unauthorized"
+    },
+    {
+      "name": "tampered/mismatched metadata flagged by API",
+      "ok": true,
+      "detail": "issue=Hồ sơ hoặc khai báo không khớp"
+    },
+    {
+      "name": "cross-origin upload rejected (403)",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "invalid batch id rejected (400)",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "unknown batch returns empty list",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "invalid metadata rejected (422)",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "/verify/<id> served without wallet",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "unknown QR route renders (client shows not found)",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "IPFS unavailable: upload returns 503",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "IPFS unavailable: batch shown as unverified, no fake data",
+      "ok": true,
+      "detail": "issue=Không đọc được hồ sơ IPFS hợp lệ"
+    },
+    {
+      "name": "IPFS restored: same CID returned (content addressed)",
+      "ok": true,
+      "detail": ""
+    }
+  ]
+}

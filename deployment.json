@@ -1,0 +1,728 @@
+{
+  "address": "0x5FbDB2315678afecb367f032d93F642f64180aa3",
+  "chain": 31337,
+  "roles": [
+    "0x15d34AAf54267DB7D7c367839AAf71A00a2C6A65",
+    "0x70997970C51812dc3A010C7d01b50e0d17dc79C8",
+    "0x3C44CdDdB6a900fa2b585dd299e03d12FA4293BC",
+    "0x90F79bf6EB2c4f870365E785982E1f101E93b906",
+    "0xf39Fd6e51aad88F6F4ce6aB8827279cffFb92266"
+  ],
+  "startBlock": 1,
+  "abi": [
+    {
+      "type": "constructor",
+      "stateMutability": "undefined",
+      "payable": false,
+      "inputs": [
+        {
+          "type": "address",
+          "name": "p"
+        },
+        {
+          "type": "address",
+          "name": "c"
+        },
+        {
+          "type": "address",
+          "name": "r"
+        },
+        {
+          "type": "address",
+          "name": "inspector"
+        }
+      ]
+    },
+    {
+      "type": "error",
+      "name": "InspectionRequired",
+      "inputs": []
+    },
+    {
+      "type": "error",
+      "name": "InvalidCode",
+      "inputs": []
+    },
+    {
+      "type": "error",
+      "name": "InvalidProfile",
+      "inputs": []
+    },
+    {
+      "type": "error",
+      "name": "InvalidTransition",
+      "inputs": []
+    },
+    {
+      "type": "error",
+      "name": "Unauthorized",
+      "inputs": []
+    },
+    {
+      "type": "event",
+      "anonymous": false,
+      "name": "Destination",
+      "inputs": [
+        {
+          "type": "string",
+          "name": "id",
+          "indexed": false
+        },
+        {
+          "type": "address",
+          "name": "recipient",
+          "indexed": true
+        },
+        {
+          "type": "address",
+          "name": "actor",
+          "indexed": true
+        },
+        {
+          "type": "uint256",
+          "name": "time",
+          "indexed": false
+        }
+      ]
+    },
+    {
+      "type": "event",
+      "anonymous": false,
+      "name": "History",
+      "inputs": [
+        {
+          "type": "string",
+          "name": "id",
+          "indexed": false
+        },
+        {
+          "type": "string",
+          "name": "action",
+          "indexed": false
+        },
+        {
+          "type": "address",
+          "name": "actor",
+          "indexed": true
+        },
+        {
+          "type": "uint256",
+          "name": "time",
+          "indexed": false
+        },
+        {
+          "type": "string",
+          "name": "note",
+          "indexed": false
+        },
+        {
+          "type": "int16",
+          "name": "temp",
+          "indexed": false
+        },
+        {
+          "type": "uint16",
+          "name": "rh",
+          "indexed": false
+        },
+        {
+          "type": "uint16",
+          "name": "bean",
+          "indexed": false
+        }
+      ]
+    },
+    {
+      "type": "event",
+      "anonymous": false,
+      "name": "Organization",
+      "inputs": [
+        {
+          "type": "string",
+          "name": "org",
+          "indexed": false
+        },
+        {
+          "type": "bool",
+          "name": "enabled",
+          "indexed": false
+        },
+        {
+          "type": "address",
+          "name": "actor",
+          "indexed": true
+        },
+        {
+          "type": "uint256",
+          "name": "time",
+          "indexed": false
+        }
+      ]
+    },
+    {
+      "type": "event",
+      "anonymous": false,
+      "name": "Permission",
+      "inputs": [
+        {
+          "type": "address",
+          "name": "wallet",
+          "indexed": true
+        },
+        {
+          "type": "uint8",
+          "name": "assigned",
+          "indexed": false
+        },
+        {
+          "type": "string",
+          "name": "org",
+          "indexed": false
+        },
+        {
+          "type": "address",
+          "name": "actor",
+          "indexed": false
+        },
+        {
+          "type": "uint256",
+          "name": "time",
+          "indexed": false
+        }
+      ]
+    },
+    {
+      "type": "function",
+      "name": "MAX_BEAN",
+      "constant": true,
+      "stateMutability": "view",
+      "payable": false,
+      "inputs": [],
+      "outputs": [
+        {
+          "type": "uint16",
+          "name": ""
+        }
+      ]
+    },
+    {
+      "type": "function",
+      "name": "MAX_RH",
+      "constant": true,
+      "stateMutability": "view",
+      "payable": false,
+      "inputs": [],
+      "outputs": [
+        {
+          "type": "uint16",
+          "name": ""
+        }
+      ]
+    },
+    {
+      "type": "function",
+      "name": "MAX_TEMP",
+      "constant": true,
+      "stateMutability": "view",
+      "payable": false,
+      "inputs": [],
+      "outputs": [
+        {
+          "type": "int16",
+          "name": ""
+        }
+      ]
+    },
+    {
+      "type": "function",
+      "name": "MIN_TEMP",
+      "constant": true,
+      "stateMutability": "view",
+      "payable": false,
+      "inputs": [],
+      "outputs": [
+        {
+          "type": "int16",
+          "name": ""
+        }
+      ]
+    },
+    {
+      "type": "function",
+      "name": "administrator",
+      "constant": true,
+      "stateMutability": "view",
+      "payable": false,
+      "inputs": [],
+      "outputs": [
+        {
+          "type": "address",
+          "name": ""
+        }
+      ]
+    },
+    {
+      "type": "function",
+      "name": "approveQuality",
+      "constant": false,
+      "payable": false,
+      "inputs": [
+        {
+          "type": "string",
+          "name": "id"
+        },
+        {
+          "type": "bytes32",
+          "name": "checked"
+        }
+      ],
+      "outputs": []
+    },
+    {
+      "type": "function",
+      "name": "assign",
+      "constant": false,
+      "payable": false,
+      "inputs": [
+        {
+          "type": "address",
+          "name": "who"
+        },
+        {
+          "type": "uint8",
+          "name": "value"
+        },
+        {
+          "type": "string",
+          "name": "org"
+        }
+      ],
+      "outputs": []
+    },
+    {
+      "type": "function",
+      "name": "cancelHandover",
+      "constant": false,
+      "payable": false,
+      "inputs": [
+        {
+          "type": "string",
+          "name": "id"
+        }
+      ],
+      "outputs": []
+    },
+    {
+      "type": "function",
+      "name": "confirmHandover",
+      "constant": false,
+      "payable": false,
+      "inputs": [
+        {
+          "type": "string",
+          "name": "id"
+        },
+        {
+          "type": "string",
+          "name": "code"
+        }
+      ],
+      "outputs": []
+    },
+    {
+      "type": "function",
+      "name": "createOrg",
+      "constant": false,
+      "payable": false,
+      "inputs": [
+        {
+          "type": "string",
+          "name": "org"
+        }
+      ],
+      "outputs": []
+    },
+    {
+      "type": "function",
+      "name": "enabledOrg",
+      "constant": true,
+      "stateMutability": "view",
+      "payable": false,
+      "inputs": [
+        {
+          "type": "string",
+          "name": ""
+        }
+      ],
+      "outputs": [
+        {
+          "type": "bool",
+          "name": ""
+        }
+      ]
+    },
+    {
+      "type": "function",
+      "name": "get",
+      "constant": true,
+      "stateMutability": "view",
+      "payable": false,
+      "inputs": [
+        {
+          "type": "string",
+          "name": "id"
+        }
+      ],
+      "outputs": [
+        {
+          "type": "tuple",
+          "name": "",
+          "components": [
+            {
+              "type": "address",
+              "name": "producer"
+            },
+            {
+              "type": "address",
+              "name": "owner"
+            },
+            {
+              "type": "address",
+              "name": "recipient"
+            },
+            {
+              "type": "bytes32",
+              "name": "codeHash"
+            },
+            {
+              "type": "bytes32",
+              "name": "metadataHash"
+            },
+            {
+              "type": "string",
+              "name": "cid"
+            },
+            {
+              "type": "uint8",
+              "name": "state"
+            },
+            {
+              "type": "bool",
+              "name": "measured"
+            },
+            {
+              "type": "tuple",
+              "name": "proof",
+              "components": [
+                {
+                  "type": "uint64",
+                  "name": "grams"
+                },
+                {
+                  "type": "uint64",
+                  "name": "harvested"
+                },
+                {
+                  "type": "int32",
+                  "name": "lat"
+                },
+                {
+                  "type": "int32",
+                  "name": "lng"
+                },
+                {
+                  "type": "bytes32",
+                  "name": "document"
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "type": "function",
+      "name": "ids",
+      "constant": true,
+      "stateMutability": "view",
+      "payable": false,
+      "inputs": [
+        {
+          "type": "uint256",
+          "name": ""
+        }
+      ],
+      "outputs": [
+        {
+          "type": "string",
+          "name": ""
+        }
+      ]
+    },
+    {
+      "type": "function",
+      "name": "initiateHandover",
+      "constant": false,
+      "payable": false,
+      "inputs": [
+        {
+          "type": "string",
+          "name": "id"
+        },
+        {
+          "type": "address",
+          "name": "to"
+        },
+        {
+          "type": "bytes32",
+          "name": "secret"
+        }
+      ],
+      "outputs": []
+    },
+    {
+      "type": "function",
+      "name": "knownOrg",
+      "constant": true,
+      "stateMutability": "view",
+      "payable": false,
+      "inputs": [
+        {
+          "type": "string",
+          "name": ""
+        }
+      ],
+      "outputs": [
+        {
+          "type": "bool",
+          "name": ""
+        }
+      ]
+    },
+    {
+      "type": "function",
+      "name": "measure",
+      "constant": false,
+      "payable": false,
+      "inputs": [
+        {
+          "type": "string",
+          "name": "id"
+        },
+        {
+          "type": "int16",
+          "name": "t"
+        },
+        {
+          "type": "uint16",
+          "name": "h"
+        },
+        {
+          "type": "uint16",
+          "name": "m"
+        }
+      ],
+      "outputs": []
+    },
+    {
+      "type": "function",
+      "name": "organization",
+      "constant": true,
+      "stateMutability": "view",
+      "payable": false,
+      "inputs": [
+        {
+          "type": "address",
+          "name": ""
+        }
+      ],
+      "outputs": [
+        {
+          "type": "string",
+          "name": ""
+        }
+      ]
+    },
+    {
+      "type": "function",
+      "name": "originalRole",
+      "constant": true,
+      "stateMutability": "view",
+      "payable": false,
+      "inputs": [
+        {
+          "type": "address",
+          "name": ""
+        }
+      ],
+      "outputs": [
+        {
+          "type": "uint8",
+          "name": ""
+        }
+      ]
+    },
+    {
+      "type": "function",
+      "name": "recallBatch",
+      "constant": false,
+      "payable": false,
+      "inputs": [
+        {
+          "type": "string",
+          "name": "id"
+        },
+        {
+          "type": "string",
+          "name": "reason"
+        }
+      ],
+      "outputs": []
+    },
+    {
+      "type": "function",
+      "name": "register",
+      "constant": false,
+      "payable": false,
+      "inputs": [
+        {
+          "type": "string",
+          "name": "id"
+        },
+        {
+          "type": "bytes32",
+          "name": "digest"
+        },
+        {
+          "type": "string",
+          "name": "cid"
+        },
+        {
+          "type": "tuple",
+          "name": "info",
+          "components": [
+            {
+              "type": "uint64",
+              "name": "grams"
+            },
+            {
+              "type": "uint64",
+              "name": "harvested"
+            },
+            {
+              "type": "int32",
+              "name": "lat"
+            },
+            {
+              "type": "int32",
+              "name": "lng"
+            },
+            {
+              "type": "bytes32",
+              "name": "document"
+            }
+          ]
+        }
+      ],
+      "outputs": []
+    },
+    {
+      "type": "function",
+      "name": "rejectQuality",
+      "constant": false,
+      "payable": false,
+      "inputs": [
+        {
+          "type": "string",
+          "name": "id"
+        },
+        {
+          "type": "string",
+          "name": "reason"
+        }
+      ],
+      "outputs": []
+    },
+    {
+      "type": "function",
+      "name": "revoke",
+      "constant": false,
+      "payable": false,
+      "inputs": [
+        {
+          "type": "address",
+          "name": "who"
+        }
+      ],
+      "outputs": []
+    },
+    {
+      "type": "function",
+      "name": "role",
+      "constant": true,
+      "stateMutability": "view",
+      "payable": false,
+      "inputs": [
+        {
+          "type": "address",
+          "name": "wallet"
+        }
+      ],
+      "outputs": [
+        {
+          "type": "uint8",
+          "name": ""
+        }
+      ]
+    },
+    {
+      "type": "function",
+      "name": "sell",
+      "constant": false,
+      "payable": false,
+      "inputs": [
+        {
+          "type": "string",
+          "name": "id"
+        }
+      ],
+      "outputs": []
+    },
+    {
+      "type": "function",
+      "name": "setOrg",
+      "constant": false,
+      "payable": false,
+      "inputs": [
+        {
+          "type": "string",
+          "name": "org"
+        },
+        {
+          "type": "bool",
+          "name": "enabled"
+        }
+      ],
+      "outputs": []
+    },
+    {
+      "type": "function",
+      "name": "spent",
+      "constant": true,
+      "stateMutability": "view",
+      "payable": false,
+      "inputs": [
+        {
+          "type": "bytes32",
+          "name": ""
+        }
+      ],
+      "outputs": [
+        {
+          "type": "bool",
+          "name": ""
+        }
+      ]
+    }
+  ]
+}

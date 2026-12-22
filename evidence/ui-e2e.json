@@ -1,0 +1,56 @@
+{
+  "when": "2026-12-21T22:39:38.285Z",
+  "note": "test EIP-1193 shim on real Hardhat; not MetaMask",
+  "batch": "UI-MXXUXJET",
+  "tx": "0xd5e0d74cb315af82c481c7c62f43944f1af4c43cf0a2f95eebbef843334bcf6f",
+  "results": [
+    {
+      "name": "wrong network: wallet_addEthereumChain sent for Hardhat Local (31337)",
+      "detail": ""
+    },
+    {
+      "name": "connect shows address, role, balance, chain",
+      "detail": "Nông trại · 0x7099…79C8 · 9999.9827 ETH · chain 31337"
+    },
+    {
+      "name": "user rejection (4001) shown as \"Bạn đã từ chối giao dịch\"",
+      "detail": ""
+    },
+    {
+      "name": "rejected transaction left no batch on chain",
+      "detail": ""
+    },
+    {
+      "name": "confirmed with receipt (block, gas, hash)",
+      "detail": "Đã xác nhận · Block 253 · Gas 277222 · 0xd5e0d74cb315af82c481c7c62f43944f1af4c43cf0a2f95eebbef843334bcf6f"
+    },
+    {
+      "name": "receipt re-read from chain independently",
+      "detail": "status=1 block=253 gasUsed=277222"
+    },
+    {
+      "name": "batch readable via app API with real CID and hash match",
+      "detail": "bafkreieciu7n367ijxbi3i7kzgmxil2pxzbybtb5yndmp2v347cp2juqzq"
+    },
+    {
+      "name": "consumer opens /verify/UI-MXXUXJET with no wallet object",
+      "detail": ""
+    },
+    {
+      "name": "wrong role wallet rejected by UI role check",
+      "detail": ""
+    },
+    {
+      "name": "accountsChanged triggers reload",
+      "detail": ""
+    },
+    {
+      "name": "chainChanged triggers reload",
+      "detail": ""
+    },
+    {
+      "name": "disconnect revokes dapp permission (wallet_revokePermissions)",
+      "detail": ""
+    }
+  ]
+}

@@ -1,0 +1,30 @@
+# dependencies and build output
+node_modules/
+.next/
+out/
+artifacts/
+cache/
+coverage/
+coverage.json
+typechain-types/
+*.tsbuildinfo
+
+# secrets and local config
+.env
+.env.*
+!.env.example
+
+# runtime state and local tooling (never committed)
+.run/
+.runtime/
+.install-*/
+.tools/
+.pyenv/
+.metamask/
+.agri-ipfs/
+
+# packaging and local data
+*.zip
+demo-data.json
+batches-v2.json
+*.log.tmp

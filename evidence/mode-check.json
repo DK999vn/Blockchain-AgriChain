@@ -1,0 +1,37 @@
+{
+  "when": "2026-12-21T22:08:41.727Z",
+  "results": [
+    {
+      "name": "demo API serves seeded demo batches",
+      "detail": "8 rows"
+    },
+    {
+      "name": "demo data contains no transaction hashes (nothing pretends to be on-chain)",
+      "detail": ""
+    },
+    {
+      "name": "demo data contains no fake CIDs",
+      "detail": ""
+    },
+    {
+      "name": "demo UI is labelled Demo, has no wallet button and no Web3 object",
+      "detail": ""
+    },
+    {
+      "name": "demo passport states it is demo data without certificate value",
+      "detail": ""
+    },
+    {
+      "name": "web3 UI shows network, wallet button and Web3 object",
+      "detail": ""
+    },
+    {
+      "name": "every web3 history item carries a real transaction hash",
+      "detail": "47 batches"
+    },
+    {
+      "name": "no demo seed ids or sample text in Web3 build output",
+      "detail": "63 files scanned"
+    }
+  ]
+}

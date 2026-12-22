@@ -1,0 +1,57 @@
+{
+  "when": "2026-12-21T22:11:04.531Z",
+  "metamask": "13.61.1.0",
+  "account": "0x6dae0abd0db5e9c81996c463da4878a741c5e0cb",
+  "batch": "MM-MXXTWONV",
+  "tx": "0xa0b35582931f0b286431064ee56f1165b72cd5e4e0ccee50f86d09d439aa2d96",
+  "results": [
+    {
+      "name": "MetaMask 13.x installed and a new test wallet created (recovery phrase never touched)",
+      "detail": ""
+    },
+    {
+      "name": "app requested wallet_addEthereumChain; user approved it in MetaMask",
+      "detail": ""
+    },
+    {
+      "name": "MetaMask is on Hardhat Local (chainId 31337)",
+      "detail": ""
+    },
+    {
+      "name": "Connect Wallet shows role, address, balance, chain from real MetaMask",
+      "detail": "Chưa phân quyền · 0x6dAE…e0cb · 0.0000 ETH · chain 31337"
+    },
+    {
+      "name": "fresh MetaMask account funded and granted Producer by admin on chain",
+      "detail": "0x6dae0abd0db5e9c81996c463da4878a741c5e0cb"
+    },
+    {
+      "name": "transaction confirmed in MetaMask, UI shows block, gas and hash",
+      "detail": "Đã xác nhận · Block 240 · Gas 277222 · 0xa0b35582931f0b286431064ee56f1165b72cd5e4e0ccee50f86d09d439aa2d96"
+    },
+    {
+      "name": "receipt re-read from chain: signed by the MetaMask account, status 1",
+      "detail": "block 240 gasUsed 277222"
+    },
+    {
+      "name": "batch on chain belongs to the MetaMask account, IPFS CID and hash match",
+      "detail": "bafkreid4rp3k6dmd6anaxmb5h4nslpfys3mdyizhc7mdyjzlvelvosobh4"
+    },
+    {
+      "name": "Reject in MetaMask shown as \"Bạn đã từ chối giao dịch\"",
+      "detail": ""
+    },
+    {
+      "name": "rejected transaction left no batch on chain",
+      "detail": ""
+    },
+    {
+      "name": "producer wallet on the Inspector page is refused by the app",
+      "detail": ""
+    },
+    {
+      "name": "Disconnect revokes the site permission in MetaMask (eth_accounts is empty)",
+      "detail": ""
+    }
+  ]
+}

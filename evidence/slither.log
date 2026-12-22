@@ -1,0 +1,19 @@
+﻿Multiple frameworks detected: solc, Solc-json. Using solc (highest priority). Use --compile-force-framework to override.
+'solc --version' running
+'solc contracts\AgriChain.sol --combined-json abi,ast,bin,bin-runtime,srcmap,srcmap-runtime,userdoc,devdoc,hashes --allow-paths .,C:\PROJECT\BLOCKCHAIN\AgriChain\contracts' running
+slither : INFO:Detectors:
+At line:1 char:715
++ ... NG='utf-8'; slither contracts\AgriChain.sol *> evidence\slither.log;  ...
++                 ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+    + CategoryInfo          : NotSpecified: (INFO:Detectors::String) [], RemoteException
+    + FullyQualifiedErrorId : NativeCommandError
+ 
+Detector: timestamp
+AgriChain.register(string,bytes32,string,AgriChain.Proof) (contracts/AgriChain.sol#97-109) uses timestamp for 
+comparisons
+	Dangerous comparisons:
+	- info.grams == 0 || info.harvested == 0 || info.harvested > block.timestamp || info.lat < - LAT_LIMIT || info.lat > 
+LAT_LIMIT || info.lng < - LNG_LIMIT || info.lng > LNG_LIMIT || info.document == 0 || bytes(cid).length < 20 || 
+bytes(cid).length > 100 (contracts/AgriChain.sol#98)
+Reference: https://github.com/crytic/slither/wiki/Detector-Documentation#block-timestamp
+INFO:Slither:contracts\AgriChain.sol analyzed (1 contracts with 102 detectors), 1 result(s) found

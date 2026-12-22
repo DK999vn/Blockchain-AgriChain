@@ -1,0 +1,4505 @@
+﻿== clean-room from ZIP 12/22/2026 04:43:22
+Downloading portable Node 24 + npm from nodejs.org into this project only...
+setup-node exit 0
+v24.24.0
+
+added 622 packages in 42s
+node.exe : npm warn install-scripts 2 packages have install scripts not yet covered by allowScripts:
+At line:1 char:1
++ & "C:\PROJECT\BLOCKCHAIN\cleanroom\.runtime/node.exe" "C:\PROJECT\BLO ...
++ ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+    + CategoryInfo          : NotSpecified: (npm warn instal...y allowScripts::String) [], RemoteException
+    + FullyQualifiedErrorId : NativeCommandError
+ 
+npm warn install-scripts   keccak@3.0.4 (install: node-gyp-build || exit 0)
+npm warn install-scripts   kubo@0.43.2 (postinstall: node src/post-install.js)
+npm warn install-scripts
+npm warn install-scripts Run `npm install-scripts ls` to review, or `npm install-scripts approve <pkg>` to allow.
+npm ci exit 0
+Compiled 1 Solidity file successfully (evm target: paris).
+      fuzz seed 20261222 runs 1
+
+
+  AgriChain extra
+    deployment
+      √ sets administrator, immutable constants and initial roles
+      √ rejects a zero address or duplicate wallet at deployment
+    register
+      √ stores hash, CID, proof and emits History
+      √ only a producer can register (a refused)
+      √ only a producer can register (c refused)
+      √ only a producer can register (r refused)
+      √ only a producer can register (admin refused)
+      √ only a producer can register (other refused)
+      √ validates id, hash, CID and proof fields
+      √ cannot overwrite an existing batch even after recall
+    quality gate
+      √ approve requires matching hash and Pending state
+      √ only inspector can approve/reject (p)
+      √ only inspector can approve/reject (c)
+      √ only inspector can approve/reject (r)
+      √ only inspector can approve/reject (admin)
+      √ only inspector can approve/reject (other)
+      √ reject needs a real reason and blocks circulation
+      √ unapproved batch cannot be handed over, measured or sold
+    two-step handover
+      √ producer may only hand to a carrier, carrier only to a retailer
+      √ only the current owner can initiate; no double pending handover
+      √ code must match, be at least 6 chars, and only the named recipient confirms
+      √ short code cannot be confirmed
+      √ a handover code can never be reused, even after cancel
+      √ cancel only by owner while pending
+      √ emits Destination and History events with actor
+      √ revoked recipient cannot confirm
+    storage conditions
+      √ values exactly at the limits are safe; one step over locks
+      √ rejects non-physical readings
+      √ only the holding carrier/retailer measures (p)
+      √ only the holding carrier/retailer measures (a)
+      √ only the holding carrier/retailer measures (r)
+      √ only the holding carrier/retailer measures (admin)
+      √ only the holding carrier/retailer measures (other)
+      √ compromised batch freezes: no measure, handover, confirm or sale, but recall still works
+      √ reading is recorded as History with the numbers
+      √ carrier needs a fresh reading for each custody leg
+    retail and recall
+      √ retailer must measure then sell; only the holder sells; cannot sell twice
+      √ recall: only inspector or the producer of that batch, with a reason, once
+      √ a different producer cannot recall someone elses batch
+      √ recalled batch stays frozen: nothing can move it
+      √ recall clears a pending handover
+    membership and organizations
+      √ only the administrator manages organizations and roles
+      √ organization names are validated and unique
+      √ setOrg needs a known org and a real change; AgriChain org is protected
+      √ assign cannot create admins, cannot target AgriChain org, cannot stack roles, zero address, unknown or disabled org
+      √ a revoked wallet can only regain its original role and organization
+      √ revoke needs an active non-admin wallet and emits Permission
+      √ revoked producer can no longer register
+      √ history and ownership survive permission changes
+    tamper evidence
+      √ stored hash is immutable: no function overwrites metadataHash or cid
+      √ approval of a modified document is impossible
+
+  AgriChain
+    √ rejects wrong role, duplicate, unapproved and rejected batches
+    √ allows recall after sale
+    √ clears pending transfers
+    √ locks 149,650,125
+    √ locks 251,650,125
+    √ locks 200,651,125
+    √ locks 200,650,126
+    √ separates admin and inspection; supports second carrier and suspension
+    √ rejects invalid declarations
+    √ suspends the group without restoring wallets revoked individually
+
+  AgriChain fuzz and properties
+    √ register accepts exactly the valid profiles (random boundary inputs) (66ms)
+    √ measure locks a batch exactly when a reading leaves the limits (185ms)
+      random walk: 720 steps in 8 episodes, states reached: Pending, Approved, Rejected, Recalled
+    √ random walk: invariants hold after every step (terminal states, immutability, no outsider access) (1357ms)
+    √ events: addresses are indexed, filterable and still decode by name
+
+
+  65 passing (5s)
+
+hardhat test exit 0
+> C:\PROJECT\BLOCKCHAIN\cleanroom\node_modules\kubo\bin\ipfs.exe init --empty-repo
+generating ED25519 keypair...done
+peer identity: 12D3KooWP5WWzVtcqYn2myKsCxJ6pxouzZMJvZY8LkHo6qfh1797
+initializing IPFS node at C:\PROJECT\BLOCKCHAIN\cleanroom\.agri-ipfs
+> C:\PROJECT\BLOCKCHAIN\cleanroom\.runtime\node.exe C:\PROJECT\BLOCKCHAIN\cleanroom\node_modules\hardhat\internal\cli\cli.js test
+      fuzz seed 20261222 runs 1
+
+
+  AgriChain extra
+    deployment
+      √ sets administrator, immutable constants and initial roles
+      √ rejects a zero address or duplicate wallet at deployment
+    register
+      √ stores hash, CID, proof and emits History
+      √ only a producer can register (a refused)
+      √ only a producer can register (c refused)
+      √ only a producer can register (r refused)
+      √ only a producer can register (admin refused)
+      √ only a producer can register (other refused)
+      √ validates id, hash, CID and proof fields
+      √ cannot overwrite an existing batch even after recall
+    quality gate
+      √ approve requires matching hash and Pending state
+      √ only inspector can approve/reject (p)
+      √ only inspector can approve/reject (c)
+      √ only inspector can approve/reject (r)
+      √ only inspector can approve/reject (admin)
+      √ only inspector can approve/reject (other)
+      √ reject needs a real reason and blocks circulation
+      √ unapproved batch cannot be handed over, measured or sold
+    two-step handover
+      √ producer may only hand to a carrier, carrier only to a retailer
+      √ only the current owner can initiate; no double pending handover
+      √ code must match, be at least 6 chars, and only the named recipient confirms
+      √ short code cannot be confirmed
+      √ a handover code can never be reused, even after cancel
+      √ cancel only by owner while pending
+      √ emits Destination and History events with actor
+      √ revoked recipient cannot confirm
+    storage conditions
+      √ values exactly at the limits are safe; one step over locks
+      √ rejects non-physical readings
+      √ only the holding carrier/retailer measures (p)
+      √ only the holding carrier/retailer measures (a)
+      √ only the holding carrier/retailer measures (r)
+      √ only the holding carrier/retailer measures (admin)
+      √ only the holding carrier/retailer measures (other)
+      √ compromised batch freezes: no measure, handover, confirm or sale, but recall still works
+      √ reading is recorded as History with the numbers
+      √ carrier needs a fresh reading for each custody leg
+    retail and recall
+      √ retailer must measure then sell; only the holder sells; cannot sell twice
+      √ recall: only inspector or the producer of that batch, with a reason, once
+      √ a different producer cannot recall someone elses batch
+      √ recalled batch stays frozen: nothing can move it
+      √ recall clears a pending handover
+    membership and organizations
+      √ only the administrator manages organizations and roles
+      √ organization names are validated and unique
+      √ setOrg needs a known org and a real change; AgriChain org is protected
+      √ assign cannot create admins, cannot target AgriChain org, cannot stack roles, zero address, unknown or disabled org
+      √ a revoked wallet can only regain its original role and organization
+      √ revoke needs an active non-admin wallet and emits Permission
+      √ revoked producer can no longer register
+      √ history and ownership survive permission changes
+    tamper evidence
+      √ stored hash is immutable: no function overwrites metadataHash or cid
+      √ approval of a modified document is impossible
+
+  AgriChain
+    √ rejects wrong role, duplicate, unapproved and rejected batches
+    √ allows recall after sale
+    √ clears pending transfers
+    √ locks 149,650,125
+    √ locks 251,650,125
+    √ locks 200,651,125
+    √ locks 200,650,126
+    √ separates admin and inspection; supports second carrier and suspension
+    √ rejects invalid declarations
+    √ suspends the group without restoring wallets revoked individually
+
+  AgriChain fuzz and properties
+    √ register accepts exactly the valid profiles (random boundary inputs) (60ms)
+    √ measure locks a batch exactly when a reading leaves the limits (183ms)
+      random walk: 720 steps in 8 episodes, states reached: Pending, Approved, Rejected, Recalled
+    √ random walk: invariants hold after every step (terminal states, immutability, no outsider access) (1369ms)
+    √ events: addresses are indexed, filterable and still decode by name
+
+
+  65 passing (3s)
+
+Started HTTP and WebSocket JSON-RPC server at http://127.0.0.1:8545/
+
+Accounts
+========
+
+WARNING: These accounts, and their private keys, are publicly known.
+Any funds sent to them on Mainnet or any other live network WILL BE LOST.
+
+Account #0: 0xf39Fd6e51aad88F6F4ce6aB8827279cffFb92266 (10000 ETH)
+Private Key: 0xac0974bec39a17e36ba4a6b4d238ff944bacb478cbed5efcae784d7bf4f2ff80
+
+Account #1: 0x70997970C51812dc3A010C7d01b50e0d17dc79C8 (10000 ETH)
+Private Key: 0x59c6995e998f97a5a0044966f0945389dc9e86dae88c7a8412f4603b6b78690d
+
+Account #2: 0x3C44CdDdB6a900fa2b585dd299e03d12FA4293BC (10000 ETH)
+Private Key: 0x5de4111afa1a4b94908f83103eb1f1706367c2e68ca870fc3fb9a804cdab365a
+
+Account #3: 0x90F79bf6EB2c4f870365E785982E1f101E93b906 (10000 ETH)
+Private Key: 0x7c852118294e51e653712a81e05800f419141751be58f605c371e15141b007a6
+
+Account #4: 0x15d34AAf54267DB7D7c367839AAf71A00a2C6A65 (10000 ETH)
+Private Key: 0x47e179ec197488593b187f80a00eb0da91f1b9d0b13f8733639f19c30a34926a
+
+Account #5: 0x9965507D1a55bcC2695C58ba16FB37d819B0A4dc (10000 ETH)
+Private Key: 0x8b3a350cf5c34c9194ca85829a2df0ec3153be0318b5e2d3348e872092edffba
+
+Account #6: 0x976EA74026E726554dB657fA54763abd0C3a0aa9 (10000 ETH)
+Private Key: 0x92db14e403b83dfe3df233f83dfa3a0d7096f21ca9b0d6d6b8d88b2b4ec1564e
+
+Account #7: 0x14dC79964da2C08b23698B3D3cc7Ca32193d9955 (10000 ETH)
+Private Key: 0x4bbbf85ce3377467afe5d46f804f221813b2bb87f24d81f60f1fcdbf7cbf4356
+
+Account #8: 0x23618e81E3f5cdF7f54C3d65f7FBc0aBf5B21E8f (10000 ETH)
+Private Key: 0xdbda1821b80551c9d65939329250298aa3472ba22feea921c0cf5d620ea67b97
+
+Account #9: 0xa0Ee7A142d267C1f36714E4a8F75612F20a79720 (10000 ETH)
+Private Key: 0x2a871d0798f97d79848a013d4936a73bf4cc922c825d33c1cf7073dff6d409c6
+
+Account #10: 0xBcd4042DE499D14e55001CcbB24a551F3b954096 (10000 ETH)
+Private Key: 0xf214f2b2cd398c806f84e317254e0f0b801d0643303237d97a22a48e01628897
+
+Account #11: 0x71bE63f3384f5fb98995898A86B02Fb2426c5788 (10000 ETH)
+Private Key: 0x701b615bbdfb9de65240bc28bd21bbc0d996645a3dd57e7b12bc2bdf6f192c82
+
+Account #12: 0xFABB0ac9d68B0B445fB7357272Ff202C5651694a (10000 ETH)
+Private Key: 0xa267530f49f8280200edf313ee7af6b827f2a8bce2897751d06a843f644967b1
+
+Account #13: 0x1CBd3b2770909D4e10f157cABC84C7264073C9Ec (10000 ETH)
+Private Key: 0x47c99abed3324a2707c28affff1267e45918ec8c3f20b8aa892e8b065d2942dd
+
+Account #14: 0xdF3e18d64BC6A983f673Ab319CCaE4f1a57C7097 (10000 ETH)
+Private Key: 0xc526ee95bf44d8fc405a158bb884d9d1238d99f0612e9f33d006bb0789009aaa
+
+Account #15: 0xcd3B766CCDd6AE721141F452C550Ca635964ce71 (10000 ETH)
+Private Key: 0x8166f546bab6da521a8369cab06c5d2b9e46670292d85c875ee9ec20e84ffb61
+
+Account #16: 0x2546BcD3c84621e976D8185a91A922aE77ECEc30 (10000 ETH)
+Private Key: 0xea6c44ac03bff858b476bba40716402b03e41b8e97e276d1baec7c37d42484a0
+
+Account #17: 0xbDA5747bFD65F08deb54cb465eB87D40e51B197E (10000 ETH)
+Private Key: 0x689af8efa8c651a91ad287602527f3af2fe9f6501a7ac4b061667b5a93e037fd
+
+Account #18: 0xdD2FD4581271e230360230F9337D5c0430Bf44C0 (10000 ETH)
+Private Key: 0xde9be858da4a475276426320d5e9262ecfc3ba460bfac56360bfa6c4c28b4ee0
+
+Account #19: 0x8626f6940E2eb28930eFb4CeF49B2d1F2C9C1199 (10000 ETH)
+Private Key: 0xdf57089febbacf7ba0bc227dafbffa9fc08a93fdc68e1e42411a14efcf23656e
+
+WARNING: These accounts, and their private keys, are publicly known.
+Any funds sent to them on Mainnet or any other live network WILL BE LOST.
+
+[32meth_chainId[0m
+> C:\PROJECT\BLOCKCHAIN\cleanroom\.runtime\node.exe C:\PROJECT\BLOCKCHAIN\cleanroom\node_modules\hardhat\internal\cli\cli.js run scripts/deploy.js --network localhost
+[32meth_accounts[0m
+[32mhardhat_metadata[0m
+[32mhardhat_metadata (2)[0m
+[32mhardhat_metadata (3)[0m
+[32mhardhat_metadata (4)[0m
+[32mhardhat_metadata (5)[0m
+[32mhardhat_metadata (6)[0m
+[32mhardhat_metadata (7)[0m
+[32mhardhat_metadata (8)[0m
+[32mhardhat_metadata (9)[0m
+[32mhardhat_metadata (10)[0m
+[32mhardhat_metadata (11)[0m
+[32mhardhat_metadata (12)[0m
+[32mhardhat_metadata (13)[0m
+[32mhardhat_metadata (14)[0m
+[32mhardhat_metadata (15)[0m
+[32mhardhat_metadata (16)[0m
+[32mhardhat_metadata (17)[0m
+[32mhardhat_metadata (18)[0m
+[32mhardhat_metadata (19)[0m
+[32mhardhat_metadata (20)[0m
+[32meth_accounts[0m
+[32mhardhat_metadata[0m
+[32mhardhat_metadata (2)[0m
+[32mhardhat_metadata (3)[0m
+[32mhardhat_metadata (4)[0m
+[32mhardhat_metadata (5)[0m
+[32mhardhat_metadata (6)[0m
+[32mhardhat_metadata (7)[0m
+[32mhardhat_metadata (8)[0m
+[32mhardhat_metadata (9)[0m
+[32mhardhat_metadata (10)[0m
+[32mhardhat_metadata (11)[0m
+[32mhardhat_metadata (12)[0m
+[32mhardhat_metadata (13)[0m
+[32mhardhat_metadata (14)[0m
+[32mhardhat_metadata (15)[0m
+[32mhardhat_metadata (16)[0m
+[32mhardhat_metadata (17)[0m
+[32mhardhat_metadata (18)[0m
+[32mhardhat_metadata (19)[0m
+[32mhardhat_metadata (20)[0m
+[32meth_blockNumber[0m
+[32meth_getBlockByNumber[0m
+[32meth_feeHistory[0m
+[32meth_maxPriorityFeePerGas[0m
+[32meth_sendTransaction[0m
+  Contract deployment: AgriChain
+  Contract address:    0x5fbdb2315678afecb367f032d93f642f64180aa3
+  Transaction:         0x6da991e6e1f9eb9aa506ae3691ee9022726e8fa80456e69121289f393ae54e5a
+  From:                0xf39fd6e51aad88f6f4ce6ab8827279cfffb92266
+  Value:               0 ETH
+  Gas used:            3315073 of 16777216
+  Block #1:            0xef52465b343db5a690fc37a7198a16eb24599b2785b6fdcf603c9f9eef2cf195
+
+[32meth_getTransactionByHash[0m
+[32meth_getTransactionReceipt[0m
+[32meth_chainId[0m
+[32meth_getTransactionReceipt[0m
+0x5FbDB2315678afecb367f032d93F642f64180aa3
+> C:\PROJECT\BLOCKCHAIN\cleanroom\.runtime\node.exe C:\PROJECT\BLOCKCHAIN\cleanroom\node_modules\next\dist\bin\next build
+   ▲ Next.js 15.5.31
+
+   Creating an optimized production build ...
+ ✓ Compiled successfully in 3.8s
+   Linting and checking validity of types ...
+   Collecting page data ...
+   Generating static pages (0/4) ...
+   Generating static pages (1/4) 
+   Generating static pages (2/4) 
+   Generating static pages (3/4) 
+ ✓ Generating static pages (4/4)
+   Finalizing page optimization ...
+   Collecting build traces ...
+
+Route (app)                                 Size  First Load JS
+┌ ○ /_not-found                            993 B         104 kB
+├ ƒ /[[...path]]                          112 kB         215 kB
+├ ƒ /api/batches                           130 B         103 kB
+├ ƒ /api/documents                         130 B         103 kB
+└ ƒ /wallet-config.json                    130 B         103 kB
++ First Load JS shared by all             103 kB
+  ├ chunks/255-7494a9ede854e6b1.js       46.6 kB
+  ├ chunks/4bd1b696-c023c6e3521b1417.js  54.2 kB
+  └ other shared chunks (total)          1.96 kB
+
+
+○  (Static)   prerendered as static content
+ƒ  (Dynamic)  server-rendered on demand
+
+   ▲ Next.js 15.5.31
+   - Local:        http://127.0.0.1:3300
+   - Network:      http://127.0.0.1:3300
+
+ ✓ Starting...
+ ✓ Ready in 240ms
+> C:\PROJECT\BLOCKCHAIN\cleanroom\.runtime\node.exe scripts/smoke.cjs
+[32meth_chainId[0m
+[32meth_chainId (2)[0m
+[32meth_accounts[0m
+[32meth_accounts (2)[0m
+[32meth_accounts (3)[0m
+[32meth_accounts (4)[0m
+[32meth_accounts (5)[0m
+[32meth_accounts (6)[0m
+[32meth_blockNumber[0m
+[32meth_estimateGas[0m
+[32meth_sendTransaction[0m
+  Contract call:       AgriChain#createOrg
+  Transaction:         0xfd369ad6e170f1e03139f50d8f9b6e46944f8c019b12f1b6b9a6fc1dbd2f9293
+  From:                0xf39fd6e51aad88f6f4ce6ab8827279cfffb92266
+  To:                  0x5fbdb2315678afecb367f032d93f642f64180aa3
+  Value:               0 ETH
+  Gas used:            70782 of 70782
+  Block #2:            0x0fe6345ddf94ca35cd7985873002fbc31be2ea6aa6f8a25efacb0ae96d238788
+
+[32meth_chainId[0m
+[32meth_getTransactionByHash[0m
+[32meth_chainId[0m
+[32meth_getTransactionReceipt[0m
+[32meth_chainId[0m
+[32meth_getTransactionReceipt[0m
+[32meth_blockNumber[0m
+[32meth_estimateGas[0m
+[32meth_sendTransaction[0m
+  Contract call:       AgriChain#assign
+  Transaction:         0x475efed6a4f1c4d44702c149f4e19a56ff3b19d4f4894980b9d856a81faf669e
+  From:                0xf39fd6e51aad88f6f4ce6ab8827279cfffb92266
+  To:                  0x5fbdb2315678afecb367f032d93f642f64180aa3
+  Value:               0 ETH
+  Gas used:            96678 of 96678
+  Block #3:            0xba36850f8476e2988b48e23d55dde80216778445b607e13b7051ee7973be067f
+
+[32meth_chainId[0m
+[32meth_getTransactionByHash[0m
+[32meth_chainId[0m
+[32meth_getTransactionReceipt[0m
+[32meth_chainId[0m
+[32meth_getTransactionReceipt[0m
+[32meth_call[0m
+  Contract call:       AgriChain#role
+  From:                0xf39fd6e51aad88f6f4ce6ab8827279cfffb92266
+  To:                  0x5fbdb2315678afecb367f032d93f642f64180aa3
+
+[32meth_chainId[0m
+[32meth_blockNumber[0m
+[32meth_estimateGas[0m
+[32meth_sendTransaction[0m
+  Contract call:       AgriChain#setOrg
+  Transaction:         0x5fedaf69e9b2d52dbc46737fa1a5ef548546911e5ddba7c404c0d65d8de05f07
+  From:                0xf39fd6e51aad88f6f4ce6ab8827279cfffb92266
+  To:                  0x5fbdb2315678afecb367f032d93f642f64180aa3
+  Value:               0 ETH
+  Gas used:            28334 of 33204
+  Block #4:            0xf5d9121e32069cd75111ba61015f0c69ce94c99ff76dc09ca93470bd039df6d0
+
+[32meth_chainId[0m
+[32meth_getTransactionByHash[0m
+[32meth_chainId[0m
+[32meth_getTransactionReceipt[0m
+[32meth_chainId[0m
+[32meth_getTransactionReceipt[0m
+[32meth_call[0m
+  Contract call:       AgriChain#role
+  From:                0xf39fd6e51aad88f6f4ce6ab8827279cfffb92266
+  To:                  0x5fbdb2315678afecb367f032d93f642f64180aa3
+
+[32meth_chainId[0m
+[32meth_blockNumber[0m
+[32meth_estimateGas[0m
+[32meth_sendTransaction[0m
+  Contract call:       AgriChain#setOrg
+  Transaction:         0xf7ac291e0305878fd9f224efc38e83d26cbbe5338a68722254a9113983eb8b9f
+  From:                0xf39fd6e51aad88f6f4ce6ab8827279cfffb92266
+  To:                  0x5fbdb2315678afecb367f032d93f642f64180aa3
+  Value:               0 ETH
+  Gas used:            50246 of 50246
+  Block #5:            0x61e20de35c27f8c65fc80d210f75dd4b061d18605bb7880b0f3a82f0a01b517c
+
+[32meth_chainId[0m
+[32meth_getTransactionByHash[0m
+[32meth_chainId[0m
+[32meth_getTransactionReceipt[0m
+[32meth_chainId[0m
+[32meth_getTransactionReceipt[0m
+[32meth_call[0m
+  Contract call:       AgriChain#role
+  From:                0xf39fd6e51aad88f6f4ce6ab8827279cfffb92266
+  To:                  0x5fbdb2315678afecb367f032d93f642f64180aa3
+
+[32meth_chainId[0m
+[32meth_blockNumber[0m
+[32meth_estimateGas[0m
+[32meth_sendTransaction[0m
+  Contract call:       AgriChain#register
+  Transaction:         0xbdb6a579ff91d86b00506e9d4868517a29ba0d97c4bb60b5d19c624982e67b1d
+  From:                0x70997970c51812dc3a010c7d01b50e0d17dc79c8
+  To:                  0x5fbdb2315678afecb367f032d93f642f64180aa3
+  Value:               0 ETH
+  Gas used:            295739 of 295739
+  Block #6:            0x6d4c8ff658f6ceddda74f4023faa04b46665060f0550f394eb533425f62f96f8
+
+[32meth_chainId[0m
+[32meth_getTransactionByHash[0m
+[32meth_chainId[0m
+[32meth_getTransactionReceipt[0m
+[32meth_chainId[0m
+[32meth_getTransactionReceipt[0m
+[32meth_chainId[0m
+[32meth_chainId (2)[0m
+[32meth_getCode[0m
+[32meth_blockNumber[0m
+[32meth_chainId[0m
+[32meth_getLogs[0m
+[32meth_accounts[0m
+[32meth_chainId[0m
+[32meth_call[0m
+  Contract call:       AgriChain#get
+  From:                0xf39fd6e51aad88f6f4ce6ab8827279cfffb92266
+  To:                  0x5fbdb2315678afecb367f032d93f642f64180aa3
+
+[32meth_blockNumber[0m
+[32meth_estimateGas[0m
+[32meth_sendTransaction[0m
+  Contract call:       AgriChain#approveQuality
+  Transaction:         0x31a5dfc00aeae3fab3f1f594b041f216398264a664fb32e70f76d17990900061
+  From:                0x15d34aaf54267db7d7c367839aaf71a00a2c6a65
+  To:                  0x5fbdb2315678afecb367f032d93f642f64180aa3
+  Value:               0 ETH
+  Gas used:            42716 of 42716
+  Block #7:            0xb4010237fe25ab4be006a066c28a5622f50d59af2c9dd182174370a62bdb4f25
+
+[32meth_chainId[0m
+[32meth_getTransactionByHash[0m
+[32meth_chainId[0m
+[32meth_getTransactionReceipt[0m
+[32meth_chainId[0m
+[32meth_getTransactionReceipt[0m
+[32meth_blockNumber[0m
+[32meth_estimateGas[0m
+[32meth_sendTransaction[0m
+  Contract call:       AgriChain#initiateHandover
+  Transaction:         0x62ddff1f8733d78e6486d2044973460fba1b47c442935374bbdac96c096ea52c
+  From:                0x70997970c51812dc3a010c7d01b50e0d17dc79c8
+  To:                  0x5fbdb2315678afecb367f032d93f642f64180aa3
+  Value:               0 ETH
+  Gas used:            117885 of 117885
+  Block #8:            0x720b74467864e6e9b3581dadec9b0ff5a73cfc6c3ea028ba2294a93feced3ed0
+
+[32meth_chainId[0m
+[32meth_getTransactionByHash[0m
+[32meth_chainId[0m
+[32meth_getTransactionReceipt[0m
+[32meth_chainId[0m
+[32meth_getTransactionReceipt[0m
+[31meth_call[0m
+  Contract call:       AgriChain#confirmHandover
+  From:                0x3c44cdddb6a900fa2b585dd299e03d12fa4293bc
+  To:                  0x5fbdb2315678afecb367f032d93f642f64180aa3
+
+  Error: VM Exception while processing transaction: reverted with an unrecognized custom error (return data: 0xa6532e5d)
+
+[32meth_chainId[0m
+[32meth_blockNumber[0m
+[32meth_estimateGas[0m
+[32meth_sendTransaction[0m
+  Contract call:       AgriChain#confirmHandover
+  Transaction:         0x93c9995bbae1e005f22d387f91d418dfd695bed14e60801438bef924ac7abd7f
+  From:                0x3c44cdddb6a900fa2b585dd299e03d12fa4293bc
+  To:                  0x5fbdb2315678afecb367f032d93f642f64180aa3
+  Value:               0 ETH
+  Gas used:            51152 of 61143
+  Block #9:            0x6ad4f3588df56b2e1a8148ba9a63cadebc31e8fccccf831fe73370fabd33dfc9
+
+[32meth_chainId[0m
+[32meth_getTransactionByHash[0m
+[32meth_chainId[0m
+[32meth_getTransactionReceipt[0m
+[32meth_chainId[0m
+[32meth_getTransactionReceipt[0m
+[32meth_blockNumber[0m
+[32meth_estimateGas[0m
+[32meth_sendTransaction[0m
+  Contract call:       AgriChain#measure
+  Transaction:         0xcceef52928c2379d51ab8e9dcbe9cbd9348e02f8a6403801789e9bf8f8c103bb
+  From:                0x3c44cdddb6a900fa2b585dd299e03d12fa4293bc
+  To:                  0x5fbdb2315678afecb367f032d93f642f64180aa3
+  Value:               0 ETH
+  Gas used:            42384 of 42384
+  Block #10:           0xd4b3c23536ca892877e2169ddb0859dcdbe5de67cd84e2febf6e8332698307f4
+
+[32meth_chainId[0m
+[32meth_getTransactionByHash[0m
+[32meth_chainId[0m
+[32meth_getTransactionReceipt[0m
+[32meth_chainId[0m
+[32meth_getTransactionReceipt[0m
+[32meth_blockNumber[0m
+[32meth_estimateGas[0m
+[32meth_sendTransaction[0m
+  Contract call:       AgriChain#initiateHandover
+  Transaction:         0xdbfd69597db6a328336ad862a8621bd87f3f9f51f2cab2b1f208ae785ef211a5
+  From:                0x3c44cdddb6a900fa2b585dd299e03d12fa4293bc
+  To:                  0x5fbdb2315678afecb367f032d93f642f64180aa3
+  Value:               0 ETH
+  Gas used:            119003 of 119003
+  Block #11:           0x4c085a4322f1b8c001e2d8d8b9dac9caf5fa2f4f4e784d7e3a1ceff84a864759
+
+[32meth_chainId[0m
+[32meth_getTransactionByHash[0m
+[32meth_chainId[0m
+[32meth_getTransactionReceipt[0m
+[32meth_chainId[0m
+[32meth_getTransactionReceipt[0m
+[31meth_call[0m
+  Contract call:       AgriChain#confirmHandover
+  From:                0x90f79bf6eb2c4f870365e785982e1f101e93b906
+  To:                  0x5fbdb2315678afecb367f032d93f642f64180aa3
+
+  Error: VM Exception while processing transaction: reverted with an unrecognized custom error (return data: 0xa6532e5d)
+
+[32meth_chainId[0m
+[32meth_blockNumber[0m
+[32meth_estimateGas[0m
+[32meth_sendTransaction[0m
+  Contract call:       AgriChain#confirmHandover
+  Transaction:         0x2655f864850d562a271a532d8de616f24882b89b4e07fad984900dfdd0822182
+  From:                0x90f79bf6eb2c4f870365e785982e1f101e93b906
+  To:                  0x5fbdb2315678afecb367f032d93f642f64180aa3
+  Value:               0 ETH
+  Gas used:            53952 of 63647
+  Block #12:           0x08d274190af7b00514ff6bedf2e983aa6ab2c9de47b6e448c1caadbaaef35f98
+
+[32meth_chainId[0m
+[32meth_getTransactionByHash[0m
+[32meth_chainId[0m
+[32meth_getTransactionReceipt[0m
+[32meth_chainId[0m
+[32meth_getTransactionReceipt[0m
+[32meth_blockNumber[0m
+[32meth_estimateGas[0m
+[32meth_sendTransaction[0m
+  Contract call:       AgriChain#measure
+  Transaction:         0xe38b02c4c684d807d5a2bda15436c4bd0e4e5942e83c216d41e5a2d9e57761fa
+  From:                0x90f79bf6eb2c4f870365e785982e1f101e93b906
+  To:                  0x5fbdb2315678afecb367f032d93f642f64180aa3
+  Value:               0 ETH
+  Gas used:            43352 of 43352
+  Block #13:           0x470bbc733096213020c6ad59a73f09415c9def6defb00ab7fa4fc11bc54e6080
+
+[32meth_chainId[0m
+[32meth_getTransactionByHash[0m
+[32meth_chainId[0m
+[32meth_getTransactionReceipt[0m
+[32meth_chainId[0m
+[32meth_getTransactionReceipt[0m
+[32meth_chainId[0m
+[32meth_chainId (2)[0m
+[32meth_getCode[0m
+[32meth_blockNumber[0m
+[32meth_chainId[0m
+[32meth_getLogs[0m
+[32meth_chainId[0m
+[32meth_call[0m
+  Contract call:       AgriChain#get
+  From:                0xf39fd6e51aad88f6f4ce6ab8827279cfffb92266
+  To:                  0x5fbdb2315678afecb367f032d93f642f64180aa3
+
+[32meth_blockNumber[0m
+[32meth_estimateGas[0m
+[32meth_sendTransaction[0m
+  Contract call:       AgriChain#sell
+  Transaction:         0x67f3d71bb376a9708bdf816b800455f9668648bb6902cc2fc3df0761e03262e9
+  From:                0x90f79bf6eb2c4f870365e785982e1f101e93b906
+  To:                  0x5fbdb2315678afecb367f032d93f642f64180aa3
+  Value:               0 ETH
+  Gas used:            44536 of 44536
+  Block #14:           0xba6e639c14c343135fd452a963e6b33c73302d41be05fc223f5388960e66bad9
+
+[32meth_chainId[0m
+[32meth_getTransactionByHash[0m
+[32meth_chainId[0m
+[32meth_getTransactionReceipt[0m
+[32meth_chainId[0m
+[32meth_getTransactionReceipt[0m
+[32meth_chainId[0m
+[32meth_chainId (2)[0m
+[32meth_getCode[0m
+[32meth_blockNumber[0m
+[32meth_chainId[0m
+[32meth_getLogs[0m
+[32meth_chainId[0m
+[32meth_call[0m
+  Contract call:       AgriChain#get
+  From:                0xf39fd6e51aad88f6f4ce6ab8827279cfffb92266
+  To:                  0x5fbdb2315678afecb367f032d93f642f64180aa3
+
+[32meth_blockNumber[0m
+[32meth_estimateGas[0m
+[32meth_sendTransaction[0m
+  Contract call:       AgriChain#recallBatch
+  Transaction:         0x5c2d515eaa86516855ce507f568643d10aa46cdad762630292ae1e3ce8660d07
+  From:                0x15d34aaf54267db7d7c367839aaf71a00a2c6a65
+  To:                  0x5fbdb2315678afecb367f032d93f642f64180aa3
+  Value:               0 ETH
+  Gas used:            48462 of 48462
+  Block #15:           0xc2b954ca1d3c0708c903299e96cbf2a62f7873bad44a88b9b6ece63d2bc3c8f9
+
+[32meth_chainId[0m
+[32meth_getTransactionByHash[0m
+[32meth_chainId[0m
+[32meth_getTransactionReceipt[0m
+[32meth_chainId[0m
+[32meth_getTransactionReceipt[0m
+[32meth_chainId[0m
+[32meth_chainId (2)[0m
+[32meth_getCode[0m
+[32meth_blockNumber[0m
+[32meth_chainId[0m
+[32meth_getLogs[0m
+[32meth_chainId[0m
+[32meth_call[0m
+  Contract call:       AgriChain#get
+  From:                0xf39fd6e51aad88f6f4ce6ab8827279cfffb92266
+  To:                  0x5fbdb2315678afecb367f032d93f642f64180aa3
+
+[32meth_blockNumber[0m
+[32meth_estimateGas[0m
+[32meth_sendTransaction[0m
+  Contract call:       AgriChain#register
+  Transaction:         0xd5e46a3a7d5fb17bccbbeb6ab0f8eda2158f284fb72591d6c7fe07bb8a0e3f4e
+  From:                0x70997970c51812dc3a010c7d01b50e0d17dc79c8
+  To:                  0x5fbdb2315678afecb367f032d93f642f64180aa3
+  Value:               0 ETH
+  Gas used:            278639 of 278639
+  Block #16:           0x0c462bcf89cb6e12b27bbf564637d48e81c5364faaf2539dd0d9c5e9c1b58063
+
+[32meth_chainId[0m
+[32meth_getTransactionByHash[0m
+[32meth_chainId[0m
+[32meth_getTransactionReceipt[0m
+[32meth_chainId[0m
+[32meth_getTransactionReceipt[0m
+[32meth_chainId[0m
+[32meth_chainId (2)[0m
+[32meth_getCode[0m
+[32meth_blockNumber[0m
+[32meth_chainId[0m
+[32meth_getLogs[0m
+[32meth_chainId[0m
+[32meth_call[0m
+  Contract call:       AgriChain#get
+  From:                0xf39fd6e51aad88f6f4ce6ab8827279cfffb92266
+  To:                  0x5fbdb2315678afecb367f032d93f642f64180aa3
+
+[32meth_blockNumber[0m
+[32meth_estimateGas[0m
+[32meth_sendTransaction[0m
+  Contract call:       AgriChain#approveQuality
+  Transaction:         0x81720e224eb86fdd2d3aaee36193010449d2b6ef6526974af191319269ede176
+  From:                0x15d34aaf54267db7d7c367839aaf71a00a2c6a65
+  To:                  0x5fbdb2315678afecb367f032d93f642f64180aa3
+  Value:               0 ETH
+  Gas used:            42716 of 42716
+  Block #17:           0xa930ec4290a4ae91487ef0e1573b1390a4e891566d188685a95a670e459bc080
+
+[32meth_chainId[0m
+[32meth_getTransactionByHash[0m
+[32meth_chainId[0m
+[32meth_getTransactionReceipt[0m
+[32meth_chainId[0m
+[32meth_getTransactionReceipt[0m
+[32meth_blockNumber[0m
+[32meth_estimateGas[0m
+[32meth_sendTransaction[0m
+  Contract call:       AgriChain#initiateHandover
+  Transaction:         0x2b5290a978df470fcb102b34df76ea8074d7685c5af93c29e6033a405d254e2b
+  From:                0x70997970c51812dc3a010c7d01b50e0d17dc79c8
+  To:                  0x5fbdb2315678afecb367f032d93f642f64180aa3
+  Value:               0 ETH
+  Gas used:            117885 of 117885
+  Block #18:           0x768869247380c2a0a3f461816738ac08a467266e1b147d1d533ae122268e9b92
+
+[32meth_chainId[0m
+[32meth_getTransactionByHash[0m
+[32meth_chainId[0m
+[32meth_getTransactionReceipt[0m
+[32meth_chainId[0m
+[32meth_getTransactionReceipt[0m
+[31meth_call[0m
+  Contract call:       AgriChain#confirmHandover
+  From:                0x3c44cdddb6a900fa2b585dd299e03d12fa4293bc
+  To:                  0x5fbdb2315678afecb367f032d93f642f64180aa3
+
+  Error: VM Exception while processing transaction: reverted with an unrecognized custom error (return data: 0xa6532e5d)
+
+[32meth_chainId[0m
+[32meth_blockNumber[0m
+[32meth_estimateGas[0m
+[32meth_sendTransaction[0m
+  Contract call:       AgriChain#confirmHandover
+  Transaction:         0x9f3a1ee928933a52048214c63fb4607d50117ebf092aa1feea67785312aa6e9e
+  From:                0x3c44cdddb6a900fa2b585dd299e03d12fa4293bc
+  To:                  0x5fbdb2315678afecb367f032d93f642f64180aa3
+  Value:               0 ETH
+  Gas used:            51152 of 61143
+  Block #19:           0xaebb4e544b7b82b11b7f8075caebedf86e8a59fe12ff069e8f91845d2df0903b
+
+[32meth_chainId[0m
+[32meth_getTransactionByHash[0m
+[32meth_chainId[0m
+[32meth_getTransactionReceipt[0m
+[32meth_chainId[0m
+[32meth_getTransactionReceipt[0m
+[32meth_blockNumber[0m
+[32meth_estimateGas[0m
+[32meth_sendTransaction[0m
+  Contract call:       AgriChain#measure
+  Transaction:         0x492e0715838612abc435124726335ecaef986e31a11ce54b942459bbbbe28f1c
+  From:                0x3c44cdddb6a900fa2b585dd299e03d12fa4293bc
+  To:                  0x5fbdb2315678afecb367f032d93f642f64180aa3
+  Value:               0 ETH
+  Gas used:            47074 of 47074
+  Block #20:           0x16a8a499d644c7670ae97886153f47e8ad18d9afea6ed61cac31621d74c5d3cc
+
+[32meth_chainId[0m
+[32meth_getTransactionByHash[0m
+[32meth_chainId[0m
+[32meth_getTransactionReceipt[0m
+[32meth_chainId[0m
+[32meth_getTransactionReceipt[0m
+[32meth_chainId[0m
+[32meth_chainId (2)[0m
+[32meth_getCode[0m
+[32meth_blockNumber[0m
+[32meth_chainId[0m
+[32meth_getLogs[0m
+[32meth_chainId[0m
+[32meth_call[0m
+  Contract call:       AgriChain#get
+  From:                0xf39fd6e51aad88f6f4ce6ab8827279cfffb92266
+  To:                  0x5fbdb2315678afecb367f032d93f642f64180aa3
+
+[31meth_call[0m
+  Contract call:       AgriChain#initiateHandover
+  From:                0x3c44cdddb6a900fa2b585dd299e03d12fa4293bc
+  To:                  0x5fbdb2315678afecb367f032d93f642f64180aa3
+
+  Error: VM Exception while processing transaction: reverted with an unrecognized custom error (return data: 0xa6532e5d)
+
+[32meth_chainId[0m
+[32meth_blockNumber[0m
+[32meth_estimateGas[0m
+[32meth_sendTransaction[0m
+  Contract call:       AgriChain#register
+  Transaction:         0xae48397b4f83afdad7e58f33199df06c3a4b46fbb1b8ff81ab7630131098d478
+  From:                0x70997970c51812dc3a010c7d01b50e0d17dc79c8
+  To:                  0x5fbdb2315678afecb367f032d93f642f64180aa3
+  Value:               0 ETH
+  Gas used:            278899 of 278899
+  Block #21:           0xc00800139c4abb2fb2c17fe8f2fa45cbc82ac17206299ecd696000a9e6508d32
+
+[32meth_chainId[0m
+[32meth_getTransactionByHash[0m
+[32meth_chainId[0m
+[32meth_getTransactionReceipt[0m
+[32meth_chainId[0m
+[32meth_getTransactionReceipt[0m
+[32meth_chainId[0m
+[32meth_chainId (2)[0m
+[32meth_getCode[0m
+[32meth_blockNumber[0m
+[32meth_chainId[0m
+[32meth_getLogs[0m
+[32meth_chainId[0m
+[32meth_call[0m
+  Contract call:       AgriChain#get
+  From:                0xf39fd6e51aad88f6f4ce6ab8827279cfffb92266
+  To:                  0x5fbdb2315678afecb367f032d93f642f64180aa3
+
+[32meth_blockNumber[0m
+[32meth_estimateGas[0m
+[32meth_sendTransaction[0m
+  Contract call:       AgriChain#approveQuality
+  Transaction:         0xb9071571e8c67b03eec272d1b33da1df437435c1a089a7fe4cf724611b3052ae
+  From:                0x15d34aaf54267db7d7c367839aaf71a00a2c6a65
+  To:                  0x5fbdb2315678afecb367f032d93f642f64180aa3
+  Value:               0 ETH
+  Gas used:            42728 of 42728
+  Block #22:           0x30a36dff892a4903d28df86ab74eb6845b0a32f7077938a85829d1b571c8bd81
+
+[32meth_chainId[0m
+[32meth_getTransactionByHash[0m
+[32meth_chainId[0m
+[32meth_getTransactionReceipt[0m
+[32meth_chainId[0m
+[32meth_getTransactionReceipt[0m
+[32meth_blockNumber[0m
+[32meth_estimateGas[0m
+[32meth_sendTransaction[0m
+  Contract call:       AgriChain#initiateHandover
+  Transaction:         0x8d674d2184a9c5897b88689e82dcbb7f7988a7686e9e043aa8b481d72929acd0
+  From:                0x70997970c51812dc3a010c7d01b50e0d17dc79c8
+  To:                  0x5fbdb2315678afecb367f032d93f642f64180aa3
+  Value:               0 ETH
+  Gas used:            117897 of 117897
+  Block #23:           0x9c49260a6bad90d9065cf21dc17f4f7dfc70aec94e7818ef212b4d6dc8adf665
+
+[32meth_chainId[0m
+[32meth_getTransactionByHash[0m
+[32meth_chainId[0m
+[32meth_getTransactionReceipt[0m
+[32meth_chainId[0m
+[32meth_getTransactionReceipt[0m
+[31meth_call[0m
+  Contract call:       AgriChain#confirmHandover
+  From:                0x3c44cdddb6a900fa2b585dd299e03d12fa4293bc
+  To:                  0x5fbdb2315678afecb367f032d93f642f64180aa3
+
+  Error: VM Exception while processing transaction: reverted with an unrecognized custom error (return data: 0xa6532e5d)
+
+[32meth_chainId[0m
+[32meth_blockNumber[0m
+[32meth_estimateGas[0m
+[32meth_sendTransaction[0m
+  Contract call:       AgriChain#confirmHandover
+  Transaction:         0x527a9845d11c0a31e52f36ec6ccb31fab286e18c8b69ce742cc87a14c0b06c23
+  From:                0x3c44cdddb6a900fa2b585dd299e03d12fa4293bc
+  To:                  0x5fbdb2315678afecb367f032d93f642f64180aa3
+  Value:               0 ETH
+  Gas used:            51176 of 61172
+  Block #24:           0x5e0c85d9be68adaba04edc4bc7d4cf89ffdefae4cd4983c9e21bd01108961f57
+
+[32meth_chainId[0m
+[32meth_getTransactionByHash[0m
+[32meth_chainId[0m
+[32meth_getTransactionReceipt[0m
+[32meth_chainId[0m
+[32meth_getTransactionReceipt[0m
+[32meth_blockNumber[0m
+[32meth_estimateGas[0m
+[32meth_sendTransaction[0m
+  Contract call:       AgriChain#measure
+  Transaction:         0xb8345e48fcf4c35127d124989e02931dfc5e5c6aac0aab2a9c8c7a1d6cd21512
+  From:                0x3c44cdddb6a900fa2b585dd299e03d12fa4293bc
+  To:                  0x5fbdb2315678afecb367f032d93f642f64180aa3
+  Value:               0 ETH
+  Gas used:            42396 of 42396
+  Block #25:           0xa62832df61f97874b795b987d2f431ce26b86f5ed2af198931f15106ccb74371
+
+[32meth_chainId[0m
+[32meth_getTransactionByHash[0m
+[32meth_chainId[0m
+[32meth_getTransactionReceipt[0m
+[32meth_chainId[0m
+[32meth_getTransactionReceipt[0m
+[32meth_blockNumber[0m
+[32meth_estimateGas[0m
+[32meth_sendTransaction[0m
+  Contract call:       AgriChain#initiateHandover
+  Transaction:         0xabadaed4f79420b8aae7b62bb7850a4bb3e85480e86235af2a8064744985663d
+  From:                0x3c44cdddb6a900fa2b585dd299e03d12fa4293bc
+  To:                  0x5fbdb2315678afecb367f032d93f642f64180aa3
+  Value:               0 ETH
+  Gas used:            119027 of 119027
+  Block #26:           0x6610799602987c60a123eced272548cfb2d06589a95295f5032f30e60917c6e2
+
+[32meth_chainId[0m
+[32meth_getTransactionByHash[0m
+[32meth_chainId[0m
+[32meth_getTransactionReceipt[0m
+[32meth_chainId[0m
+[32meth_getTransactionReceipt[0m
+[31meth_call[0m
+  Contract call:       AgriChain#confirmHandover
+  From:                0x90f79bf6eb2c4f870365e785982e1f101e93b906
+  To:                  0x5fbdb2315678afecb367f032d93f642f64180aa3
+
+  Error: VM Exception while processing transaction: reverted with an unrecognized custom error (return data: 0xa6532e5d)
+
+[32meth_chainId[0m
+[32meth_blockNumber[0m
+[32meth_estimateGas[0m
+[32meth_sendTransaction[0m
+  Contract call:       AgriChain#confirmHandover
+  Transaction:         0x772bbf809b7084e25571c275747aebd07e79592af399e91bfe108fc2c29d11c2
+  From:                0x90f79bf6eb2c4f870365e785982e1f101e93b906
+  To:                  0x5fbdb2315678afecb367f032d93f642f64180aa3
+  Value:               0 ETH
+  Gas used:            53976 of 63676
+  Block #27:           0xbd5f8e656bdcad21ed8c035b0a82572474c848285a7960aa998f52c121057eb6
+
+[32meth_chainId[0m
+[32meth_getTransactionByHash[0m
+[32meth_chainId[0m
+[32meth_getTransactionReceipt[0m
+[32meth_chainId[0m
+[32meth_getTransactionReceipt[0m
+[32meth_blockNumber[0m
+[32meth_estimateGas[0m
+[32meth_sendTransaction[0m
+  Contract call:       AgriChain#measure
+  Transaction:         0x5c1a9d0ae0081ca6fe111e6b4eccd2171916de8c350e70c22da901d680f7a1c7
+  From:                0x90f79bf6eb2c4f870365e785982e1f101e93b906
+  To:                  0x5fbdb2315678afecb367f032d93f642f64180aa3
+  Value:               0 ETH
+  Gas used:            43364 of 43364
+  Block #28:           0xf24f3901efd4b24cc6cc5427ce069e55fcd8196dc813a8354c7a3e728974ad55
+
+[32meth_chainId[0m
+[32meth_getTransactionByHash[0m
+[32meth_chainId[0m
+[32meth_getTransactionReceipt[0m
+[32meth_chainId[0m
+[32meth_getTransactionReceipt[0m
+[32meth_chainId[0m
+[32meth_chainId (2)[0m
+[32meth_getCode[0m
+[32meth_blockNumber[0m
+[32meth_chainId[0m
+[32meth_getLogs[0m
+[32meth_chainId[0m
+[32meth_call[0m
+  Contract call:       AgriChain#get
+  From:                0xf39fd6e51aad88f6f4ce6ab8827279cfffb92266
+  To:                  0x5fbdb2315678afecb367f032d93f642f64180aa3
+
+[32meth_blockNumber[0m
+[32meth_estimateGas[0m
+[32meth_sendTransaction[0m
+  Contract call:       AgriChain#register
+  Transaction:         0x540a5ecb51c33b7860a694f2519e1b637474e1a2ca5fce95c1d75e548aced683
+  From:                0x70997970c51812dc3a010c7d01b50e0d17dc79c8
+  To:                  0x5fbdb2315678afecb367f032d93f642f64180aa3
+  Value:               0 ETH
+  Gas used:            278639 of 278639
+  Block #29:           0x922f882fdebfa0b5a2822a3ca00082f7af1cf77f71154d3a2dff171138d56ca9
+
+[32meth_chainId[0m
+[32meth_getTransactionByHash[0m
+[32meth_chainId[0m
+[32meth_getTransactionReceipt[0m
+[32meth_chainId[0m
+[32meth_getTransactionReceipt[0m
+[32meth_chainId[0m
+[32meth_chainId (2)[0m
+[32meth_getCode[0m
+[32meth_blockNumber[0m
+[32meth_chainId[0m
+[32meth_getLogs[0m
+[32meth_chainId[0m
+[32meth_call[0m
+  Contract call:       AgriChain#get
+  From:                0xf39fd6e51aad88f6f4ce6ab8827279cfffb92266
+  To:                  0x5fbdb2315678afecb367f032d93f642f64180aa3
+
+[32meth_blockNumber[0m
+[32meth_estimateGas[0m
+[32meth_sendTransaction[0m
+  Contract call:       AgriChain#register
+  Transaction:         0xb013487c12ef69e268069fc195ba246265f348d5718df395b7a0fd37813c478f
+  From:                0x70997970c51812dc3a010c7d01b50e0d17dc79c8
+  To:                  0x5fbdb2315678afecb367f032d93f642f64180aa3
+  Value:               0 ETH
+  Gas used:            279159 of 279159
+  Block #30:           0xb1d40866ac8958d14bbcd39958620c56fa36b8c921bff657cb571907b9ec2fd4
+
+[32meth_chainId[0m
+[32meth_getTransactionByHash[0m
+[32meth_chainId[0m
+[32meth_getTransactionReceipt[0m
+[32meth_chainId[0m
+[32meth_getTransactionReceipt[0m
+[32meth_chainId[0m
+[32meth_chainId (2)[0m
+[32meth_getCode[0m
+[32meth_blockNumber[0m
+[32meth_chainId[0m
+[32meth_getLogs[0m
+[32meth_chainId[0m
+[32meth_call[0m
+  Contract call:       AgriChain#get
+  From:                0xf39fd6e51aad88f6f4ce6ab8827279cfffb92266
+  To:                  0x5fbdb2315678afecb367f032d93f642f64180aa3
+
+[32meth_blockNumber[0m
+[32meth_estimateGas[0m
+[32meth_sendTransaction[0m
+  Contract call:       AgriChain#rejectQuality
+  Transaction:         0x037a272d007fcc093b3baf3aead5ef5c3e41840d215b581d4a797725780858eb
+  From:                0x15d34aaf54267db7d7c367839aaf71a00a2c6a65
+  To:                  0x5fbdb2315678afecb367f032d93f642f64180aa3
+  Value:               0 ETH
+  Gas used:            41657 of 41657
+  Block #31:           0xa4e363c4b872a571185be8edcc9d9b7e63a938a79452f6848c41776e5b1a62b1
+
+[32meth_chainId[0m
+[32meth_getTransactionByHash[0m
+[32meth_chainId[0m
+[32meth_getTransactionReceipt[0m
+[32meth_chainId[0m
+[32meth_getTransactionReceipt[0m
+[32meth_chainId[0m
+[32meth_chainId (2)[0m
+[32meth_getCode[0m
+[32meth_blockNumber[0m
+[32meth_chainId[0m
+[32meth_getLogs[0m
+[32meth_chainId[0m
+[32meth_call[0m
+  Contract call:       AgriChain#get
+  From:                0xf39fd6e51aad88f6f4ce6ab8827279cfffb92266
+  To:                  0x5fbdb2315678afecb367f032d93f642f64180aa3
+
+[32meth_blockNumber[0m
+[32meth_estimateGas[0m
+[32meth_sendTransaction[0m
+  Contract call:       AgriChain#register
+  Transaction:         0x745ed059b626428aedaf448efa7a06b83bf4c1ab2e45bfc5435aa3ece6c96667
+  From:                0x70997970c51812dc3a010c7d01b50e0d17dc79c8
+  To:                  0x5fbdb2315678afecb367f032d93f642f64180aa3
+  Value:               0 ETH
+  Gas used:            279419 of 279419
+  Block #32:           0x88ec334fd690431264c8773e862a27283964481b5efbd21df328f2940f1e7119
+
+[32meth_chainId[0m
+[32meth_getTransactionByHash[0m
+[32meth_chainId[0m
+[32meth_getTransactionReceipt[0m
+[32meth_chainId[0m
+[32meth_getTransactionReceipt[0m
+[32meth_chainId[0m
+[32meth_chainId (2)[0m
+[32meth_getCode[0m
+[32meth_blockNumber[0m
+[32meth_chainId[0m
+[32meth_getLogs[0m
+[32meth_chainId[0m
+[32meth_call[0m
+  Contract call:       AgriChain#get
+  From:                0xf39fd6e51aad88f6f4ce6ab8827279cfffb92266
+  To:                  0x5fbdb2315678afecb367f032d93f642f64180aa3
+
+[32meth_blockNumber[0m
+[32meth_estimateGas[0m
+[32meth_sendTransaction[0m
+  Contract call:       AgriChain#approveQuality
+  Transaction:         0x6bc69a179dbe4f2c97cbf420b5bc32acc193225d0d980d0c123b4fb93b10cf07
+  From:                0x15d34aaf54267db7d7c367839aaf71a00a2c6a65
+  To:                  0x5fbdb2315678afecb367f032d93f642f64180aa3
+  Value:               0 ETH
+  Gas used:            42752 of 42752
+  Block #33:           0x5acafc14a504b724f9fab6e828df33af701c548a155da6a75d6cd1f1fd42e8f7
+
+[32meth_chainId[0m
+[32meth_getTransactionByHash[0m
+[32meth_chainId[0m
+[32meth_getTransactionReceipt[0m
+[32meth_chainId[0m
+[32meth_getTransactionReceipt[0m
+[32meth_blockNumber[0m
+[32meth_estimateGas[0m
+[32meth_sendTransaction[0m
+  Contract call:       AgriChain#initiateHandover
+  Transaction:         0xa5d3ef62a1d0ee8cfc4d21f1ce27d688bf4d75f4f3999783099579e6c5a983a3
+  From:                0x70997970c51812dc3a010c7d01b50e0d17dc79c8
+  To:                  0x5fbdb2315678afecb367f032d93f642f64180aa3
+  Value:               0 ETH
+  Gas used:            117921 of 117921
+  Block #34:           0x7585e3c9e6cf5a3236d16fb1cb7bae26ec80fc526e724af9e4582eebe6880459
+
+[32meth_chainId[0m
+[32meth_getTransactionByHash[0m
+[32meth_chainId[0m
+[32meth_getTransactionReceipt[0m
+[32meth_chainId[0m
+[32meth_getTransactionReceipt[0m
+[31meth_call[0m
+  Contract call:       AgriChain#confirmHandover
+  From:                0x3c44cdddb6a900fa2b585dd299e03d12fa4293bc
+  To:                  0x5fbdb2315678afecb367f032d93f642f64180aa3
+
+  Error: VM Exception while processing transaction: reverted with an unrecognized custom error (return data: 0xa6532e5d)
+
+[32meth_chainId[0m
+[32meth_blockNumber[0m
+[32meth_estimateGas[0m
+[32meth_sendTransaction[0m
+  Contract call:       AgriChain#confirmHandover
+  Transaction:         0x829d59f0ae39016a2ea9884a17f651f0ee6b6ff5d8adb4031578c8dd2ef642bf
+  From:                0x3c44cdddb6a900fa2b585dd299e03d12fa4293bc
+  To:                  0x5fbdb2315678afecb367f032d93f642f64180aa3
+  Value:               0 ETH
+  Gas used:            51224 of 60829
+  Block #35:           0x1cc1854f8021c542aeb81a899c766361e9a5d2089caadbf2af328ac3b757a4e3
+
+[32meth_chainId[0m
+[32meth_getTransactionByHash[0m
+[32meth_chainId[0m
+[32meth_getTransactionReceipt[0m
+[32meth_chainId[0m
+[32meth_getTransactionReceipt[0m
+[32meth_blockNumber[0m
+[32meth_estimateGas[0m
+[32meth_sendTransaction[0m
+  Contract call:       AgriChain#measure
+  Transaction:         0x5407d8f0aab3139ef3f9c7cad55de80a86f40e6d9cd7e1c430dbedf85c7b2670
+  From:                0x3c44cdddb6a900fa2b585dd299e03d12fa4293bc
+  To:                  0x5fbdb2315678afecb367f032d93f642f64180aa3
+  Value:               0 ETH
+  Gas used:            42420 of 42420
+  Block #36:           0x5c28c9147f021b54ce4944351a020a064daccd60e47f45f2ce7eda110a313ebe
+
+[32meth_chainId[0m
+[32meth_getTransactionByHash[0m
+[32meth_chainId[0m
+[32meth_getTransactionReceipt[0m
+[32meth_chainId[0m
+[32meth_getTransactionReceipt[0m
+[32meth_chainId[0m
+[32meth_chainId (2)[0m
+[32meth_getCode[0m
+[32meth_blockNumber[0m
+[32meth_chainId[0m
+[32meth_getLogs[0m
+[32meth_chainId[0m
+[32meth_call[0m
+  Contract call:       AgriChain#get
+  From:                0xf39fd6e51aad88f6f4ce6ab8827279cfffb92266
+  To:                  0x5fbdb2315678afecb367f032d93f642f64180aa3
+
+[32meth_blockNumber[0m
+[32meth_estimateGas[0m
+[32meth_sendTransaction[0m
+  Contract call:       AgriChain#register
+  Transaction:         0x9e56d13e7e6f86330f058e9e7895325c8db76e522901a6b62f2e50ebe9639e1d
+  From:                0x70997970c51812dc3a010c7d01b50e0d17dc79c8
+  To:                  0x5fbdb2315678afecb367f032d93f642f64180aa3
+  Value:               0 ETH
+  Gas used:            278639 of 278639
+  Block #37:           0x7da46104dc5d33e7607cede76c425089b357ee031e47fdcd83b2c528abe86362
+
+[32meth_chainId[0m
+[32meth_getTransactionByHash[0m
+[32meth_chainId[0m
+[32meth_getTransactionReceipt[0m
+[32meth_chainId[0m
+[32meth_getTransactionReceipt[0m
+[32meth_chainId[0m
+[32meth_chainId (2)[0m
+[32meth_getCode[0m
+[32meth_blockNumber[0m
+[32meth_chainId[0m
+[32meth_getLogs[0m
+[32meth_chainId[0m
+[32meth_call[0m
+  Contract call:       AgriChain#get
+  From:                0xf39fd6e51aad88f6f4ce6ab8827279cfffb92266
+  To:                  0x5fbdb2315678afecb367f032d93f642f64180aa3
+
+[32meth_blockNumber[0m
+[32meth_estimateGas[0m
+[32meth_sendTransaction[0m
+  Contract call:       AgriChain#approveQuality
+  Transaction:         0x72da6e35d23888fcb73a26a0143c4590f2f0176f658c4e79f96ada76d42d8ade
+  From:                0x15d34aaf54267db7d7c367839aaf71a00a2c6a65
+  To:                  0x5fbdb2315678afecb367f032d93f642f64180aa3
+  Value:               0 ETH
+  Gas used:            42716 of 42716
+  Block #38:           0xc1b3dff9a613f861a117f4cb76057f5b503abba1ef42eea7163bffeb36e6e64b
+
+[32meth_chainId[0m
+[32meth_getTransactionByHash[0m
+[32meth_chainId[0m
+[32meth_getTransactionReceipt[0m
+[32meth_chainId[0m
+[32meth_getTransactionReceipt[0m
+[32meth_blockNumber[0m
+[32meth_estimateGas[0m
+[32meth_sendTransaction[0m
+  Contract call:       AgriChain#initiateHandover
+  Transaction:         0xc9a32a59c06000ddbe489e1e8f516bf688a18e253cc1be20559d1b4e5a14f534
+  From:                0x70997970c51812dc3a010c7d01b50e0d17dc79c8
+  To:                  0x5fbdb2315678afecb367f032d93f642f64180aa3
+  Value:               0 ETH
+  Gas used:            117885 of 117885
+  Block #39:           0xfa02e20123e2b2b620a9c67b9f3945713b39ec3600db86dfda0bc01b81309638
+
+[32meth_chainId[0m
+[32meth_getTransactionByHash[0m
+[32meth_chainId[0m
+[32meth_getTransactionReceipt[0m
+[32meth_chainId[0m
+[32meth_getTransactionReceipt[0m
+[31meth_call[0m
+  Contract call:       AgriChain#confirmHandover
+  From:                0x3c44cdddb6a900fa2b585dd299e03d12fa4293bc
+  To:                  0x5fbdb2315678afecb367f032d93f642f64180aa3
+
+  Error: VM Exception while processing transaction: reverted with an unrecognized custom error (return data: 0xa6532e5d)
+
+[32meth_chainId[0m
+[32meth_blockNumber[0m
+[32meth_estimateGas[0m
+[32meth_sendTransaction[0m
+  Contract call:       AgriChain#confirmHandover
+  Transaction:         0x3ff45dbfa084cf304ccf8f98fd19b089d06d11c9516a1645d9890e196b25d131
+  From:                0x3c44cdddb6a900fa2b585dd299e03d12fa4293bc
+  To:                  0x5fbdb2315678afecb367f032d93f642f64180aa3
+  Value:               0 ETH
+  Gas used:            51152 of 61143
+  Block #40:           0x9e07102300a68b95ce9c1096d15f9e3e838dcbfa21ec4755b04c3781c31d2423
+
+[32meth_chainId[0m
+[32meth_getTransactionByHash[0m
+[32meth_chainId[0m
+[32meth_getTransactionReceipt[0m
+[32meth_chainId[0m
+[32meth_getTransactionReceipt[0m
+[32meth_blockNumber[0m
+[32meth_estimateGas[0m
+[32meth_sendTransaction[0m
+  Contract call:       AgriChain#measure
+  Transaction:         0x0aee831a4b93d915a286da261e21d6a8966cae766138c2b19bde6de50a5c5f08
+  From:                0x3c44cdddb6a900fa2b585dd299e03d12fa4293bc
+  To:                  0x5fbdb2315678afecb367f032d93f642f64180aa3
+  Value:               0 ETH
+  Gas used:            42384 of 42384
+  Block #41:           0x91becd552cf695e29ae093885fb5e37589ff3ff84001b2f584b21ba277652d8b
+
+[32meth_chainId[0m
+[32meth_getTransactionByHash[0m
+[32meth_chainId[0m
+[32meth_getTransactionReceipt[0m
+[32meth_chainId[0m
+[32meth_getTransactionReceipt[0m
+[32meth_blockNumber[0m
+[32meth_estimateGas[0m
+[32meth_sendTransaction[0m
+  Contract call:       AgriChain#initiateHandover
+  Transaction:         0xbc70031e4cf836fb649b5e55e7f996e5fb1eaff6adab167d9ac377186998dec6
+  From:                0x3c44cdddb6a900fa2b585dd299e03d12fa4293bc
+  To:                  0x5fbdb2315678afecb367f032d93f642f64180aa3
+  Value:               0 ETH
+  Gas used:            119015 of 119015
+  Block #42:           0xbbfb663f095262134f723dd34e3321cdf5a82450af654088d4067b8da557d8fd
+
+[32meth_chainId[0m
+[32meth_getTransactionByHash[0m
+[32meth_chainId[0m
+[32meth_getTransactionReceipt[0m
+[32meth_chainId[0m
+[32meth_getTransactionReceipt[0m
+[31meth_call[0m
+  Contract call:       AgriChain#confirmHandover
+  From:                0x90f79bf6eb2c4f870365e785982e1f101e93b906
+  To:                  0x5fbdb2315678afecb367f032d93f642f64180aa3
+
+  Error: VM Exception while processing transaction: reverted with an unrecognized custom error (return data: 0xa6532e5d)
+
+[32meth_chainId[0m
+[32meth_blockNumber[0m
+[32meth_estimateGas[0m
+[32meth_sendTransaction[0m
+  Contract call:       AgriChain#confirmHandover
+  Transaction:         0xf0989ea20c88ad2796928e6731e9c5879a0715c770abc46b88029c6620ccde87
+  From:                0x90f79bf6eb2c4f870365e785982e1f101e93b906
+  To:                  0x5fbdb2315678afecb367f032d93f642f64180aa3
+  Value:               0 ETH
+  Gas used:            53952 of 63647
+  Block #43:           0x4c5a3bd333e4ce58bdd8b4a1b1c358200c9a4f87e2a695b93aece8b559d85e1e
+
+[32meth_chainId[0m
+[32meth_getTransactionByHash[0m
+[32meth_chainId[0m
+[32meth_getTransactionReceipt[0m
+[32meth_chainId[0m
+[32meth_getTransactionReceipt[0m
+[32meth_blockNumber[0m
+[32meth_estimateGas[0m
+[32meth_sendTransaction[0m
+  Contract call:       AgriChain#measure
+  Transaction:         0x421811629533f5bd5a5305d9ae898e0df21f254ccae67c358b483d45c9b1aa0e
+  From:                0x90f79bf6eb2c4f870365e785982e1f101e93b906
+  To:                  0x5fbdb2315678afecb367f032d93f642f64180aa3
+  Value:               0 ETH
+  Gas used:            43352 of 43352
+  Block #44:           0x4881f2c439ed24e0df6b542d6ec29adf0b84faf9f91cae38e9dd79954c2cf788
+
+[32meth_chainId[0m
+[32meth_getTransactionByHash[0m
+[32meth_chainId[0m
+[32meth_getTransactionReceipt[0m
+[32meth_chainId[0m
+[32meth_getTransactionReceipt[0m
+[32meth_chainId[0m
+[32meth_chainId (2)[0m
+[32meth_getCode[0m
+[32meth_blockNumber[0m
+[32meth_chainId[0m
+[32meth_getLogs[0m
+[32meth_chainId[0m
+[32meth_call[0m
+  Contract call:       AgriChain#get
+  From:                0xf39fd6e51aad88f6f4ce6ab8827279cfffb92266
+  To:                  0x5fbdb2315678afecb367f032d93f642f64180aa3
+
+[32meth_blockNumber[0m
+[32meth_estimateGas[0m
+[32meth_sendTransaction[0m
+  Contract call:       AgriChain#sell
+  Transaction:         0x91113e248f467166db58c2a8c173855ab76c39c7fe4918cc36cb574dc08ad8f9
+  From:                0x90f79bf6eb2c4f870365e785982e1f101e93b906
+  To:                  0x5fbdb2315678afecb367f032d93f642f64180aa3
+  Value:               0 ETH
+  Gas used:            44536 of 44536
+  Block #45:           0x31df6dfed50f4f1df0dfd682385a8cdd6df4759faf6de57cc6756e1f77b5640c
+
+[32meth_chainId[0m
+[32meth_getTransactionByHash[0m
+[32meth_chainId[0m
+[32meth_getTransactionReceipt[0m
+[32meth_chainId[0m
+[32meth_getTransactionReceipt[0m
+[32meth_chainId[0m
+[32meth_chainId (2)[0m
+[32meth_getCode[0m
+[32meth_blockNumber[0m
+[32meth_chainId[0m
+[32meth_getLogs[0m
+[32meth_chainId[0m
+[32meth_call[0m
+  Contract call:       AgriChain#get
+  From:                0xf39fd6e51aad88f6f4ce6ab8827279cfffb92266
+  To:                  0x5fbdb2315678afecb367f032d93f642f64180aa3
+
+[32meth_blockNumber[0m
+[32meth_estimateGas[0m
+[32meth_sendTransaction[0m
+  Contract call:       AgriChain#register
+  Transaction:         0x097c28e2c6df38bb62741022d22bf02c603a5546c711517b99ca38992b78cd1c
+  From:                0x70997970c51812dc3a010c7d01b50e0d17dc79c8
+  To:                  0x5fbdb2315678afecb367f032d93f642f64180aa3
+  Value:               0 ETH
+  Gas used:            279679 of 279679
+  Block #46:           0xee53376c0a2ada9f2ce6f7bf3060047738bb76fe502c5d9ba19bed2e06a7bcea
+
+[32meth_chainId[0m
+[32meth_getTransactionByHash[0m
+[32meth_chainId[0m
+[32meth_getTransactionReceipt[0m
+[32meth_chainId[0m
+[32meth_getTransactionReceipt[0m
+[32meth_chainId[0m
+[32meth_chainId (2)[0m
+[32meth_getCode[0m
+[32meth_blockNumber[0m
+[32meth_chainId[0m
+[32meth_getLogs[0m
+[32meth_chainId[0m
+[32meth_call[0m
+  Contract call:       AgriChain#get
+  From:                0xf39fd6e51aad88f6f4ce6ab8827279cfffb92266
+  To:                  0x5fbdb2315678afecb367f032d93f642f64180aa3
+
+[32meth_blockNumber[0m
+[32meth_estimateGas[0m
+[32meth_sendTransaction[0m
+  Contract call:       AgriChain#approveQuality
+  Transaction:         0xe9f7022ddc7620a749bf68f882b4526652d40a029246fa8ba5773fe1f6413aa5
+  From:                0x15d34aaf54267db7d7c367839aaf71a00a2c6a65
+  To:                  0x5fbdb2315678afecb367f032d93f642f64180aa3
+  Value:               0 ETH
+  Gas used:            42764 of 42764
+  Block #47:           0x0924d1a3266afbcb1b9a45fe0f321798af1c2ca6673ae18db9f693339b1d5167
+
+[32meth_chainId[0m
+[32meth_getTransactionByHash[0m
+[32meth_chainId[0m
+[32meth_getTransactionReceipt[0m
+[32meth_chainId[0m
+[32meth_getTransactionReceipt[0m
+[32meth_chainId[0m
+[32meth_chainId (2)[0m
+[32meth_getCode[0m
+[32meth_blockNumber[0m
+[32meth_chainId[0m
+[32meth_getLogs[0m
+[32meth_chainId[0m
+[32meth_call[0m
+  Contract call:       AgriChain#get
+  From:                0xf39fd6e51aad88f6f4ce6ab8827279cfffb92266
+  To:                  0x5fbdb2315678afecb367f032d93f642f64180aa3
+
+PASS Hardhat + Next HTTP + Kubo + recall
+> C:\PROJECT\BLOCKCHAIN\cleanroom\.runtime\node.exe scripts/live-browser.mjs
+[32meth_chainId[0m
+[32meth_chainId (2)[0m
+[32meth_getCode[0m
+[32meth_blockNumber[0m
+[32meth_chainId[0m
+[32meth_getLogs[0m
+[32meth_chainId[0m
+[32meth_call[0m
+  Contract call:       AgriChain#get
+  From:                0xf39fd6e51aad88f6f4ce6ab8827279cfffb92266
+  To:                  0x5fbdb2315678afecb367f032d93f642f64180aa3
+
+[32meth_call[0m
+  Contract call:       AgriChain#get
+  From:                0xf39fd6e51aad88f6f4ce6ab8827279cfffb92266
+  To:                  0x5fbdb2315678afecb367f032d93f642f64180aa3
+
+[32meth_call[0m
+  Contract call:       AgriChain#get
+  From:                0xf39fd6e51aad88f6f4ce6ab8827279cfffb92266
+  To:                  0x5fbdb2315678afecb367f032d93f642f64180aa3
+
+[32meth_call[0m
+  Contract call:       AgriChain#get
+  From:                0xf39fd6e51aad88f6f4ce6ab8827279cfffb92266
+  To:                  0x5fbdb2315678afecb367f032d93f642f64180aa3
+
+[32meth_chainId[0m
+[32meth_call[0m
+  Contract call:       AgriChain#get
+  From:                0xf39fd6e51aad88f6f4ce6ab8827279cfffb92266
+  To:                  0x5fbdb2315678afecb367f032d93f642f64180aa3
+
+[32meth_call[0m
+  Contract call:       AgriChain#get
+  From:                0xf39fd6e51aad88f6f4ce6ab8827279cfffb92266
+  To:                  0x5fbdb2315678afecb367f032d93f642f64180aa3
+
+[32meth_call[0m
+  Contract call:       AgriChain#get
+  From:                0xf39fd6e51aad88f6f4ce6ab8827279cfffb92266
+  To:                  0x5fbdb2315678afecb367f032d93f642f64180aa3
+
+[32meth_call[0m
+  Contract call:       AgriChain#get
+  From:                0xf39fd6e51aad88f6f4ce6ab8827279cfffb92266
+  To:                  0x5fbdb2315678afecb367f032d93f642f64180aa3
+
+[32meth_chainId[0m
+[32meth_chainId (2)[0m
+[32meth_getCode[0m
+[32meth_blockNumber[0m
+[32meth_chainId[0m
+[32meth_getLogs[0m
+[32meth_chainId[0m
+[32meth_call[0m
+  Contract call:       AgriChain#get
+  From:                0xf39fd6e51aad88f6f4ce6ab8827279cfffb92266
+  To:                  0x5fbdb2315678afecb367f032d93f642f64180aa3
+
+[32meth_call[0m
+  Contract call:       AgriChain#get
+  From:                0xf39fd6e51aad88f6f4ce6ab8827279cfffb92266
+  To:                  0x5fbdb2315678afecb367f032d93f642f64180aa3
+
+[32meth_call[0m
+  Contract call:       AgriChain#get
+  From:                0xf39fd6e51aad88f6f4ce6ab8827279cfffb92266
+  To:                  0x5fbdb2315678afecb367f032d93f642f64180aa3
+
+[32meth_call[0m
+  Contract call:       AgriChain#get
+  From:                0xf39fd6e51aad88f6f4ce6ab8827279cfffb92266
+  To:                  0x5fbdb2315678afecb367f032d93f642f64180aa3
+
+[32meth_chainId[0m
+[32meth_call[0m
+  Contract call:       AgriChain#get
+  From:                0xf39fd6e51aad88f6f4ce6ab8827279cfffb92266
+  To:                  0x5fbdb2315678afecb367f032d93f642f64180aa3
+
+[32meth_call[0m
+  Contract call:       AgriChain#get
+  From:                0xf39fd6e51aad88f6f4ce6ab8827279cfffb92266
+  To:                  0x5fbdb2315678afecb367f032d93f642f64180aa3
+
+[32meth_call[0m
+  Contract call:       AgriChain#get
+  From:                0xf39fd6e51aad88f6f4ce6ab8827279cfffb92266
+  To:                  0x5fbdb2315678afecb367f032d93f642f64180aa3
+
+[32meth_call[0m
+  Contract call:       AgriChain#get
+  From:                0xf39fd6e51aad88f6f4ce6ab8827279cfffb92266
+  To:                  0x5fbdb2315678afecb367f032d93f642f64180aa3
+
+[32meth_chainId[0m
+[32meth_chainId (2)[0m
+[32meth_getCode[0m
+[32meth_blockNumber[0m
+[32meth_chainId[0m
+[32meth_getLogs[0m
+[32meth_chainId[0m
+[32meth_call[0m
+  Contract call:       AgriChain#get
+  From:                0xf39fd6e51aad88f6f4ce6ab8827279cfffb92266
+  To:                  0x5fbdb2315678afecb367f032d93f642f64180aa3
+
+[32meth_chainId[0m
+[32meth_chainId (2)[0m
+[32meth_getCode[0m
+[32meth_blockNumber[0m
+[32meth_chainId[0m
+[32meth_getLogs[0m
+[32meth_chainId[0m
+[32meth_call[0m
+  Contract call:       AgriChain#get
+  From:                0xf39fd6e51aad88f6f4ce6ab8827279cfffb92266
+  To:                  0x5fbdb2315678afecb367f032d93f642f64180aa3
+
+[32meth_chainId[0m
+[32meth_chainId (2)[0m
+[32meth_getCode[0m
+[32meth_blockNumber[0m
+[32meth_chainId[0m
+[32meth_getLogs[0m
+[32meth_chainId[0m
+[32meth_call[0m
+  Contract call:       AgriChain#get
+  From:                0xf39fd6e51aad88f6f4ce6ab8827279cfffb92266
+  To:                  0x5fbdb2315678afecb367f032d93f642f64180aa3
+
+[32meth_call[0m
+  Contract call:       AgriChain#get
+  From:                0xf39fd6e51aad88f6f4ce6ab8827279cfffb92266
+  To:                  0x5fbdb2315678afecb367f032d93f642f64180aa3
+
+[32meth_call[0m
+  Contract call:       AgriChain#get
+  From:                0xf39fd6e51aad88f6f4ce6ab8827279cfffb92266
+  To:                  0x5fbdb2315678afecb367f032d93f642f64180aa3
+
+[32meth_call[0m
+  Contract call:       AgriChain#get
+  From:                0xf39fd6e51aad88f6f4ce6ab8827279cfffb92266
+  To:                  0x5fbdb2315678afecb367f032d93f642f64180aa3
+
+[32meth_chainId[0m
+[32meth_call[0m
+  Contract call:       AgriChain#get
+  From:                0xf39fd6e51aad88f6f4ce6ab8827279cfffb92266
+  To:                  0x5fbdb2315678afecb367f032d93f642f64180aa3
+
+[32meth_call[0m
+  Contract call:       AgriChain#get
+  From:                0xf39fd6e51aad88f6f4ce6ab8827279cfffb92266
+  To:                  0x5fbdb2315678afecb367f032d93f642f64180aa3
+
+[32meth_call[0m
+  Contract call:       AgriChain#get
+  From:                0xf39fd6e51aad88f6f4ce6ab8827279cfffb92266
+  To:                  0x5fbdb2315678afecb367f032d93f642f64180aa3
+
+[32meth_call[0m
+  Contract call:       AgriChain#get
+  From:                0xf39fd6e51aad88f6f4ce6ab8827279cfffb92266
+  To:                  0x5fbdb2315678afecb367f032d93f642f64180aa3
+
+PASS Web3 read-only browser 390
+[32meth_chainId[0m
+[32meth_chainId (2)[0m
+[32meth_getCode[0m
+[32meth_blockNumber[0m
+[32meth_chainId[0m
+[32meth_getLogs[0m
+[32meth_chainId[0m
+[32meth_call[0m
+  Contract call:       AgriChain#get
+  From:                0xf39fd6e51aad88f6f4ce6ab8827279cfffb92266
+  To:                  0x5fbdb2315678afecb367f032d93f642f64180aa3
+
+[32meth_call[0m
+  Contract call:       AgriChain#get
+  From:                0xf39fd6e51aad88f6f4ce6ab8827279cfffb92266
+  To:                  0x5fbdb2315678afecb367f032d93f642f64180aa3
+
+[32meth_call[0m
+  Contract call:       AgriChain#get
+  From:                0xf39fd6e51aad88f6f4ce6ab8827279cfffb92266
+  To:                  0x5fbdb2315678afecb367f032d93f642f64180aa3
+
+[32meth_call[0m
+  Contract call:       AgriChain#get
+  From:                0xf39fd6e51aad88f6f4ce6ab8827279cfffb92266
+  To:                  0x5fbdb2315678afecb367f032d93f642f64180aa3
+
+[32meth_chainId[0m
+[32meth_call[0m
+  Contract call:       AgriChain#get
+  From:                0xf39fd6e51aad88f6f4ce6ab8827279cfffb92266
+  To:                  0x5fbdb2315678afecb367f032d93f642f64180aa3
+
+[32meth_call[0m
+  Contract call:       AgriChain#get
+  From:                0xf39fd6e51aad88f6f4ce6ab8827279cfffb92266
+  To:                  0x5fbdb2315678afecb367f032d93f642f64180aa3
+
+[32meth_call[0m
+  Contract call:       AgriChain#get
+  From:                0xf39fd6e51aad88f6f4ce6ab8827279cfffb92266
+  To:                  0x5fbdb2315678afecb367f032d93f642f64180aa3
+
+[32meth_call[0m
+  Contract call:       AgriChain#get
+  From:                0xf39fd6e51aad88f6f4ce6ab8827279cfffb92266
+  To:                  0x5fbdb2315678afecb367f032d93f642f64180aa3
+
+[32meth_chainId[0m
+[32meth_chainId (2)[0m
+[32meth_getCode[0m
+[32meth_blockNumber[0m
+[32meth_chainId[0m
+[32meth_getLogs[0m
+[32meth_chainId[0m
+[32meth_call[0m
+  Contract call:       AgriChain#get
+  From:                0xf39fd6e51aad88f6f4ce6ab8827279cfffb92266
+  To:                  0x5fbdb2315678afecb367f032d93f642f64180aa3
+
+[32meth_call[0m
+  Contract call:       AgriChain#get
+  From:                0xf39fd6e51aad88f6f4ce6ab8827279cfffb92266
+  To:                  0x5fbdb2315678afecb367f032d93f642f64180aa3
+
+[32meth_call[0m
+  Contract call:       AgriChain#get
+  From:                0xf39fd6e51aad88f6f4ce6ab8827279cfffb92266
+  To:                  0x5fbdb2315678afecb367f032d93f642f64180aa3
+
+[32meth_call[0m
+  Contract call:       AgriChain#get
+  From:                0xf39fd6e51aad88f6f4ce6ab8827279cfffb92266
+  To:                  0x5fbdb2315678afecb367f032d93f642f64180aa3
+
+[32meth_chainId[0m
+[32meth_call[0m
+  Contract call:       AgriChain#get
+  From:                0xf39fd6e51aad88f6f4ce6ab8827279cfffb92266
+  To:                  0x5fbdb2315678afecb367f032d93f642f64180aa3
+
+[32meth_call[0m
+  Contract call:       AgriChain#get
+  From:                0xf39fd6e51aad88f6f4ce6ab8827279cfffb92266
+  To:                  0x5fbdb2315678afecb367f032d93f642f64180aa3
+
+[32meth_call[0m
+  Contract call:       AgriChain#get
+  From:                0xf39fd6e51aad88f6f4ce6ab8827279cfffb92266
+  To:                  0x5fbdb2315678afecb367f032d93f642f64180aa3
+
+[32meth_call[0m
+  Contract call:       AgriChain#get
+  From:                0xf39fd6e51aad88f6f4ce6ab8827279cfffb92266
+  To:                  0x5fbdb2315678afecb367f032d93f642f64180aa3
+
+[32meth_chainId[0m
+[32meth_chainId (2)[0m
+[32meth_getCode[0m
+[32meth_blockNumber[0m
+[32meth_chainId[0m
+[32meth_getLogs[0m
+[32meth_chainId[0m
+[32meth_call[0m
+  Contract call:       AgriChain#get
+  From:                0xf39fd6e51aad88f6f4ce6ab8827279cfffb92266
+  To:                  0x5fbdb2315678afecb367f032d93f642f64180aa3
+
+[32meth_chainId[0m
+[32meth_chainId (2)[0m
+[32meth_getCode[0m
+[32meth_blockNumber[0m
+[32meth_chainId[0m
+[32meth_getLogs[0m
+[32meth_chainId[0m
+[32meth_call[0m
+  Contract call:       AgriChain#get
+  From:                0xf39fd6e51aad88f6f4ce6ab8827279cfffb92266
+  To:                  0x5fbdb2315678afecb367f032d93f642f64180aa3
+
+[32meth_chainId[0m
+[32meth_chainId (2)[0m
+[32meth_getCode[0m
+[32meth_blockNumber[0m
+[32meth_chainId[0m
+[32meth_getLogs[0m
+[32meth_chainId[0m
+[32meth_call[0m
+  Contract call:       AgriChain#get
+  From:                0xf39fd6e51aad88f6f4ce6ab8827279cfffb92266
+  To:                  0x5fbdb2315678afecb367f032d93f642f64180aa3
+
+[32meth_call[0m
+  Contract call:       AgriChain#get
+  From:                0xf39fd6e51aad88f6f4ce6ab8827279cfffb92266
+  To:                  0x5fbdb2315678afecb367f032d93f642f64180aa3
+
+[32meth_call[0m
+  Contract call:       AgriChain#get
+  From:                0xf39fd6e51aad88f6f4ce6ab8827279cfffb92266
+  To:                  0x5fbdb2315678afecb367f032d93f642f64180aa3
+
+[32meth_call[0m
+  Contract call:       AgriChain#get
+  From:                0xf39fd6e51aad88f6f4ce6ab8827279cfffb92266
+  To:                  0x5fbdb2315678afecb367f032d93f642f64180aa3
+
+[32meth_chainId[0m
+[32meth_call[0m
+  Contract call:       AgriChain#get
+  From:                0xf39fd6e51aad88f6f4ce6ab8827279cfffb92266
+  To:                  0x5fbdb2315678afecb367f032d93f642f64180aa3
+
+[32meth_call[0m
+  Contract call:       AgriChain#get
+  From:                0xf39fd6e51aad88f6f4ce6ab8827279cfffb92266
+  To:                  0x5fbdb2315678afecb367f032d93f642f64180aa3
+
+[32meth_call[0m
+  Contract call:       AgriChain#get
+  From:                0xf39fd6e51aad88f6f4ce6ab8827279cfffb92266
+  To:                  0x5fbdb2315678afecb367f032d93f642f64180aa3
+
+[32meth_call[0m
+  Contract call:       AgriChain#get
+  From:                0xf39fd6e51aad88f6f4ce6ab8827279cfffb92266
+  To:                  0x5fbdb2315678afecb367f032d93f642f64180aa3
+
+PASS Web3 read-only browser 768
+[32meth_chainId[0m
+[32meth_chainId (2)[0m
+[32meth_getCode[0m
+[32meth_blockNumber[0m
+[32meth_chainId[0m
+[32meth_getLogs[0m
+[32meth_chainId[0m
+[32meth_call[0m
+  Contract call:       AgriChain#get
+  From:                0xf39fd6e51aad88f6f4ce6ab8827279cfffb92266
+  To:                  0x5fbdb2315678afecb367f032d93f642f64180aa3
+
+[32meth_call[0m
+  Contract call:       AgriChain#get
+  From:                0xf39fd6e51aad88f6f4ce6ab8827279cfffb92266
+  To:                  0x5fbdb2315678afecb367f032d93f642f64180aa3
+
+[32meth_call[0m
+  Contract call:       AgriChain#get
+  From:                0xf39fd6e51aad88f6f4ce6ab8827279cfffb92266
+  To:                  0x5fbdb2315678afecb367f032d93f642f64180aa3
+
+[32meth_call[0m
+  Contract call:       AgriChain#get
+  From:                0xf39fd6e51aad88f6f4ce6ab8827279cfffb92266
+  To:                  0x5fbdb2315678afecb367f032d93f642f64180aa3
+
+[32meth_chainId[0m
+[32meth_call[0m
+  Contract call:       AgriChain#get
+  From:                0xf39fd6e51aad88f6f4ce6ab8827279cfffb92266
+  To:                  0x5fbdb2315678afecb367f032d93f642f64180aa3
+
+[32meth_call[0m
+  Contract call:       AgriChain#get
+  From:                0xf39fd6e51aad88f6f4ce6ab8827279cfffb92266
+  To:                  0x5fbdb2315678afecb367f032d93f642f64180aa3
+
+[32meth_call[0m
+  Contract call:       AgriChain#get
+  From:                0xf39fd6e51aad88f6f4ce6ab8827279cfffb92266
+  To:                  0x5fbdb2315678afecb367f032d93f642f64180aa3
+
+[32meth_call[0m
+  Contract call:       AgriChain#get
+  From:                0xf39fd6e51aad88f6f4ce6ab8827279cfffb92266
+  To:                  0x5fbdb2315678afecb367f032d93f642f64180aa3
+
+[32meth_chainId[0m
+[32meth_chainId (2)[0m
+[32meth_getCode[0m
+[32meth_blockNumber[0m
+[32meth_chainId[0m
+[32meth_getLogs[0m
+[32meth_chainId[0m
+[32meth_call[0m
+  Contract call:       AgriChain#get
+  From:                0xf39fd6e51aad88f6f4ce6ab8827279cfffb92266
+  To:                  0x5fbdb2315678afecb367f032d93f642f64180aa3
+
+[32meth_call[0m
+  Contract call:       AgriChain#get
+  From:                0xf39fd6e51aad88f6f4ce6ab8827279cfffb92266
+  To:                  0x5fbdb2315678afecb367f032d93f642f64180aa3
+
+[32meth_call[0m
+  Contract call:       AgriChain#get
+  From:                0xf39fd6e51aad88f6f4ce6ab8827279cfffb92266
+  To:                  0x5fbdb2315678afecb367f032d93f642f64180aa3
+
+[32meth_call[0m
+  Contract call:       AgriChain#get
+  From:                0xf39fd6e51aad88f6f4ce6ab8827279cfffb92266
+  To:                  0x5fbdb2315678afecb367f032d93f642f64180aa3
+
+[32meth_chainId[0m
+[32meth_call[0m
+  Contract call:       AgriChain#get
+  From:                0xf39fd6e51aad88f6f4ce6ab8827279cfffb92266
+  To:                  0x5fbdb2315678afecb367f032d93f642f64180aa3
+
+[32meth_call[0m
+  Contract call:       AgriChain#get
+  From:                0xf39fd6e51aad88f6f4ce6ab8827279cfffb92266
+  To:                  0x5fbdb2315678afecb367f032d93f642f64180aa3
+
+[32meth_call[0m
+  Contract call:       AgriChain#get
+  From:                0xf39fd6e51aad88f6f4ce6ab8827279cfffb92266
+  To:                  0x5fbdb2315678afecb367f032d93f642f64180aa3
+
+[32meth_call[0m
+  Contract call:       AgriChain#get
+  From:                0xf39fd6e51aad88f6f4ce6ab8827279cfffb92266
+  To:                  0x5fbdb2315678afecb367f032d93f642f64180aa3
+
+[32meth_chainId[0m
+[32meth_chainId (2)[0m
+[32meth_getCode[0m
+[32meth_blockNumber[0m
+[32meth_chainId[0m
+[32meth_getLogs[0m
+[32meth_chainId[0m
+[32meth_call[0m
+  Contract call:       AgriChain#get
+  From:                0xf39fd6e51aad88f6f4ce6ab8827279cfffb92266
+  To:                  0x5fbdb2315678afecb367f032d93f642f64180aa3
+
+[32meth_chainId[0m
+[32meth_chainId (2)[0m
+[32meth_getCode[0m
+[32meth_blockNumber[0m
+[32meth_chainId[0m
+[32meth_getLogs[0m
+[32meth_chainId[0m
+[32meth_call[0m
+  Contract call:       AgriChain#get
+  From:                0xf39fd6e51aad88f6f4ce6ab8827279cfffb92266
+  To:                  0x5fbdb2315678afecb367f032d93f642f64180aa3
+
+[32meth_chainId[0m
+[32meth_chainId (2)[0m
+[32meth_getCode[0m
+[32meth_blockNumber[0m
+[32meth_chainId[0m
+[32meth_getLogs[0m
+[32meth_chainId[0m
+[32meth_call[0m
+  Contract call:       AgriChain#get
+  From:                0xf39fd6e51aad88f6f4ce6ab8827279cfffb92266
+  To:                  0x5fbdb2315678afecb367f032d93f642f64180aa3
+
+[32meth_call[0m
+  Contract call:       AgriChain#get
+  From:                0xf39fd6e51aad88f6f4ce6ab8827279cfffb92266
+  To:                  0x5fbdb2315678afecb367f032d93f642f64180aa3
+
+[32meth_call[0m
+  Contract call:       AgriChain#get
+  From:                0xf39fd6e51aad88f6f4ce6ab8827279cfffb92266
+  To:                  0x5fbdb2315678afecb367f032d93f642f64180aa3
+
+[32meth_call[0m
+  Contract call:       AgriChain#get
+  From:                0xf39fd6e51aad88f6f4ce6ab8827279cfffb92266
+  To:                  0x5fbdb2315678afecb367f032d93f642f64180aa3
+
+[32meth_chainId[0m
+[32meth_call[0m
+  Contract call:       AgriChain#get
+  From:                0xf39fd6e51aad88f6f4ce6ab8827279cfffb92266
+  To:                  0x5fbdb2315678afecb367f032d93f642f64180aa3
+
+[32meth_call[0m
+  Contract call:       AgriChain#get
+  From:                0xf39fd6e51aad88f6f4ce6ab8827279cfffb92266
+  To:                  0x5fbdb2315678afecb367f032d93f642f64180aa3
+
+[32meth_call[0m
+  Contract call:       AgriChain#get
+  From:                0xf39fd6e51aad88f6f4ce6ab8827279cfffb92266
+  To:                  0x5fbdb2315678afecb367f032d93f642f64180aa3
+
+[32meth_call[0m
+  Contract call:       AgriChain#get
+  From:                0xf39fd6e51aad88f6f4ce6ab8827279cfffb92266
+  To:                  0x5fbdb2315678afecb367f032d93f642f64180aa3
+
+PASS Web3 read-only browser 1440
+> C:\PROJECT\BLOCKCHAIN\cleanroom\.runtime\node.exe scripts/live-failures.cjs
+[32meth_chainId[0m
+[32meth_accounts[0m
+[32meth_accounts (2)[0m
+[32meth_accounts (3)[0m
+[32meth_accounts (4)[0m
+[32meth_accounts (5)[0m
+[31meth_call[0m
+  Contract call:       AgriChain#register
+  From:                0x3c44cdddb6a900fa2b585dd299e03d12fa4293bc
+  To:                  0x5fbdb2315678afecb367f032d93f642f64180aa3
+
+  Error: VM Exception while processing transaction: reverted with an unrecognized custom error (return data: 0xa6532e5d)
+
+[32meth_chainId[0m
+PASS carrier cannot register reverted InvalidTransition
+[31meth_call[0m
+  Contract call:       AgriChain#register
+  From:                0x15d34aaf54267db7d7c367839aaf71a00a2c6a65
+  To:                  0x5fbdb2315678afecb367f032d93f642f64180aa3
+
+  Error: VM Exception while processing transaction: reverted with an unrecognized custom error (return data: 0xa6532e5d)
+
+[32meth_chainId[0m
+PASS inspector cannot register reverted InvalidTransition
+[31meth_call[0m
+  Contract call:       AgriChain#register
+  From:                0x70997970c51812dc3a010c7d01b50e0d17dc79c8
+  To:                  0x5fbdb2315678afecb367f032d93f642f64180aa3
+
+  Error: VM Exception while processing transaction: reverted with an unrecognized custom error (return data: 0xcf5639d2)
+
+[32meth_chainId[0m
+PASS zero weight rejected reverted InvalidProfile
+[31meth_call[0m
+  Contract call:       AgriChain#register
+  From:                0x70997970c51812dc3a010c7d01b50e0d17dc79c8
+  To:                  0x5fbdb2315678afecb367f032d93f642f64180aa3
+
+  Error: VM Exception while processing transaction: reverted with an unrecognized custom error (return data: 0xcf5639d2)
+
+[32meth_chainId[0m
+PASS latitude out of range rejected reverted InvalidProfile
+[31meth_call[0m
+  Contract call:       AgriChain#register
+  From:                0x70997970c51812dc3a010c7d01b50e0d17dc79c8
+  To:                  0x5fbdb2315678afecb367f032d93f642f64180aa3
+
+  Error: VM Exception while processing transaction: reverted with an unrecognized custom error (return data: 0xa6532e5d)
+
+[32meth_chainId[0m
+PASS lowercase batch id rejected reverted InvalidTransition
+[32meth_blockNumber[0m
+[32meth_estimateGas[0m
+[32meth_sendTransaction[0m
+  Contract call:       AgriChain#register
+  Transaction:         0x66ba5229ba157d1503c391ba8301e90a200738e30dd22c1b37f9e34afe666256
+  From:                0x70997970c51812dc3a010c7d01b50e0d17dc79c8
+  To:                  0x5fbdb2315678afecb367f032d93f642f64180aa3
+  Value:               0 ETH
+  Gas used:            277862 of 277862
+  Block #48:           0xfff2f73fec159e65371a3bcc5c29cc5835388b7d42eb982808c4444ea19980a2
+
+[32meth_chainId[0m
+[32meth_getTransactionByHash[0m
+[32meth_chainId[0m
+[32meth_getTransactionReceipt[0m
+[31meth_call[0m
+  Contract call:       AgriChain#register
+  From:                0x70997970c51812dc3a010c7d01b50e0d17dc79c8
+  To:                  0x5fbdb2315678afecb367f032d93f642f64180aa3
+
+  Error: VM Exception while processing transaction: reverted with an unrecognized custom error (return data: 0xa6532e5d)
+
+[32meth_chainId[0m
+PASS duplicate batch id rejected reverted InvalidTransition
+[31meth_call[0m
+  Contract call:       AgriChain#approveQuality
+  From:                0x70997970c51812dc3a010c7d01b50e0d17dc79c8
+  To:                  0x5fbdb2315678afecb367f032d93f642f64180aa3
+
+  Error: VM Exception while processing transaction: reverted with an unrecognized custom error (return data: 0xa6532e5d)
+
+[32meth_chainId[0m
+PASS producer cannot approve quality reverted InvalidTransition
+[31meth_call[0m
+  Contract call:       AgriChain#approveQuality
+  From:                0x15d34aaf54267db7d7c367839aaf71a00a2c6a65
+  To:                  0x5fbdb2315678afecb367f032d93f642f64180aa3
+
+  Error: VM Exception while processing transaction: reverted with an unrecognized custom error (return data: 0xa6532e5d)
+
+[32meth_chainId[0m
+PASS inspector approve with wrong hash rejected reverted InvalidTransition
+[31meth_call[0m
+  Contract call:       AgriChain#initiateHandover
+  From:                0x70997970c51812dc3a010c7d01b50e0d17dc79c8
+  To:                  0x5fbdb2315678afecb367f032d93f642f64180aa3
+
+  Error: VM Exception while processing transaction: reverted with an unrecognized custom error (return data: 0xa6532e5d)
+
+[32meth_chainId[0m
+PASS handover blocked before approval reverted InvalidTransition
+[32meth_blockNumber[0m
+[32meth_estimateGas[0m
+[32meth_sendTransaction[0m
+  Contract call:       AgriChain#approveQuality
+  Transaction:         0x3813babfda05f3775bf2c6ca68cb8bb2a7ab3ccd508093f39744d1704d17c707
+  From:                0x15d34aaf54267db7d7c367839aaf71a00a2c6a65
+  To:                  0x5fbdb2315678afecb367f032d93f642f64180aa3
+  Value:               0 ETH
+  Gas used:            42680 of 42680
+  Block #49:           0x86b57145c4acc20d17d0efd95756e11fe87d4647c2bb88bd29fbc289b4eeb185
+
+[32meth_chainId[0m
+[32meth_getTransactionByHash[0m
+[32meth_chainId[0m
+[32meth_getTransactionReceipt[0m
+[31meth_call[0m
+  Contract call:       AgriChain#approveQuality
+  From:                0x15d34aaf54267db7d7c367839aaf71a00a2c6a65
+  To:                  0x5fbdb2315678afecb367f032d93f642f64180aa3
+
+  Error: VM Exception while processing transaction: reverted with an unrecognized custom error (return data: 0xa6532e5d)
+
+[32meth_chainId[0m
+PASS cannot approve twice (state order) reverted InvalidTransition
+[31meth_call[0m
+  Contract call:       AgriChain#sell
+  From:                0x90f79bf6eb2c4f870365e785982e1f101e93b906
+  To:                  0x5fbdb2315678afecb367f032d93f642f64180aa3
+
+  Error: VM Exception while processing transaction: reverted with an unrecognized custom error (return data: 0xa6532e5d)
+
+[32meth_chainId[0m
+PASS retailer cannot sell batch it does not own reverted InvalidTransition
+[31meth_call[0m
+  Contract call:       AgriChain#initiateHandover
+  From:                0x70997970c51812dc3a010c7d01b50e0d17dc79c8
+  To:                  0x5fbdb2315678afecb367f032d93f642f64180aa3
+
+  Error: VM Exception while processing transaction: reverted with an unrecognized custom error (return data: 0x82b42900)
+
+[32meth_chainId[0m
+PASS producer cannot hand over straight to retailer reverted Unauthorized
+[32meth_blockNumber[0m
+[32meth_estimateGas[0m
+[32meth_sendTransaction[0m
+  Contract call:       AgriChain#initiateHandover
+  Transaction:         0x8394b426b6efbc43877d516821acca4b7f28a83628462f10b8645e34038eb880
+  From:                0x70997970c51812dc3a010c7d01b50e0d17dc79c8
+  To:                  0x5fbdb2315678afecb367f032d93f642f64180aa3
+  Value:               0 ETH
+  Gas used:            117849 of 117849
+  Block #50:           0x3a4f906f5b303b30e758ba56439b4e322c95050f6391ed06372ff7f42cae05e1
+
+[32meth_chainId[0m
+[32meth_getTransactionByHash[0m
+[32meth_chainId[0m
+[32meth_getTransactionReceipt[0m
+[31meth_call[0m
+  Contract call:       AgriChain#confirmHandover
+  From:                0x3c44cdddb6a900fa2b585dd299e03d12fa4293bc
+  To:                  0x5fbdb2315678afecb367f032d93f642f64180aa3
+
+  Error: VM Exception while processing transaction: reverted with an unrecognized custom error (return data: 0xa6532e5d)
+
+[32meth_chainId[0m
+PASS wrong confirmation code rejected reverted InvalidTransition
+[31meth_call[0m
+  Contract call:       AgriChain#confirmHandover
+  From:                0x90f79bf6eb2c4f870365e785982e1f101e93b906
+  To:                  0x5fbdb2315678afecb367f032d93f642f64180aa3
+
+  Error: VM Exception while processing transaction: reverted with an unrecognized custom error (return data: 0xa6532e5d)
+
+[32meth_chainId[0m
+PASS non-recipient cannot confirm reverted InvalidTransition
+[32meth_blockNumber[0m
+[32meth_estimateGas[0m
+[32meth_sendTransaction[0m
+  Contract call:       AgriChain#cancelHandover
+  Transaction:         0xa13efcd67be33ab700896900a4ac115f71f9574caaf659aa0955eb21e71a7074
+  From:                0x70997970c51812dc3a010c7d01b50e0d17dc79c8
+  To:                  0x5fbdb2315678afecb367f032d93f642f64180aa3
+  Value:               0 ETH
+  Gas used:            37787 of 47233
+  Block #51:           0x1b8c7761266050d4e294ee8d6ba82b4459b71c401e46feaf66dad0fe069abd54
+
+[32meth_chainId[0m
+[32meth_getTransactionByHash[0m
+[32meth_chainId[0m
+[32meth_getTransactionReceipt[0m
+[31meth_call[0m
+  Contract call:       AgriChain#initiateHandover
+  From:                0x70997970c51812dc3a010c7d01b50e0d17dc79c8
+  To:                  0x5fbdb2315678afecb367f032d93f642f64180aa3
+
+  Error: VM Exception while processing transaction: reverted with an unrecognized custom error (return data: 0x6606a462)
+
+[32meth_chainId[0m
+PASS handover code cannot be reused reverted InvalidCode
+[31meth_call[0m
+  Contract call:       AgriChain#approveQuality
+  From:                0xf39fd6e51aad88f6f4ce6ab8827279cfffb92266
+  To:                  0x5fbdb2315678afecb367f032d93f642f64180aa3
+
+  Error: VM Exception while processing transaction: reverted with an unrecognized custom error (return data: 0xa6532e5d)
+
+[32meth_chainId[0m
+PASS admin cannot approve quality reverted InvalidTransition
+[31meth_call[0m
+  Contract call:       AgriChain#assign
+  From:                0x70997970c51812dc3a010c7d01b50e0d17dc79c8
+  To:                  0x5fbdb2315678afecb367f032d93f642f64180aa3
+
+  Error: VM Exception while processing transaction: reverted with an unrecognized custom error (return data: 0x82b42900)
+
+[32meth_chainId[0m
+PASS non-admin cannot assign roles reverted Unauthorized
+[32meth_blockNumber[0m
+[32meth_estimateGas[0m
+[32meth_sendTransaction[0m
+  Contract call:       AgriChain#register
+  Transaction:         0x95cb62f74359f74a96ca6964cd93ef84a13c659989094be34a96e8604afe0cad
+  From:                0x70997970c51812dc3a010c7d01b50e0d17dc79c8
+  To:                  0x5fbdb2315678afecb367f032d93f642f64180aa3
+  Value:               0 ETH
+  Gas used:            277862 of 277862
+  Block #52:           0xf97ff9cc0b5bbd1c99effe71c7c03bd7ed1cb457873e361ccce76f01cda67785
+
+[32meth_chainId[0m
+[32meth_getTransactionByHash[0m
+[32meth_chainId[0m
+[32meth_getTransactionReceipt[0m
+[32meth_chainId[0m
+[32meth_chainId (2)[0m
+[32meth_getCode[0m
+[32meth_blockNumber[0m
+[32meth_chainId[0m
+[32meth_getLogs[0m
+[32meth_chainId[0m
+[32meth_call[0m
+  Contract call:       AgriChain#get
+  From:                0xf39fd6e51aad88f6f4ce6ab8827279cfffb92266
+  To:                  0x5fbdb2315678afecb367f032d93f642f64180aa3
+
+PASS tampered/mismatched metadata flagged by API issue=Hồ sơ hoặc khai báo không khớp
+PASS cross-origin upload rejected (403) 
+PASS invalid batch id rejected (400) 
+[32meth_chainId[0m
+[32meth_chainId (2)[0m
+[32meth_getCode[0m
+[32meth_blockNumber[0m
+[32meth_chainId[0m
+[32meth_getLogs[0m
+PASS unknown batch returns empty list 
+PASS invalid metadata rejected (422) 
+PASS /verify/<id> served without wallet 
+PASS unknown QR route renders (client shows not found) 
+PASS IPFS unavailable: upload returns 503 
+[32meth_chainId[0m
+[32meth_chainId (2)[0m
+[32meth_getCode[0m
+[32meth_blockNumber[0m
+[32meth_chainId[0m
+[32meth_getLogs[0m
+[32meth_chainId[0m
+[32meth_call[0m
+  Contract call:       AgriChain#get
+  From:                0xf39fd6e51aad88f6f4ce6ab8827279cfffb92266
+  To:                  0x5fbdb2315678afecb367f032d93f642f64180aa3
+
+PASS IPFS unavailable: batch shown as unverified, no fake data issue=Không đọc được hồ sơ IPFS hợp lệ
+PASS IPFS restored: same CID returned (content addressed) 
+PASS live failure suite: 27 checks
+> C:\PROJECT\BLOCKCHAIN\cleanroom\.runtime\node.exe scripts/ui-e2e.mjs
+[32meth_chainId[0m
+[32meth_chainId (2)[0m
+[32meth_getCode[0m
+[32meth_blockNumber[0m
+[32meth_chainId[0m
+[32meth_getLogs[0m
+[32meth_chainId[0m
+[32meth_call[0m
+  Contract call:       AgriChain#get
+  From:                0xf39fd6e51aad88f6f4ce6ab8827279cfffb92266
+  To:                  0x5fbdb2315678afecb367f032d93f642f64180aa3
+
+[32meth_call[0m
+  Contract call:       AgriChain#get
+  From:                0xf39fd6e51aad88f6f4ce6ab8827279cfffb92266
+  To:                  0x5fbdb2315678afecb367f032d93f642f64180aa3
+
+[32meth_call[0m
+  Contract call:       AgriChain#get
+  From:                0xf39fd6e51aad88f6f4ce6ab8827279cfffb92266
+  To:                  0x5fbdb2315678afecb367f032d93f642f64180aa3
+
+[32meth_call[0m
+  Contract call:       AgriChain#get
+  From:                0xf39fd6e51aad88f6f4ce6ab8827279cfffb92266
+  To:                  0x5fbdb2315678afecb367f032d93f642f64180aa3
+
+[32meth_chainId[0m
+[32meth_call[0m
+  Contract call:       AgriChain#get
+  From:                0xf39fd6e51aad88f6f4ce6ab8827279cfffb92266
+  To:                  0x5fbdb2315678afecb367f032d93f642f64180aa3
+
+[32meth_call[0m
+  Contract call:       AgriChain#get
+  From:                0xf39fd6e51aad88f6f4ce6ab8827279cfffb92266
+  To:                  0x5fbdb2315678afecb367f032d93f642f64180aa3
+
+[32meth_call[0m
+  Contract call:       AgriChain#get
+  From:                0xf39fd6e51aad88f6f4ce6ab8827279cfffb92266
+  To:                  0x5fbdb2315678afecb367f032d93f642f64180aa3
+
+[32meth_call[0m
+  Contract call:       AgriChain#get
+  From:                0xf39fd6e51aad88f6f4ce6ab8827279cfffb92266
+  To:                  0x5fbdb2315678afecb367f032d93f642f64180aa3
+
+[32meth_chainId[0m
+[32meth_call[0m
+  Contract call:       AgriChain#get
+  From:                0xf39fd6e51aad88f6f4ce6ab8827279cfffb92266
+  To:                  0x5fbdb2315678afecb367f032d93f642f64180aa3
+
+[32meth_call[0m
+  Contract call:       AgriChain#get
+  From:                0xf39fd6e51aad88f6f4ce6ab8827279cfffb92266
+  To:                  0x5fbdb2315678afecb367f032d93f642f64180aa3
+
+[32meth_chainId[0m
+[32meth_getBalance[0m
+[32meth_chainId[0m
+[32meth_getCode[0m
+[32meth_blockNumber[0m
+[32meth_call[0m
+  Contract call:       AgriChain#role
+  From:                0x70997970c51812dc3a010c7d01b50e0d17dc79c8
+  To:                  0x5fbdb2315678afecb367f032d93f642f64180aa3
+
+[32meth_blockNumber[0m
+[32meth_chainId[0m
+[32meth_getLogs[0m
+[32meth_chainId[0m
+[32meth_call[0m
+  Contract call:       AgriChain#get
+  From:                0xf39fd6e51aad88f6f4ce6ab8827279cfffb92266
+  To:                  0x5fbdb2315678afecb367f032d93f642f64180aa3
+
+[32meth_call[0m
+  Contract call:       AgriChain#get
+  From:                0xf39fd6e51aad88f6f4ce6ab8827279cfffb92266
+  To:                  0x5fbdb2315678afecb367f032d93f642f64180aa3
+
+[32meth_call[0m
+  Contract call:       AgriChain#get
+  From:                0xf39fd6e51aad88f6f4ce6ab8827279cfffb92266
+  To:                  0x5fbdb2315678afecb367f032d93f642f64180aa3
+
+[32meth_call[0m
+  Contract call:       AgriChain#get
+  From:                0xf39fd6e51aad88f6f4ce6ab8827279cfffb92266
+  To:                  0x5fbdb2315678afecb367f032d93f642f64180aa3
+
+[32meth_chainId[0m
+[32meth_call[0m
+  Contract call:       AgriChain#get
+  From:                0xf39fd6e51aad88f6f4ce6ab8827279cfffb92266
+  To:                  0x5fbdb2315678afecb367f032d93f642f64180aa3
+
+[32meth_call[0m
+  Contract call:       AgriChain#get
+  From:                0xf39fd6e51aad88f6f4ce6ab8827279cfffb92266
+  To:                  0x5fbdb2315678afecb367f032d93f642f64180aa3
+
+[32meth_call[0m
+  Contract call:       AgriChain#get
+  From:                0xf39fd6e51aad88f6f4ce6ab8827279cfffb92266
+  To:                  0x5fbdb2315678afecb367f032d93f642f64180aa3
+
+[32meth_call[0m
+  Contract call:       AgriChain#get
+  From:                0xf39fd6e51aad88f6f4ce6ab8827279cfffb92266
+  To:                  0x5fbdb2315678afecb367f032d93f642f64180aa3
+
+[32meth_chainId[0m
+[32meth_call[0m
+  Contract call:       AgriChain#get
+  From:                0xf39fd6e51aad88f6f4ce6ab8827279cfffb92266
+  To:                  0x5fbdb2315678afecb367f032d93f642f64180aa3
+
+[32meth_call[0m
+  Contract call:       AgriChain#get
+  From:                0xf39fd6e51aad88f6f4ce6ab8827279cfffb92266
+  To:                  0x5fbdb2315678afecb367f032d93f642f64180aa3
+
+PASS wrong network: wallet_addEthereumChain sent for Hardhat Local (31337) 
+[32meth_chainId[0m
+[32meth_chainId (2)[0m
+[32meth_getCode[0m
+[32meth_getBalance[0m
+[32meth_blockNumber[0m
+[32meth_call[0m
+  Contract call:       AgriChain#role
+  From:                0x70997970c51812dc3a010c7d01b50e0d17dc79c8
+  To:                  0x5fbdb2315678afecb367f032d93f642f64180aa3
+
+[32meth_blockNumber[0m
+[32meth_chainId[0m
+[32meth_getLogs[0m
+[32meth_chainId[0m
+[32meth_call[0m
+  Contract call:       AgriChain#get
+  From:                0xf39fd6e51aad88f6f4ce6ab8827279cfffb92266
+  To:                  0x5fbdb2315678afecb367f032d93f642f64180aa3
+
+[32meth_call[0m
+  Contract call:       AgriChain#get
+  From:                0xf39fd6e51aad88f6f4ce6ab8827279cfffb92266
+  To:                  0x5fbdb2315678afecb367f032d93f642f64180aa3
+
+[32meth_call[0m
+  Contract call:       AgriChain#get
+  From:                0xf39fd6e51aad88f6f4ce6ab8827279cfffb92266
+  To:                  0x5fbdb2315678afecb367f032d93f642f64180aa3
+
+[32meth_call[0m
+  Contract call:       AgriChain#get
+  From:                0xf39fd6e51aad88f6f4ce6ab8827279cfffb92266
+  To:                  0x5fbdb2315678afecb367f032d93f642f64180aa3
+
+[32meth_chainId[0m
+[32meth_call[0m
+  Contract call:       AgriChain#get
+  From:                0xf39fd6e51aad88f6f4ce6ab8827279cfffb92266
+  To:                  0x5fbdb2315678afecb367f032d93f642f64180aa3
+
+[32meth_call[0m
+  Contract call:       AgriChain#get
+  From:                0xf39fd6e51aad88f6f4ce6ab8827279cfffb92266
+  To:                  0x5fbdb2315678afecb367f032d93f642f64180aa3
+
+[32meth_call[0m
+  Contract call:       AgriChain#get
+  From:                0xf39fd6e51aad88f6f4ce6ab8827279cfffb92266
+  To:                  0x5fbdb2315678afecb367f032d93f642f64180aa3
+
+[32meth_call[0m
+  Contract call:       AgriChain#get
+  From:                0xf39fd6e51aad88f6f4ce6ab8827279cfffb92266
+  To:                  0x5fbdb2315678afecb367f032d93f642f64180aa3
+
+[32meth_chainId[0m
+[32meth_call[0m
+  Contract call:       AgriChain#get
+  From:                0xf39fd6e51aad88f6f4ce6ab8827279cfffb92266
+  To:                  0x5fbdb2315678afecb367f032d93f642f64180aa3
+
+[32meth_call[0m
+  Contract call:       AgriChain#get
+  From:                0xf39fd6e51aad88f6f4ce6ab8827279cfffb92266
+  To:                  0x5fbdb2315678afecb367f032d93f642f64180aa3
+
+PASS connect shows address, role, balance, chain Nông trại · 0x7099…79C8 · 9999.9962 ETH · chain 31337
+[32meth_getBalance[0m
+[32meth_blockNumber[0m
+[32meth_call[0m
+  Contract call:       AgriChain#role
+  From:                0x70997970c51812dc3a010c7d01b50e0d17dc79c8
+  To:                  0x5fbdb2315678afecb367f032d93f642f64180aa3
+
+[32meth_blockNumber[0m
+[32meth_call[0m
+  Contract call:       AgriChain#role
+  From:                0x70997970c51812dc3a010c7d01b50e0d17dc79c8
+  To:                  0x5fbdb2315678afecb367f032d93f642f64180aa3
+
+[32meth_call[0m
+  Contract call:       AgriChain#get
+  From:                0x70997970c51812dc3a010c7d01b50e0d17dc79c8
+  To:                  0x5fbdb2315678afecb367f032d93f642f64180aa3
+
+[32meth_estimateGas[0m
+PASS user rejection (4001) shown as "Bạn đã từ chối giao dịch" 
+[32meth_chainId[0m
+[32meth_chainId (2)[0m
+[32meth_getCode[0m
+[32meth_blockNumber[0m
+[32meth_chainId[0m
+[32meth_getLogs[0m
+PASS rejected transaction left no batch on chain 
+[32meth_blockNumber[0m
+[32meth_call[0m
+  Contract call:       AgriChain#role
+  From:                0x70997970c51812dc3a010c7d01b50e0d17dc79c8
+  To:                  0x5fbdb2315678afecb367f032d93f642f64180aa3
+
+[32meth_call[0m
+  Contract call:       AgriChain#get
+  From:                0x70997970c51812dc3a010c7d01b50e0d17dc79c8
+  To:                  0x5fbdb2315678afecb367f032d93f642f64180aa3
+
+[32meth_estimateGas[0m
+[32meth_sendTransaction[0m
+  Contract call:       AgriChain#register
+  Transaction:         0x85db15e3dcf1578b06bf024e7328e948726f1da36add35a05afba76b5c90b667
+  From:                0x70997970c51812dc3a010c7d01b50e0d17dc79c8
+  To:                  0x5fbdb2315678afecb367f032d93f642f64180aa3
+  Value:               0 ETH
+  Gas used:            277342 of 277342
+  Block #53:           0x4edd0c798664a21084e0b0ad93d73a045ecce0f0b87ce57d0100bfa31ee9c99a
+
+[32meth_getTransactionByHash[0m
+[32meth_getTransactionReceipt[0m
+[32meth_chainId[0m
+[32meth_getBalance[0m
+[32meth_blockNumber[0m
+[32meth_call[0m
+  Contract call:       AgriChain#role
+  From:                0x70997970c51812dc3a010c7d01b50e0d17dc79c8
+  To:                  0x5fbdb2315678afecb367f032d93f642f64180aa3
+
+[32meth_chainId[0m
+[32meth_getCode[0m
+[32meth_blockNumber[0m
+[32meth_chainId[0m
+[32meth_getLogs[0m
+[32meth_chainId[0m
+[32meth_call[0m
+  Contract call:       AgriChain#get
+  From:                0xf39fd6e51aad88f6f4ce6ab8827279cfffb92266
+  To:                  0x5fbdb2315678afecb367f032d93f642f64180aa3
+
+PASS confirmed with receipt (block, gas, hash) Đã xác nhận · Block 53 · Gas 277342 · 0x85db15e3dcf1578b06bf024e7328e948726f1da36add35a05afba76b5c90b667
+[32meth_getTransactionReceipt[0m
+PASS receipt re-read from chain independently status=1 block=53 gasUsed=277342
+[32meth_chainId[0m
+[32meth_chainId (2)[0m
+[32meth_getCode[0m
+[32meth_blockNumber[0m
+[32meth_chainId[0m
+[32meth_getLogs[0m
+[32meth_chainId[0m
+[32meth_call[0m
+  Contract call:       AgriChain#get
+  From:                0xf39fd6e51aad88f6f4ce6ab8827279cfffb92266
+  To:                  0x5fbdb2315678afecb367f032d93f642f64180aa3
+
+PASS batch readable via app API with real CID and hash match bafkreicf2qfwfivyucaego4ge47p7jrqgjl5lvz6jtmot5jncfj4dmaoay
+[32meth_chainId[0m
+[32meth_chainId (2)[0m
+[32meth_getCode[0m
+[32meth_blockNumber[0m
+[32meth_chainId[0m
+[32meth_getLogs[0m
+[32meth_chainId[0m
+[32meth_call[0m
+  Contract call:       AgriChain#get
+  From:                0xf39fd6e51aad88f6f4ce6ab8827279cfffb92266
+  To:                  0x5fbdb2315678afecb367f032d93f642f64180aa3
+
+PASS consumer opens /verify/UI-MXXT05QY with no wallet object 
+[32meth_chainId[0m
+[32meth_getBalance[0m
+[32meth_chainId[0m
+[32meth_getCode[0m
+[32meth_blockNumber[0m
+[32meth_call[0m
+  Contract call:       AgriChain#role
+  From:                0x3c44cdddb6a900fa2b585dd299e03d12fa4293bc
+  To:                  0x5fbdb2315678afecb367f032d93f642f64180aa3
+
+[32meth_blockNumber[0m
+[32meth_chainId[0m
+[32meth_getLogs[0m
+[32meth_chainId[0m
+[32meth_call[0m
+  Contract call:       AgriChain#get
+  From:                0xf39fd6e51aad88f6f4ce6ab8827279cfffb92266
+  To:                  0x5fbdb2315678afecb367f032d93f642f64180aa3
+
+[32meth_call[0m
+  Contract call:       AgriChain#get
+  From:                0xf39fd6e51aad88f6f4ce6ab8827279cfffb92266
+  To:                  0x5fbdb2315678afecb367f032d93f642f64180aa3
+
+[32meth_call[0m
+  Contract call:       AgriChain#get
+  From:                0xf39fd6e51aad88f6f4ce6ab8827279cfffb92266
+  To:                  0x5fbdb2315678afecb367f032d93f642f64180aa3
+
+[32meth_call[0m
+  Contract call:       AgriChain#get
+  From:                0xf39fd6e51aad88f6f4ce6ab8827279cfffb92266
+  To:                  0x5fbdb2315678afecb367f032d93f642f64180aa3
+
+[32meth_chainId[0m
+[32meth_call[0m
+  Contract call:       AgriChain#get
+  From:                0xf39fd6e51aad88f6f4ce6ab8827279cfffb92266
+  To:                  0x5fbdb2315678afecb367f032d93f642f64180aa3
+
+[32meth_call[0m
+  Contract call:       AgriChain#get
+  From:                0xf39fd6e51aad88f6f4ce6ab8827279cfffb92266
+  To:                  0x5fbdb2315678afecb367f032d93f642f64180aa3
+
+[32meth_call[0m
+  Contract call:       AgriChain#get
+  From:                0xf39fd6e51aad88f6f4ce6ab8827279cfffb92266
+  To:                  0x5fbdb2315678afecb367f032d93f642f64180aa3
+
+[32meth_call[0m
+  Contract call:       AgriChain#get
+  From:                0xf39fd6e51aad88f6f4ce6ab8827279cfffb92266
+  To:                  0x5fbdb2315678afecb367f032d93f642f64180aa3
+
+[32meth_chainId[0m
+[32meth_call[0m
+  Contract call:       AgriChain#get
+  From:                0xf39fd6e51aad88f6f4ce6ab8827279cfffb92266
+  To:                  0x5fbdb2315678afecb367f032d93f642f64180aa3
+
+[32meth_call[0m
+  Contract call:       AgriChain#get
+  From:                0xf39fd6e51aad88f6f4ce6ab8827279cfffb92266
+  To:                  0x5fbdb2315678afecb367f032d93f642f64180aa3
+
+[32meth_call[0m
+  Contract call:       AgriChain#get
+  From:                0xf39fd6e51aad88f6f4ce6ab8827279cfffb92266
+  To:                  0x5fbdb2315678afecb367f032d93f642f64180aa3
+
+PASS wrong role wallet rejected by UI role check 
+PASS accountsChanged triggers reload 
+[32meth_chainId[0m
+PASS chainChanged triggers reload 
+[32meth_chainId (2)[0m
+[32meth_getCode[0m
+[32meth_chainId[0m
+[32meth_chainId (2)[0m
+[32meth_blockNumber[0m
+[32meth_chainId[0m
+[32meth_getCode[0m
+[32meth_getBalance[0m
+[32meth_blockNumber[0m
+[32meth_call[0m
+  Contract call:       AgriChain#role
+  From:                0x70997970c51812dc3a010c7d01b50e0d17dc79c8
+  To:                  0x5fbdb2315678afecb367f032d93f642f64180aa3
+
+[32meth_chainId[0m
+[32meth_getCode[0m
+[32meth_chainId[0m
+[32meth_getLogs[0m
+[32meth_blockNumber[0m
+[32meth_blockNumber (2)[0m
+[32meth_chainId[0m
+[32meth_call[0m
+  Contract call:       AgriChain#get
+  From:                0xf39fd6e51aad88f6f4ce6ab8827279cfffb92266
+  To:                  0x5fbdb2315678afecb367f032d93f642f64180aa3
+
+[32meth_call[0m
+  Contract call:       AgriChain#get
+  From:                0xf39fd6e51aad88f6f4ce6ab8827279cfffb92266
+  To:                  0x5fbdb2315678afecb367f032d93f642f64180aa3
+
+[32meth_call[0m
+  Contract call:       AgriChain#get
+  From:                0xf39fd6e51aad88f6f4ce6ab8827279cfffb92266
+  To:                  0x5fbdb2315678afecb367f032d93f642f64180aa3
+
+[32meth_call[0m
+  Contract call:       AgriChain#get
+  From:                0xf39fd6e51aad88f6f4ce6ab8827279cfffb92266
+  To:                  0x5fbdb2315678afecb367f032d93f642f64180aa3
+
+[32meth_chainId[0m
+[32meth_getLogs[0m
+[32meth_chainId[0m
+[32meth_getLogs[0m
+[32meth_chainId[0m
+[32meth_call[0m
+  Contract call:       AgriChain#get
+  From:                0xf39fd6e51aad88f6f4ce6ab8827279cfffb92266
+  To:                  0x5fbdb2315678afecb367f032d93f642f64180aa3
+
+[32meth_call[0m
+  Contract call:       AgriChain#get
+  From:                0xf39fd6e51aad88f6f4ce6ab8827279cfffb92266
+  To:                  0x5fbdb2315678afecb367f032d93f642f64180aa3
+
+[32meth_call[0m
+  Contract call:       AgriChain#get
+  From:                0xf39fd6e51aad88f6f4ce6ab8827279cfffb92266
+  To:                  0x5fbdb2315678afecb367f032d93f642f64180aa3
+
+[32meth_call[0m
+  Contract call:       AgriChain#get
+  From:                0xf39fd6e51aad88f6f4ce6ab8827279cfffb92266
+  To:                  0x5fbdb2315678afecb367f032d93f642f64180aa3
+
+[32meth_chainId[0m
+[32meth_call[0m
+  Contract call:       AgriChain#get
+  From:                0xf39fd6e51aad88f6f4ce6ab8827279cfffb92266
+  To:                  0x5fbdb2315678afecb367f032d93f642f64180aa3
+
+[32meth_call[0m
+  Contract call:       AgriChain#get
+  From:                0xf39fd6e51aad88f6f4ce6ab8827279cfffb92266
+  To:                  0x5fbdb2315678afecb367f032d93f642f64180aa3
+
+[32meth_call[0m
+  Contract call:       AgriChain#get
+  From:                0xf39fd6e51aad88f6f4ce6ab8827279cfffb92266
+  To:                  0x5fbdb2315678afecb367f032d93f642f64180aa3
+
+[32meth_call[0m
+  Contract call:       AgriChain#get
+  From:                0xf39fd6e51aad88f6f4ce6ab8827279cfffb92266
+  To:                  0x5fbdb2315678afecb367f032d93f642f64180aa3
+
+[32meth_chainId[0m
+[32meth_call[0m
+  Contract call:       AgriChain#get
+  From:                0xf39fd6e51aad88f6f4ce6ab8827279cfffb92266
+  To:                  0x5fbdb2315678afecb367f032d93f642f64180aa3
+
+[32meth_call[0m
+  Contract call:       AgriChain#get
+  From:                0xf39fd6e51aad88f6f4ce6ab8827279cfffb92266
+  To:                  0x5fbdb2315678afecb367f032d93f642f64180aa3
+
+[32meth_call[0m
+  Contract call:       AgriChain#get
+  From:                0xf39fd6e51aad88f6f4ce6ab8827279cfffb92266
+  To:                  0x5fbdb2315678afecb367f032d93f642f64180aa3
+
+[32meth_call[0m
+  Contract call:       AgriChain#get
+  From:                0xf39fd6e51aad88f6f4ce6ab8827279cfffb92266
+  To:                  0x5fbdb2315678afecb367f032d93f642f64180aa3
+
+[32meth_chainId[0m
+[32meth_call[0m
+  Contract call:       AgriChain#get
+  From:                0xf39fd6e51aad88f6f4ce6ab8827279cfffb92266
+  To:                  0x5fbdb2315678afecb367f032d93f642f64180aa3
+
+[32meth_call[0m
+  Contract call:       AgriChain#get
+  From:                0xf39fd6e51aad88f6f4ce6ab8827279cfffb92266
+  To:                  0x5fbdb2315678afecb367f032d93f642f64180aa3
+
+[32meth_call[0m
+  Contract call:       AgriChain#get
+  From:                0xf39fd6e51aad88f6f4ce6ab8827279cfffb92266
+  To:                  0x5fbdb2315678afecb367f032d93f642f64180aa3
+
+[32meth_chainId[0m
+[32meth_call[0m
+  Contract call:       AgriChain#get
+  From:                0xf39fd6e51aad88f6f4ce6ab8827279cfffb92266
+  To:                  0x5fbdb2315678afecb367f032d93f642f64180aa3
+
+[32meth_call[0m
+  Contract call:       AgriChain#get
+  From:                0xf39fd6e51aad88f6f4ce6ab8827279cfffb92266
+  To:                  0x5fbdb2315678afecb367f032d93f642f64180aa3
+
+[32meth_call[0m
+  Contract call:       AgriChain#get
+  From:                0xf39fd6e51aad88f6f4ce6ab8827279cfffb92266
+  To:                  0x5fbdb2315678afecb367f032d93f642f64180aa3
+
+[32meth_call[0m
+  Contract call:       AgriChain#get
+  From:                0xf39fd6e51aad88f6f4ce6ab8827279cfffb92266
+  To:                  0x5fbdb2315678afecb367f032d93f642f64180aa3
+
+[32meth_chainId[0m
+[32meth_call[0m
+  Contract call:       AgriChain#get
+  From:                0xf39fd6e51aad88f6f4ce6ab8827279cfffb92266
+  To:                  0x5fbdb2315678afecb367f032d93f642f64180aa3
+
+[32meth_call[0m
+  Contract call:       AgriChain#get
+  From:                0xf39fd6e51aad88f6f4ce6ab8827279cfffb92266
+  To:                  0x5fbdb2315678afecb367f032d93f642f64180aa3
+
+[32meth_call[0m
+  Contract call:       AgriChain#get
+  From:                0xf39fd6e51aad88f6f4ce6ab8827279cfffb92266
+  To:                  0x5fbdb2315678afecb367f032d93f642f64180aa3
+
+[32meth_chainId[0m
+[32meth_call[0m
+  Contract call:       AgriChain#get
+  From:                0xf39fd6e51aad88f6f4ce6ab8827279cfffb92266
+  To:                  0x5fbdb2315678afecb367f032d93f642f64180aa3
+
+[32meth_call[0m
+  Contract call:       AgriChain#get
+  From:                0xf39fd6e51aad88f6f4ce6ab8827279cfffb92266
+  To:                  0x5fbdb2315678afecb367f032d93f642f64180aa3
+
+[32meth_call[0m
+  Contract call:       AgriChain#get
+  From:                0xf39fd6e51aad88f6f4ce6ab8827279cfffb92266
+  To:                  0x5fbdb2315678afecb367f032d93f642f64180aa3
+
+[32meth_call[0m
+  Contract call:       AgriChain#get
+  From:                0xf39fd6e51aad88f6f4ce6ab8827279cfffb92266
+  To:                  0x5fbdb2315678afecb367f032d93f642f64180aa3
+
+[32meth_chainId[0m
+[32meth_call[0m
+  Contract call:       AgriChain#get
+  From:                0xf39fd6e51aad88f6f4ce6ab8827279cfffb92266
+  To:                  0x5fbdb2315678afecb367f032d93f642f64180aa3
+
+[32meth_call[0m
+  Contract call:       AgriChain#get
+  From:                0xf39fd6e51aad88f6f4ce6ab8827279cfffb92266
+  To:                  0x5fbdb2315678afecb367f032d93f642f64180aa3
+
+[32meth_call[0m
+  Contract call:       AgriChain#get
+  From:                0xf39fd6e51aad88f6f4ce6ab8827279cfffb92266
+  To:                  0x5fbdb2315678afecb367f032d93f642f64180aa3
+
+[32meth_getBalance[0m
+[32meth_blockNumber[0m
+[32meth_call[0m
+  Contract call:       AgriChain#role
+  From:                0x70997970c51812dc3a010c7d01b50e0d17dc79c8
+  To:                  0x5fbdb2315678afecb367f032d93f642f64180aa3
+
+[32meth_chainId[0m
+[32meth_getBalance[0m
+[32meth_blockNumber[0m
+[32meth_call[0m
+  Contract call:       AgriChain#role
+  From:                0x70997970c51812dc3a010c7d01b50e0d17dc79c8
+  To:                  0x5fbdb2315678afecb367f032d93f642f64180aa3
+
+[32meth_chainId[0m
+[32meth_getCode[0m
+[32meth_blockNumber[0m
+[32meth_chainId[0m
+[32meth_getLogs[0m
+[32meth_chainId[0m
+[32meth_call[0m
+  Contract call:       AgriChain#get
+  From:                0xf39fd6e51aad88f6f4ce6ab8827279cfffb92266
+  To:                  0x5fbdb2315678afecb367f032d93f642f64180aa3
+
+[32meth_call[0m
+  Contract call:       AgriChain#get
+  From:                0xf39fd6e51aad88f6f4ce6ab8827279cfffb92266
+  To:                  0x5fbdb2315678afecb367f032d93f642f64180aa3
+
+[32meth_call[0m
+  Contract call:       AgriChain#get
+  From:                0xf39fd6e51aad88f6f4ce6ab8827279cfffb92266
+  To:                  0x5fbdb2315678afecb367f032d93f642f64180aa3
+
+[32meth_call[0m
+  Contract call:       AgriChain#get
+  From:                0xf39fd6e51aad88f6f4ce6ab8827279cfffb92266
+  To:                  0x5fbdb2315678afecb367f032d93f642f64180aa3
+
+[32meth_chainId[0m
+[32meth_call[0m
+  Contract call:       AgriChain#get
+  From:                0xf39fd6e51aad88f6f4ce6ab8827279cfffb92266
+  To:                  0x5fbdb2315678afecb367f032d93f642f64180aa3
+
+[32meth_call[0m
+  Contract call:       AgriChain#get
+  From:                0xf39fd6e51aad88f6f4ce6ab8827279cfffb92266
+  To:                  0x5fbdb2315678afecb367f032d93f642f64180aa3
+
+[32meth_call[0m
+  Contract call:       AgriChain#get
+  From:                0xf39fd6e51aad88f6f4ce6ab8827279cfffb92266
+  To:                  0x5fbdb2315678afecb367f032d93f642f64180aa3
+
+[32meth_call[0m
+  Contract call:       AgriChain#get
+  From:                0xf39fd6e51aad88f6f4ce6ab8827279cfffb92266
+  To:                  0x5fbdb2315678afecb367f032d93f642f64180aa3
+
+[32meth_chainId[0m
+[32meth_call[0m
+  Contract call:       AgriChain#get
+  From:                0xf39fd6e51aad88f6f4ce6ab8827279cfffb92266
+  To:                  0x5fbdb2315678afecb367f032d93f642f64180aa3
+
+[32meth_call[0m
+  Contract call:       AgriChain#get
+  From:                0xf39fd6e51aad88f6f4ce6ab8827279cfffb92266
+  To:                  0x5fbdb2315678afecb367f032d93f642f64180aa3
+
+[32meth_call[0m
+  Contract call:       AgriChain#get
+  From:                0xf39fd6e51aad88f6f4ce6ab8827279cfffb92266
+  To:                  0x5fbdb2315678afecb367f032d93f642f64180aa3
+
+PASS disconnect revokes dapp permission (wallet_revokePermissions) 
+PASS ui-e2e: 12 checks
+> C:\PROJECT\BLOCKCHAIN\cleanroom\.runtime\node.exe scripts/ui-lifecycle.mjs
+[32meth_chainId[0m
+[32meth_chainId (2)[0m
+[32meth_getCode[0m
+[32meth_blockNumber[0m
+[32meth_getBalance[0m
+[32meth_blockNumber[0m
+[32meth_chainId[0m
+[32meth_getLogs[0m
+[32meth_call[0m
+  Contract call:       AgriChain#role
+  From:                0x70997970c51812dc3a010c7d01b50e0d17dc79c8
+  To:                  0x5fbdb2315678afecb367f032d93f642f64180aa3
+
+[32meth_chainId[0m
+[32meth_call[0m
+  Contract call:       AgriChain#get
+  From:                0xf39fd6e51aad88f6f4ce6ab8827279cfffb92266
+  To:                  0x5fbdb2315678afecb367f032d93f642f64180aa3
+
+[32meth_call[0m
+  Contract call:       AgriChain#get
+  From:                0xf39fd6e51aad88f6f4ce6ab8827279cfffb92266
+  To:                  0x5fbdb2315678afecb367f032d93f642f64180aa3
+
+[32meth_call[0m
+  Contract call:       AgriChain#get
+  From:                0xf39fd6e51aad88f6f4ce6ab8827279cfffb92266
+  To:                  0x5fbdb2315678afecb367f032d93f642f64180aa3
+
+[32meth_call[0m
+  Contract call:       AgriChain#get
+  From:                0xf39fd6e51aad88f6f4ce6ab8827279cfffb92266
+  To:                  0x5fbdb2315678afecb367f032d93f642f64180aa3
+
+[32meth_chainId[0m
+[32meth_call[0m
+  Contract call:       AgriChain#get
+  From:                0xf39fd6e51aad88f6f4ce6ab8827279cfffb92266
+  To:                  0x5fbdb2315678afecb367f032d93f642f64180aa3
+
+[32meth_call[0m
+  Contract call:       AgriChain#get
+  From:                0xf39fd6e51aad88f6f4ce6ab8827279cfffb92266
+  To:                  0x5fbdb2315678afecb367f032d93f642f64180aa3
+
+[32meth_call[0m
+  Contract call:       AgriChain#get
+  From:                0xf39fd6e51aad88f6f4ce6ab8827279cfffb92266
+  To:                  0x5fbdb2315678afecb367f032d93f642f64180aa3
+
+[32meth_call[0m
+  Contract call:       AgriChain#get
+  From:                0xf39fd6e51aad88f6f4ce6ab8827279cfffb92266
+  To:                  0x5fbdb2315678afecb367f032d93f642f64180aa3
+
+[32meth_chainId[0m
+[32meth_call[0m
+  Contract call:       AgriChain#get
+  From:                0xf39fd6e51aad88f6f4ce6ab8827279cfffb92266
+  To:                  0x5fbdb2315678afecb367f032d93f642f64180aa3
+
+[32meth_call[0m
+  Contract call:       AgriChain#get
+  From:                0xf39fd6e51aad88f6f4ce6ab8827279cfffb92266
+  To:                  0x5fbdb2315678afecb367f032d93f642f64180aa3
+
+[32meth_call[0m
+  Contract call:       AgriChain#get
+  From:                0xf39fd6e51aad88f6f4ce6ab8827279cfffb92266
+  To:                  0x5fbdb2315678afecb367f032d93f642f64180aa3
+
+[32meth_blockNumber[0m
+[32meth_call[0m
+  Contract call:       AgriChain#role
+  From:                0x70997970c51812dc3a010c7d01b50e0d17dc79c8
+  To:                  0x5fbdb2315678afecb367f032d93f642f64180aa3
+
+[32meth_call[0m
+  Contract call:       AgriChain#get
+  From:                0x70997970c51812dc3a010c7d01b50e0d17dc79c8
+  To:                  0x5fbdb2315678afecb367f032d93f642f64180aa3
+
+[32meth_estimateGas[0m
+[32meth_sendTransaction[0m
+  Contract call:       AgriChain#register
+  Transaction:         0x8fe33a51a29abd6e985d2a61a42c174fcd0ae348f5f8756833fe1468ecadb2b4
+  From:                0x70997970c51812dc3a010c7d01b50e0d17dc79c8
+  To:                  0x5fbdb2315678afecb367f032d93f642f64180aa3
+  Value:               0 ETH
+  Gas used:            278227 of 278227
+  Block #54:           0x6be4574f613565560b614f48739d0a93b25ad6c4d3e63f3724431401b1607a4e
+
+[32meth_getTransactionByHash[0m
+[32meth_getTransactionReceipt[0m
+[32meth_chainId[0m
+[32meth_getBalance[0m
+[32meth_blockNumber[0m
+[32meth_call[0m
+  Contract call:       AgriChain#role
+  From:                0x70997970c51812dc3a010c7d01b50e0d17dc79c8
+  To:                  0x5fbdb2315678afecb367f032d93f642f64180aa3
+
+[32meth_chainId[0m
+[32meth_getCode[0m
+[32meth_blockNumber[0m
+[32meth_chainId[0m
+[32meth_getLogs[0m
+[32meth_chainId[0m
+[32meth_call[0m
+  Contract call:       AgriChain#get
+  From:                0xf39fd6e51aad88f6f4ce6ab8827279cfffb92266
+  To:                  0x5fbdb2315678afecb367f032d93f642f64180aa3
+
+PASS producer register E2E-MXXT07RM-A Đã xác nhận · Block 54 · Gas 278227 · 0x8fe33a51a29abd6e985d
+[32meth_chainId[0m
+[32meth_getBalance[0m
+[32meth_chainId[0m
+[32meth_getCode[0m
+[32meth_blockNumber[0m
+[32meth_call[0m
+  Contract call:       AgriChain#role
+  From:                0x15d34aaf54267db7d7c367839aaf71a00a2c6a65
+  To:                  0x5fbdb2315678afecb367f032d93f642f64180aa3
+
+[32meth_blockNumber[0m
+[32meth_chainId[0m
+[32meth_getLogs[0m
+[32meth_chainId[0m
+[32meth_call[0m
+  Contract call:       AgriChain#get
+  From:                0xf39fd6e51aad88f6f4ce6ab8827279cfffb92266
+  To:                  0x5fbdb2315678afecb367f032d93f642f64180aa3
+
+[32meth_blockNumber[0m
+[32meth_call[0m
+  Contract call:       AgriChain#role
+  From:                0x15d34aaf54267db7d7c367839aaf71a00a2c6a65
+  To:                  0x5fbdb2315678afecb367f032d93f642f64180aa3
+
+[32meth_estimateGas[0m
+[32meth_sendTransaction[0m
+  Contract call:       AgriChain#approveQuality
+  Transaction:         0x952926b459652d7d453c135e9b9b10abb5420abca2625626450f17163ebebe2e
+  From:                0x15d34aaf54267db7d7c367839aaf71a00a2c6a65
+  To:                  0x5fbdb2315678afecb367f032d93f642f64180aa3
+  Value:               0 ETH
+  Gas used:            42680 of 42680
+  Block #55:           0x6eec770817d20c4adcdd66d2030ee11a395a7c8c77f7b93cfae934cd5dd3d81d
+
+[32meth_getTransactionByHash[0m
+[32meth_getTransactionReceipt[0m
+[32meth_chainId[0m
+[32meth_getBalance[0m
+[32meth_blockNumber[0m
+[32meth_call[0m
+  Contract call:       AgriChain#role
+  From:                0x15d34aaf54267db7d7c367839aaf71a00a2c6a65
+  To:                  0x5fbdb2315678afecb367f032d93f642f64180aa3
+
+[32meth_chainId[0m
+[32meth_getCode[0m
+[32meth_blockNumber[0m
+[32meth_chainId[0m
+[32meth_getLogs[0m
+[32meth_chainId[0m
+[32meth_call[0m
+  Contract call:       AgriChain#get
+  From:                0xf39fd6e51aad88f6f4ce6ab8827279cfffb92266
+  To:                  0x5fbdb2315678afecb367f032d93f642f64180aa3
+
+[32meth_getTransactionReceipt[0m
+PASS inspector approveQuality E2E-MXXT07RM-A block 55 gas 42680
+[32meth_chainId[0m
+[32meth_getBalance[0m
+[32meth_blockNumber[0m
+[32meth_chainId[0m
+[32meth_getCode[0m
+[32meth_call[0m
+  Contract call:       AgriChain#role
+  From:                0x70997970c51812dc3a010c7d01b50e0d17dc79c8
+  To:                  0x5fbdb2315678afecb367f032d93f642f64180aa3
+
+[32meth_blockNumber[0m
+[32meth_chainId[0m
+[32meth_getLogs[0m
+[32meth_chainId[0m
+[32meth_call[0m
+  Contract call:       AgriChain#get
+  From:                0xf39fd6e51aad88f6f4ce6ab8827279cfffb92266
+  To:                  0x5fbdb2315678afecb367f032d93f642f64180aa3
+
+[32meth_chainId[0m
+[32meth_getBalance[0m
+[32meth_blockNumber[0m
+[32meth_call[0m
+  Contract call:       AgriChain#role
+  From:                0x70997970c51812dc3a010c7d01b50e0d17dc79c8
+  To:                  0x5fbdb2315678afecb367f032d93f642f64180aa3
+
+[32meth_chainId[0m
+[32meth_getCode[0m
+[32meth_blockNumber[0m
+[32meth_chainId[0m
+[32meth_getLogs[0m
+[32meth_chainId[0m
+[32meth_call[0m
+  Contract call:       AgriChain#get
+  From:                0xf39fd6e51aad88f6f4ce6ab8827279cfffb92266
+  To:                  0x5fbdb2315678afecb367f032d93f642f64180aa3
+
+[32meth_blockNumber[0m
+[32meth_call[0m
+  Contract call:       AgriChain#role
+  From:                0x70997970c51812dc3a010c7d01b50e0d17dc79c8
+  To:                  0x5fbdb2315678afecb367f032d93f642f64180aa3
+
+[32meth_estimateGas[0m
+[32meth_sendTransaction[0m
+  Contract call:       AgriChain#initiateHandover
+  Transaction:         0xb5924501dd57dbb480c1bf78e56f4fb9770053e87d6013afe2150ff2c21e50a3
+  From:                0x70997970c51812dc3a010c7d01b50e0d17dc79c8
+  To:                  0x5fbdb2315678afecb367f032d93f642f64180aa3
+  Value:               0 ETH
+  Gas used:            117861 of 117861
+  Block #56:           0x5d0206778e633170de48507131f448671947035704f7cb296f962ff285a9cf5b
+
+[32meth_getTransactionByHash[0m
+[32meth_getTransactionReceipt[0m
+[32meth_chainId[0m
+[32meth_getBalance[0m
+[32meth_blockNumber[0m
+[32meth_call[0m
+  Contract call:       AgriChain#role
+  From:                0x70997970c51812dc3a010c7d01b50e0d17dc79c8
+  To:                  0x5fbdb2315678afecb367f032d93f642f64180aa3
+
+[32meth_chainId[0m
+[32meth_getCode[0m
+[32meth_blockNumber[0m
+[32meth_chainId[0m
+[32meth_getLogs[0m
+[32meth_chainId[0m
+[32meth_call[0m
+  Contract call:       AgriChain#get
+  From:                0xf39fd6e51aad88f6f4ce6ab8827279cfffb92266
+  To:                  0x5fbdb2315678afecb367f032d93f642f64180aa3
+
+[32meth_getTransactionReceipt[0m
+PASS producer initiateHandover E2E-MXXT07RM-A block 56 gas 117861
+[32meth_chainId[0m
+[32meth_getBalance[0m
+[32meth_blockNumber[0m
+[32meth_call[0m
+  Contract call:       AgriChain#role
+  From:                0x3c44cdddb6a900fa2b585dd299e03d12fa4293bc
+  To:                  0x5fbdb2315678afecb367f032d93f642f64180aa3
+
+[32meth_chainId[0m
+[32meth_getCode[0m
+[32meth_blockNumber[0m
+[32meth_chainId[0m
+[32meth_getLogs[0m
+[32meth_chainId[0m
+[32meth_call[0m
+  Contract call:       AgriChain#get
+  From:                0xf39fd6e51aad88f6f4ce6ab8827279cfffb92266
+  To:                  0x5fbdb2315678afecb367f032d93f642f64180aa3
+
+[32meth_blockNumber[0m
+[32meth_call[0m
+  Contract call:       AgriChain#role
+  From:                0x3c44cdddb6a900fa2b585dd299e03d12fa4293bc
+  To:                  0x5fbdb2315678afecb367f032d93f642f64180aa3
+
+[32meth_estimateGas[0m
+[32meth_sendTransaction[0m
+  Contract call:       AgriChain#confirmHandover
+  Transaction:         0x1bd1d1be8ab8a7e63bf7e7e5248236e096231089cd3865765b5ce92168ef2a32
+  From:                0x3c44cdddb6a900fa2b585dd299e03d12fa4293bc
+  To:                  0x5fbdb2315678afecb367f032d93f642f64180aa3
+  Value:               0 ETH
+  Gas used:            51068 of 61042
+  Block #57:           0x7405f0c2bbda2a0272db0eb00d34f7a827ef93b774ff62cf008f4d47ac333abd
+
+[32meth_getTransactionByHash[0m
+[32meth_getTransactionReceipt[0m
+[32meth_chainId[0m
+[32meth_getBalance[0m
+[32meth_blockNumber[0m
+[32meth_call[0m
+  Contract call:       AgriChain#role
+  From:                0x3c44cdddb6a900fa2b585dd299e03d12fa4293bc
+  To:                  0x5fbdb2315678afecb367f032d93f642f64180aa3
+
+[32meth_chainId[0m
+[32meth_getCode[0m
+[32meth_blockNumber[0m
+[32meth_chainId[0m
+[32meth_getLogs[0m
+[32meth_chainId[0m
+[32meth_call[0m
+  Contract call:       AgriChain#get
+  From:                0xf39fd6e51aad88f6f4ce6ab8827279cfffb92266
+  To:                  0x5fbdb2315678afecb367f032d93f642f64180aa3
+
+[32meth_getTransactionReceipt[0m
+PASS carrier confirmHandover E2E-MXXT07RM-A block 57 gas 51068
+[32meth_chainId[0m
+[32meth_getBalance[0m
+[32meth_blockNumber[0m
+[32meth_call[0m
+  Contract call:       AgriChain#role
+  From:                0x3c44cdddb6a900fa2b585dd299e03d12fa4293bc
+  To:                  0x5fbdb2315678afecb367f032d93f642f64180aa3
+
+[32meth_chainId[0m
+[32meth_getCode[0m
+[32meth_blockNumber[0m
+[32meth_chainId[0m
+[32meth_getLogs[0m
+[32meth_chainId[0m
+[32meth_call[0m
+  Contract call:       AgriChain#get
+  From:                0xf39fd6e51aad88f6f4ce6ab8827279cfffb92266
+  To:                  0x5fbdb2315678afecb367f032d93f642f64180aa3
+
+[32meth_blockNumber[0m
+[32meth_call[0m
+  Contract call:       AgriChain#role
+  From:                0x3c44cdddb6a900fa2b585dd299e03d12fa4293bc
+  To:                  0x5fbdb2315678afecb367f032d93f642f64180aa3
+
+[32meth_estimateGas[0m
+[32meth_sendTransaction[0m
+  Contract call:       AgriChain#measure
+  Transaction:         0x421b4d835b71b961221e313f68c0077eb7f1a7ec4c11cfe45964e3dc2d23bebd
+  From:                0x3c44cdddb6a900fa2b585dd299e03d12fa4293bc
+  To:                  0x5fbdb2315678afecb367f032d93f642f64180aa3
+  Value:               0 ETH
+  Gas used:            42360 of 42360
+  Block #58:           0x5da1c92e5225b29a2182a792455468f3184b52d4fe3baf4c0a800107bca9aaed
+
+[32meth_getTransactionByHash[0m
+[32meth_getTransactionReceipt[0m
+[32meth_chainId[0m
+[32meth_getBalance[0m
+[32meth_blockNumber[0m
+[32meth_call[0m
+  Contract call:       AgriChain#role
+  From:                0x3c44cdddb6a900fa2b585dd299e03d12fa4293bc
+  To:                  0x5fbdb2315678afecb367f032d93f642f64180aa3
+
+[32meth_chainId[0m
+[32meth_getCode[0m
+[32meth_blockNumber[0m
+[32meth_chainId[0m
+[32meth_getLogs[0m
+[32meth_chainId[0m
+[32meth_call[0m
+  Contract call:       AgriChain#get
+  From:                0xf39fd6e51aad88f6f4ce6ab8827279cfffb92266
+  To:                  0x5fbdb2315678afecb367f032d93f642f64180aa3
+
+[32meth_getTransactionReceipt[0m
+PASS carrier measure E2E-MXXT07RM-A block 58 gas 42360
+[32meth_chainId[0m
+[32meth_getBalance[0m
+[32meth_blockNumber[0m
+[32meth_call[0m
+  Contract call:       AgriChain#role
+  From:                0x3c44cdddb6a900fa2b585dd299e03d12fa4293bc
+  To:                  0x5fbdb2315678afecb367f032d93f642f64180aa3
+
+[32meth_chainId[0m
+[32meth_getCode[0m
+[32meth_blockNumber[0m
+[32meth_chainId[0m
+[32meth_getLogs[0m
+[32meth_chainId[0m
+[32meth_call[0m
+  Contract call:       AgriChain#get
+  From:                0xf39fd6e51aad88f6f4ce6ab8827279cfffb92266
+  To:                  0x5fbdb2315678afecb367f032d93f642f64180aa3
+
+[32meth_chainId[0m
+[32meth_getBalance[0m
+[32meth_chainId[0m
+[32meth_getCode[0m
+[32meth_blockNumber[0m
+[32meth_call[0m
+  Contract call:       AgriChain#role
+  From:                0x3c44cdddb6a900fa2b585dd299e03d12fa4293bc
+  To:                  0x5fbdb2315678afecb367f032d93f642f64180aa3
+
+[32meth_blockNumber[0m
+[32meth_chainId[0m
+[32meth_getLogs[0m
+[32meth_chainId[0m
+[32meth_call[0m
+  Contract call:       AgriChain#get
+  From:                0xf39fd6e51aad88f6f4ce6ab8827279cfffb92266
+  To:                  0x5fbdb2315678afecb367f032d93f642f64180aa3
+
+[32meth_blockNumber[0m
+[32meth_call[0m
+  Contract call:       AgriChain#role
+  From:                0x3c44cdddb6a900fa2b585dd299e03d12fa4293bc
+  To:                  0x5fbdb2315678afecb367f032d93f642f64180aa3
+
+[32meth_estimateGas[0m
+[32meth_sendTransaction[0m
+  Contract call:       AgriChain#initiateHandover
+  Transaction:         0xf17be040cf1b8f0ee6301b7217b01f66aeaac06a9e3a0a29bf3e416bccabdcf1
+  From:                0x3c44cdddb6a900fa2b585dd299e03d12fa4293bc
+  To:                  0x5fbdb2315678afecb367f032d93f642f64180aa3
+  Value:               0 ETH
+  Gas used:            118991 of 118991
+  Block #59:           0x15092c37bbdf9fa5762bb8906d94e503ee922bdc090e19be69d5b4074c7dc77f
+
+[32meth_getTransactionByHash[0m
+[32meth_getTransactionReceipt[0m
+[32meth_chainId[0m
+[32meth_getBalance[0m
+[32meth_blockNumber[0m
+[32meth_call[0m
+  Contract call:       AgriChain#role
+  From:                0x3c44cdddb6a900fa2b585dd299e03d12fa4293bc
+  To:                  0x5fbdb2315678afecb367f032d93f642f64180aa3
+
+[32meth_chainId[0m
+[32meth_getCode[0m
+[32meth_blockNumber[0m
+[32meth_chainId[0m
+[32meth_getLogs[0m
+[32meth_chainId[0m
+[32meth_call[0m
+  Contract call:       AgriChain#get
+  From:                0xf39fd6e51aad88f6f4ce6ab8827279cfffb92266
+  To:                  0x5fbdb2315678afecb367f032d93f642f64180aa3
+
+[32meth_getTransactionReceipt[0m
+PASS carrier initiateHandover E2E-MXXT07RM-A block 59 gas 118991
+[32meth_chainId[0m
+[32meth_getBalance[0m
+[32meth_blockNumber[0m
+[32meth_call[0m
+  Contract call:       AgriChain#role
+  From:                0x90f79bf6eb2c4f870365e785982e1f101e93b906
+  To:                  0x5fbdb2315678afecb367f032d93f642f64180aa3
+
+[32meth_chainId[0m
+[32meth_getCode[0m
+[32meth_blockNumber[0m
+[32meth_chainId[0m
+[32meth_getLogs[0m
+[32meth_chainId[0m
+[32meth_call[0m
+  Contract call:       AgriChain#get
+  From:                0xf39fd6e51aad88f6f4ce6ab8827279cfffb92266
+  To:                  0x5fbdb2315678afecb367f032d93f642f64180aa3
+
+[32meth_blockNumber[0m
+[32meth_call[0m
+  Contract call:       AgriChain#role
+  From:                0x90f79bf6eb2c4f870365e785982e1f101e93b906
+  To:                  0x5fbdb2315678afecb367f032d93f642f64180aa3
+
+[32meth_estimateGas[0m
+[32meth_sendTransaction[0m
+  Contract call:       AgriChain#confirmHandover
+  Transaction:         0xe3d44f45471f96a910e96c2b7340f1c082950d6fec6aa225b7bebfe7e2ce3e17
+  From:                0x90f79bf6eb2c4f870365e785982e1f101e93b906
+  To:                  0x5fbdb2315678afecb367f032d93f642f64180aa3
+  Value:               0 ETH
+  Gas used:            53868 of 63548
+  Block #60:           0xb37870606c8da7d7e011593c714c6d497533cddf35ea06401640f2a5137247e7
+
+[32meth_getTransactionByHash[0m
+[32meth_getTransactionReceipt[0m
+[32meth_chainId[0m
+[32meth_getBalance[0m
+[32meth_blockNumber[0m
+[32meth_call[0m
+  Contract call:       AgriChain#role
+  From:                0x90f79bf6eb2c4f870365e785982e1f101e93b906
+  To:                  0x5fbdb2315678afecb367f032d93f642f64180aa3
+
+[32meth_chainId[0m
+[32meth_getCode[0m
+[32meth_blockNumber[0m
+[32meth_chainId[0m
+[32meth_getLogs[0m
+[32meth_chainId[0m
+[32meth_call[0m
+  Contract call:       AgriChain#get
+  From:                0xf39fd6e51aad88f6f4ce6ab8827279cfffb92266
+  To:                  0x5fbdb2315678afecb367f032d93f642f64180aa3
+
+[32meth_getTransactionReceipt[0m
+PASS retailer confirmHandover E2E-MXXT07RM-A block 60 gas 53868
+[32meth_chainId[0m
+[32meth_getBalance[0m
+[32meth_blockNumber[0m
+[32meth_call[0m
+  Contract call:       AgriChain#role
+  From:                0x90f79bf6eb2c4f870365e785982e1f101e93b906
+  To:                  0x5fbdb2315678afecb367f032d93f642f64180aa3
+
+[32meth_chainId[0m
+[32meth_getCode[0m
+[32meth_blockNumber[0m
+[32meth_chainId[0m
+[32meth_getLogs[0m
+[32meth_chainId[0m
+[32meth_call[0m
+  Contract call:       AgriChain#get
+  From:                0xf39fd6e51aad88f6f4ce6ab8827279cfffb92266
+  To:                  0x5fbdb2315678afecb367f032d93f642f64180aa3
+
+[32meth_blockNumber[0m
+[32meth_call[0m
+  Contract call:       AgriChain#role
+  From:                0x90f79bf6eb2c4f870365e785982e1f101e93b906
+  To:                  0x5fbdb2315678afecb367f032d93f642f64180aa3
+
+[32meth_estimateGas[0m
+[32meth_sendTransaction[0m
+  Contract call:       AgriChain#measure
+  Transaction:         0x24b5f06c32724a30c54c5c6343bbec595b392176528d1978391b677a78854ea8
+  From:                0x90f79bf6eb2c4f870365e785982e1f101e93b906
+  To:                  0x5fbdb2315678afecb367f032d93f642f64180aa3
+  Value:               0 ETH
+  Gas used:            43328 of 43328
+  Block #61:           0x5ba24a69d5820262a56b10aefd6bf21857a45641b0bfe43f42e57ce12c563e36
+
+[32meth_getTransactionByHash[0m
+[32meth_getTransactionReceipt[0m
+[32meth_chainId[0m
+[32meth_getBalance[0m
+[32meth_blockNumber[0m
+[32meth_call[0m
+  Contract call:       AgriChain#role
+  From:                0x90f79bf6eb2c4f870365e785982e1f101e93b906
+  To:                  0x5fbdb2315678afecb367f032d93f642f64180aa3
+
+[32meth_chainId[0m
+[32meth_getCode[0m
+[32meth_blockNumber[0m
+[32meth_chainId[0m
+[32meth_getLogs[0m
+[32meth_chainId[0m
+[32meth_call[0m
+  Contract call:       AgriChain#get
+  From:                0xf39fd6e51aad88f6f4ce6ab8827279cfffb92266
+  To:                  0x5fbdb2315678afecb367f032d93f642f64180aa3
+
+[32meth_getTransactionReceipt[0m
+PASS retailer measure E2E-MXXT07RM-A block 61 gas 43328
+[32meth_chainId[0m
+[32meth_getBalance[0m
+[32meth_blockNumber[0m
+[32meth_call[0m
+  Contract call:       AgriChain#role
+  From:                0x90f79bf6eb2c4f870365e785982e1f101e93b906
+  To:                  0x5fbdb2315678afecb367f032d93f642f64180aa3
+
+[32meth_chainId[0m
+[32meth_getCode[0m
+[32meth_blockNumber[0m
+[32meth_chainId[0m
+[32meth_getLogs[0m
+[32meth_chainId[0m
+[32meth_call[0m
+  Contract call:       AgriChain#get
+  From:                0xf39fd6e51aad88f6f4ce6ab8827279cfffb92266
+  To:                  0x5fbdb2315678afecb367f032d93f642f64180aa3
+
+[32meth_blockNumber[0m
+[32meth_call[0m
+  Contract call:       AgriChain#role
+  From:                0x90f79bf6eb2c4f870365e785982e1f101e93b906
+  To:                  0x5fbdb2315678afecb367f032d93f642f64180aa3
+
+[32meth_estimateGas[0m
+[32meth_sendTransaction[0m
+  Contract call:       AgriChain#sell
+  Transaction:         0x26aa8f4d00b0f41b5f67a538a889464e82909aa12646442a1153fd369734d7b6
+  From:                0x90f79bf6eb2c4f870365e785982e1f101e93b906
+  To:                  0x5fbdb2315678afecb367f032d93f642f64180aa3
+  Value:               0 ETH
+  Gas used:            44512 of 44512
+  Block #62:           0x458bb5b5e25c9218b5f27ac8f3e7f14be6f59570287ef1f687cea33d38af0a51
+
+[32meth_getTransactionByHash[0m
+[32meth_getTransactionReceipt[0m
+[32meth_chainId[0m
+[32meth_getBalance[0m
+[32meth_blockNumber[0m
+[32meth_call[0m
+  Contract call:       AgriChain#role
+  From:                0x90f79bf6eb2c4f870365e785982e1f101e93b906
+  To:                  0x5fbdb2315678afecb367f032d93f642f64180aa3
+
+[32meth_chainId[0m
+[32meth_getCode[0m
+[32meth_blockNumber[0m
+[32meth_chainId[0m
+[32meth_getLogs[0m
+[32meth_chainId[0m
+[32meth_call[0m
+  Contract call:       AgriChain#get
+  From:                0xf39fd6e51aad88f6f4ce6ab8827279cfffb92266
+  To:                  0x5fbdb2315678afecb367f032d93f642f64180aa3
+
+[32meth_getTransactionReceipt[0m
+PASS retailer sell E2E-MXXT07RM-A block 62 gas 44512
+[32meth_chainId[0m
+[32meth_chainId (2)[0m
+[32meth_getCode[0m
+[32meth_blockNumber[0m
+[32meth_chainId[0m
+[32meth_getLogs[0m
+[32meth_chainId[0m
+[32meth_call[0m
+  Contract call:       AgriChain#get
+  From:                0xf39fd6e51aad88f6f4ce6ab8827279cfffb92266
+  To:                  0x5fbdb2315678afecb367f032d93f642f64180aa3
+
+PASS consumer (no wallet) sees sold passport
+PASS passport shows origin, variety, hash match, IPFS CID, blocks
+[32meth_chainId[0m
+[32meth_getBalance[0m
+[32meth_chainId[0m
+[32meth_getCode[0m
+[32meth_blockNumber[0m
+[32meth_call[0m
+  Contract call:       AgriChain#role
+  From:                0x15d34aaf54267db7d7c367839aaf71a00a2c6a65
+  To:                  0x5fbdb2315678afecb367f032d93f642f64180aa3
+
+[32meth_blockNumber[0m
+[32meth_chainId[0m
+[32meth_getLogs[0m
+[32meth_chainId[0m
+[32meth_call[0m
+  Contract call:       AgriChain#get
+  From:                0xf39fd6e51aad88f6f4ce6ab8827279cfffb92266
+  To:                  0x5fbdb2315678afecb367f032d93f642f64180aa3
+
+[32meth_blockNumber[0m
+[32meth_call[0m
+  Contract call:       AgriChain#role
+  From:                0x15d34aaf54267db7d7c367839aaf71a00a2c6a65
+  To:                  0x5fbdb2315678afecb367f032d93f642f64180aa3
+
+[32meth_estimateGas[0m
+[32meth_sendTransaction[0m
+  Contract call:       AgriChain#recallBatch
+  Transaction:         0xabb1fa00b65a8907f4c916af9a0d5b1cf2cb296c6e6b42b1f33fd994668af246
+  From:                0x15d34aaf54267db7d7c367839aaf71a00a2c6a65
+  To:                  0x5fbdb2315678afecb367f032d93f642f64180aa3
+  Value:               0 ETH
+  Gas used:            48486 of 48486
+  Block #63:           0x62966b0887f33fc5b3ecfae16dc0cca7a84c2ac650a8d25dbb8fc104a69b1702
+
+[32meth_getTransactionByHash[0m
+[32meth_getTransactionReceipt[0m
+[32meth_chainId[0m
+[32meth_getBalance[0m
+[32meth_blockNumber[0m
+[32meth_call[0m
+  Contract call:       AgriChain#role
+  From:                0x15d34aaf54267db7d7c367839aaf71a00a2c6a65
+  To:                  0x5fbdb2315678afecb367f032d93f642f64180aa3
+
+[32meth_chainId[0m
+[32meth_getCode[0m
+[32meth_blockNumber[0m
+[32meth_chainId[0m
+[32meth_getLogs[0m
+[32meth_chainId[0m
+[32meth_call[0m
+  Contract call:       AgriChain#get
+  From:                0xf39fd6e51aad88f6f4ce6ab8827279cfffb92266
+  To:                  0x5fbdb2315678afecb367f032d93f642f64180aa3
+
+[32meth_getTransactionReceipt[0m
+PASS inspector recallBatch E2E-MXXT07RM-A block 63 gas 48486
+[32meth_chainId[0m
+[32meth_chainId (2)[0m
+[32meth_getCode[0m
+[32meth_blockNumber[0m
+[32meth_chainId[0m
+[32meth_getLogs[0m
+[32meth_chainId[0m
+[32meth_call[0m
+  Contract call:       AgriChain#get
+  From:                0xf39fd6e51aad88f6f4ce6ab8827279cfffb92266
+  To:                  0x5fbdb2315678afecb367f032d93f642f64180aa3
+
+PASS consumer sees red RECALLED with reason
+[32meth_chainId[0m
+[32meth_getBalance[0m
+[32meth_blockNumber[0m
+[32meth_call[0m
+  Contract call:       AgriChain#role
+  From:                0x70997970c51812dc3a010c7d01b50e0d17dc79c8
+  To:                  0x5fbdb2315678afecb367f032d93f642f64180aa3
+
+[32meth_chainId[0m
+[32meth_getCode[0m
+[32meth_blockNumber[0m
+[32meth_chainId[0m
+[32meth_getLogs[0m
+[32meth_chainId[0m
+[32meth_call[0m
+  Contract call:       AgriChain#get
+  From:                0xf39fd6e51aad88f6f4ce6ab8827279cfffb92266
+  To:                  0x5fbdb2315678afecb367f032d93f642f64180aa3
+
+[32meth_call[0m
+  Contract call:       AgriChain#get
+  From:                0xf39fd6e51aad88f6f4ce6ab8827279cfffb92266
+  To:                  0x5fbdb2315678afecb367f032d93f642f64180aa3
+
+[32meth_call[0m
+  Contract call:       AgriChain#get
+  From:                0xf39fd6e51aad88f6f4ce6ab8827279cfffb92266
+  To:                  0x5fbdb2315678afecb367f032d93f642f64180aa3
+
+[32meth_call[0m
+  Contract call:       AgriChain#get
+  From:                0xf39fd6e51aad88f6f4ce6ab8827279cfffb92266
+  To:                  0x5fbdb2315678afecb367f032d93f642f64180aa3
+
+[32meth_chainId[0m
+[32meth_call[0m
+  Contract call:       AgriChain#get
+  From:                0xf39fd6e51aad88f6f4ce6ab8827279cfffb92266
+  To:                  0x5fbdb2315678afecb367f032d93f642f64180aa3
+
+[32meth_call[0m
+  Contract call:       AgriChain#get
+  From:                0xf39fd6e51aad88f6f4ce6ab8827279cfffb92266
+  To:                  0x5fbdb2315678afecb367f032d93f642f64180aa3
+
+[32meth_call[0m
+  Contract call:       AgriChain#get
+  From:                0xf39fd6e51aad88f6f4ce6ab8827279cfffb92266
+  To:                  0x5fbdb2315678afecb367f032d93f642f64180aa3
+
+[32meth_call[0m
+  Contract call:       AgriChain#get
+  From:                0xf39fd6e51aad88f6f4ce6ab8827279cfffb92266
+  To:                  0x5fbdb2315678afecb367f032d93f642f64180aa3
+
+[32meth_chainId[0m
+[32meth_call[0m
+  Contract call:       AgriChain#get
+  From:                0xf39fd6e51aad88f6f4ce6ab8827279cfffb92266
+  To:                  0x5fbdb2315678afecb367f032d93f642f64180aa3
+
+[32meth_call[0m
+  Contract call:       AgriChain#get
+  From:                0xf39fd6e51aad88f6f4ce6ab8827279cfffb92266
+  To:                  0x5fbdb2315678afecb367f032d93f642f64180aa3
+
+[32meth_call[0m
+  Contract call:       AgriChain#get
+  From:                0xf39fd6e51aad88f6f4ce6ab8827279cfffb92266
+  To:                  0x5fbdb2315678afecb367f032d93f642f64180aa3
+
+[32meth_call[0m
+  Contract call:       AgriChain#get
+  From:                0xf39fd6e51aad88f6f4ce6ab8827279cfffb92266
+  To:                  0x5fbdb2315678afecb367f032d93f642f64180aa3
+
+[32meth_blockNumber[0m
+[32meth_call[0m
+  Contract call:       AgriChain#role
+  From:                0x70997970c51812dc3a010c7d01b50e0d17dc79c8
+  To:                  0x5fbdb2315678afecb367f032d93f642f64180aa3
+
+[32meth_call[0m
+  Contract call:       AgriChain#get
+  From:                0x70997970c51812dc3a010c7d01b50e0d17dc79c8
+  To:                  0x5fbdb2315678afecb367f032d93f642f64180aa3
+
+[32meth_estimateGas[0m
+[32meth_sendTransaction[0m
+  Contract call:       AgriChain#register
+  Transaction:         0x38ddc970e8a529109eb2614f81acd7bf823370f4351351089d5c92bba5ba3e6d
+  From:                0x70997970c51812dc3a010c7d01b50e0d17dc79c8
+  To:                  0x5fbdb2315678afecb367f032d93f642f64180aa3
+  Value:               0 ETH
+  Gas used:            278239 of 278239
+  Block #64:           0xd337a3290d9ff94fd341314053cee564a5ec39af798136746f76a4ae0cfda32a
+
+[32meth_getTransactionByHash[0m
+[32meth_getTransactionReceipt[0m
+[32meth_chainId[0m
+[32meth_getBalance[0m
+[32meth_blockNumber[0m
+[32meth_call[0m
+  Contract call:       AgriChain#role
+  From:                0x70997970c51812dc3a010c7d01b50e0d17dc79c8
+  To:                  0x5fbdb2315678afecb367f032d93f642f64180aa3
+
+[32meth_chainId[0m
+[32meth_getCode[0m
+[32meth_blockNumber[0m
+[32meth_chainId[0m
+[32meth_getLogs[0m
+[32meth_chainId[0m
+[32meth_call[0m
+  Contract call:       AgriChain#get
+  From:                0xf39fd6e51aad88f6f4ce6ab8827279cfffb92266
+  To:                  0x5fbdb2315678afecb367f032d93f642f64180aa3
+
+PASS producer register E2E-MXXT07RM-B Đã xác nhận · Block 64 · Gas 278239 · 0x38ddc970e8a529109eb2
+[32meth_chainId[0m
+[32meth_getBalance[0m
+[32meth_blockNumber[0m
+[32meth_chainId[0m
+[32meth_getCode[0m
+[32meth_call[0m
+  Contract call:       AgriChain#role
+  From:                0x15d34aaf54267db7d7c367839aaf71a00a2c6a65
+  To:                  0x5fbdb2315678afecb367f032d93f642f64180aa3
+
+[32meth_blockNumber[0m
+[32meth_chainId[0m
+[32meth_getLogs[0m
+[32meth_chainId[0m
+[32meth_call[0m
+  Contract call:       AgriChain#get
+  From:                0xf39fd6e51aad88f6f4ce6ab8827279cfffb92266
+  To:                  0x5fbdb2315678afecb367f032d93f642f64180aa3
+
+[32meth_blockNumber[0m
+[32meth_call[0m
+  Contract call:       AgriChain#role
+  From:                0x15d34aaf54267db7d7c367839aaf71a00a2c6a65
+  To:                  0x5fbdb2315678afecb367f032d93f642f64180aa3
+
+[32meth_estimateGas[0m
+[32meth_sendTransaction[0m
+  Contract call:       AgriChain#approveQuality
+  Transaction:         0x684275ded44b50c4a026e3c51e6f6685d321fcbf52ea9def9d0b606e48f2ddb3
+  From:                0x15d34aaf54267db7d7c367839aaf71a00a2c6a65
+  To:                  0x5fbdb2315678afecb367f032d93f642f64180aa3
+  Value:               0 ETH
+  Gas used:            42692 of 42692
+  Block #65:           0xf79a8006111bc875b2bc022234960ce5e9e39920330234b217516b099f904f13
+
+[32meth_getTransactionByHash[0m
+[32meth_getTransactionReceipt[0m
+[32meth_chainId[0m
+[32meth_getBalance[0m
+[32meth_blockNumber[0m
+[32meth_call[0m
+  Contract call:       AgriChain#role
+  From:                0x15d34aaf54267db7d7c367839aaf71a00a2c6a65
+  To:                  0x5fbdb2315678afecb367f032d93f642f64180aa3
+
+[32meth_chainId[0m
+[32meth_getCode[0m
+[32meth_blockNumber[0m
+[32meth_chainId[0m
+[32meth_getLogs[0m
+[32meth_chainId[0m
+[32meth_call[0m
+  Contract call:       AgriChain#get
+  From:                0xf39fd6e51aad88f6f4ce6ab8827279cfffb92266
+  To:                  0x5fbdb2315678afecb367f032d93f642f64180aa3
+
+[32meth_getTransactionReceipt[0m
+PASS inspector approveQuality E2E-MXXT07RM-B block 65 gas 42692
+[32meth_chainId[0m
+[32meth_getBalance[0m
+[32meth_blockNumber[0m
+[32meth_call[0m
+  Contract call:       AgriChain#role
+  From:                0x70997970c51812dc3a010c7d01b50e0d17dc79c8
+  To:                  0x5fbdb2315678afecb367f032d93f642f64180aa3
+
+[32meth_chainId[0m
+[32meth_getCode[0m
+[32meth_blockNumber[0m
+[32meth_chainId[0m
+[32meth_getLogs[0m
+[32meth_chainId[0m
+[32meth_call[0m
+  Contract call:       AgriChain#get
+  From:                0xf39fd6e51aad88f6f4ce6ab8827279cfffb92266
+  To:                  0x5fbdb2315678afecb367f032d93f642f64180aa3
+
+[32meth_chainId[0m
+[32meth_getBalance[0m
+[32meth_blockNumber[0m
+[32meth_chainId[0m
+[32meth_getCode[0m
+[32meth_call[0m
+  Contract call:       AgriChain#role
+  From:                0x70997970c51812dc3a010c7d01b50e0d17dc79c8
+  To:                  0x5fbdb2315678afecb367f032d93f642f64180aa3
+
+[32meth_blockNumber[0m
+[32meth_chainId[0m
+[32meth_getLogs[0m
+[32meth_chainId[0m
+[32meth_call[0m
+  Contract call:       AgriChain#get
+  From:                0xf39fd6e51aad88f6f4ce6ab8827279cfffb92266
+  To:                  0x5fbdb2315678afecb367f032d93f642f64180aa3
+
+[32meth_blockNumber[0m
+[32meth_call[0m
+  Contract call:       AgriChain#role
+  From:                0x70997970c51812dc3a010c7d01b50e0d17dc79c8
+  To:                  0x5fbdb2315678afecb367f032d93f642f64180aa3
+
+[32meth_estimateGas[0m
+[32meth_sendTransaction[0m
+  Contract call:       AgriChain#initiateHandover
+  Transaction:         0x5415b5ecf81948956c3001e05d9e60485dc0bee26d3f8274268ec5b2bccc284d
+  From:                0x70997970c51812dc3a010c7d01b50e0d17dc79c8
+  To:                  0x5fbdb2315678afecb367f032d93f642f64180aa3
+  Value:               0 ETH
+  Gas used:            117861 of 117861
+  Block #66:           0x890ad52db98abdabc25c80eb298b33a1b9f34f109c98cc053189701c9bdc6c4c
+
+[32meth_getTransactionByHash[0m
+[32meth_getTransactionReceipt[0m
+[32meth_chainId[0m
+[32meth_getBalance[0m
+[32meth_blockNumber[0m
+[32meth_call[0m
+  Contract call:       AgriChain#role
+  From:                0x70997970c51812dc3a010c7d01b50e0d17dc79c8
+  To:                  0x5fbdb2315678afecb367f032d93f642f64180aa3
+
+[32meth_chainId[0m
+[32meth_getCode[0m
+[32meth_blockNumber[0m
+[32meth_chainId[0m
+[32meth_getLogs[0m
+[32meth_chainId[0m
+[32meth_call[0m
+  Contract call:       AgriChain#get
+  From:                0xf39fd6e51aad88f6f4ce6ab8827279cfffb92266
+  To:                  0x5fbdb2315678afecb367f032d93f642f64180aa3
+
+[32meth_getTransactionReceipt[0m
+PASS producer initiateHandover E2E-MXXT07RM-B block 66 gas 117861
+[32meth_chainId[0m
+[32meth_getBalance[0m
+[32meth_blockNumber[0m
+[32meth_chainId[0m
+[32meth_getCode[0m
+[32meth_call[0m
+  Contract call:       AgriChain#role
+  From:                0x3c44cdddb6a900fa2b585dd299e03d12fa4293bc
+  To:                  0x5fbdb2315678afecb367f032d93f642f64180aa3
+
+[32meth_blockNumber[0m
+[32meth_chainId[0m
+[32meth_getLogs[0m
+[32meth_chainId[0m
+[32meth_call[0m
+  Contract call:       AgriChain#get
+  From:                0xf39fd6e51aad88f6f4ce6ab8827279cfffb92266
+  To:                  0x5fbdb2315678afecb367f032d93f642f64180aa3
+
+[32meth_blockNumber[0m
+[32meth_call[0m
+  Contract call:       AgriChain#role
+  From:                0x3c44cdddb6a900fa2b585dd299e03d12fa4293bc
+  To:                  0x5fbdb2315678afecb367f032d93f642f64180aa3
+
+[32meth_estimateGas[0m
+[32meth_sendTransaction[0m
+  Contract call:       AgriChain#confirmHandover
+  Transaction:         0xfe8cb9522710212c43f0d45c732b135648a5d74be97d32c1ff0fd4f4d16f763a
+  From:                0x3c44cdddb6a900fa2b585dd299e03d12fa4293bc
+  To:                  0x5fbdb2315678afecb367f032d93f642f64180aa3
+  Value:               0 ETH
+  Gas used:            51068 of 61042
+  Block #67:           0x85b67a956bdf0ca6241c9d09ed418be93443735202bce1a135ae0ff7e001b42a
+
+[32meth_getTransactionByHash[0m
+[32meth_getTransactionReceipt[0m
+[32meth_chainId[0m
+[32meth_getBalance[0m
+[32meth_blockNumber[0m
+[32meth_chainId[0m
+[32meth_getCode[0m
+[32meth_call[0m
+  Contract call:       AgriChain#role
+  From:                0x3c44cdddb6a900fa2b585dd299e03d12fa4293bc
+  To:                  0x5fbdb2315678afecb367f032d93f642f64180aa3
+
+[32meth_blockNumber[0m
+[32meth_chainId[0m
+[32meth_getLogs[0m
+[32meth_chainId[0m
+[32meth_call[0m
+  Contract call:       AgriChain#get
+  From:                0xf39fd6e51aad88f6f4ce6ab8827279cfffb92266
+  To:                  0x5fbdb2315678afecb367f032d93f642f64180aa3
+
+[32meth_getTransactionReceipt[0m
+PASS carrier confirmHandover E2E-MXXT07RM-B block 67 gas 51068
+[32meth_chainId[0m
+[32meth_getBalance[0m
+[32meth_blockNumber[0m
+[32meth_call[0m
+  Contract call:       AgriChain#role
+  From:                0x3c44cdddb6a900fa2b585dd299e03d12fa4293bc
+  To:                  0x5fbdb2315678afecb367f032d93f642f64180aa3
+
+[32meth_chainId[0m
+[32meth_getCode[0m
+[32meth_blockNumber[0m
+[32meth_chainId[0m
+[32meth_getLogs[0m
+[32meth_chainId[0m
+[32meth_call[0m
+  Contract call:       AgriChain#get
+  From:                0xf39fd6e51aad88f6f4ce6ab8827279cfffb92266
+  To:                  0x5fbdb2315678afecb367f032d93f642f64180aa3
+
+[32meth_blockNumber[0m
+[32meth_call[0m
+  Contract call:       AgriChain#role
+  From:                0x3c44cdddb6a900fa2b585dd299e03d12fa4293bc
+  To:                  0x5fbdb2315678afecb367f032d93f642f64180aa3
+
+[32meth_estimateGas[0m
+[32meth_sendTransaction[0m
+  Contract call:       AgriChain#measure
+  Transaction:         0x5c2ffb145b9fd4a5ed92095609aa5f0e8c7bec1cc25200e9591d33d14344efa8
+  From:                0x3c44cdddb6a900fa2b585dd299e03d12fa4293bc
+  To:                  0x5fbdb2315678afecb367f032d93f642f64180aa3
+  Value:               0 ETH
+  Gas used:            47050 of 47050
+  Block #68:           0x9054e6b2c673b6d7d4ea210ecd293bb0bc4c2df6f6d3412215e9bfc1858751bd
+
+[32meth_getTransactionByHash[0m
+[32meth_getTransactionReceipt[0m
+[32meth_chainId[0m
+[32meth_getBalance[0m
+[32meth_blockNumber[0m
+[32meth_call[0m
+  Contract call:       AgriChain#role
+  From:                0x3c44cdddb6a900fa2b585dd299e03d12fa4293bc
+  To:                  0x5fbdb2315678afecb367f032d93f642f64180aa3
+
+[32meth_chainId[0m
+[32meth_getCode[0m
+[32meth_blockNumber[0m
+[32meth_chainId[0m
+[32meth_getLogs[0m
+[32meth_chainId[0m
+[32meth_call[0m
+  Contract call:       AgriChain#get
+  From:                0xf39fd6e51aad88f6f4ce6ab8827279cfffb92266
+  To:                  0x5fbdb2315678afecb367f032d93f642f64180aa3
+
+[32meth_getTransactionReceipt[0m
+PASS carrier measure E2E-MXXT07RM-B block 68 gas 47050
+[32meth_chainId[0m
+[32meth_chainId (2)[0m
+[32meth_getCode[0m
+[32meth_blockNumber[0m
+[32meth_chainId[0m
+[32meth_getLogs[0m
+[32meth_chainId[0m
+[32meth_call[0m
+  Contract call:       AgriChain#get
+  From:                0xf39fd6e51aad88f6f4ce6ab8827279cfffb92266
+  To:                  0x5fbdb2315678afecb367f032d93f642f64180aa3
+
+[32meth_chainId[0m
+[32meth_chainId (2)[0m
+[32meth_getCode[0m
+[32meth_blockNumber[0m
+[32meth_chainId[0m
+[32meth_getLogs[0m
+[32meth_chainId[0m
+[32meth_call[0m
+  Contract call:       AgriChain#get
+  From:                0xf39fd6e51aad88f6f4ce6ab8827279cfffb92266
+  To:                  0x5fbdb2315678afecb367f032d93f642f64180aa3
+
+PASS 70% RH locks batch as Compromised, consumer sees warning
+[32meth_chainId[0m
+[32meth_chainId (2)[0m
+[32meth_getCode[0m
+[32meth_blockNumber[0m
+[32meth_chainId[0m
+[32meth_getLogs[0m
+[32meth_chainId[0m
+[32meth_call[0m
+  Contract call:       AgriChain#get
+  From:                0xf39fd6e51aad88f6f4ce6ab8827279cfffb92266
+  To:                  0x5fbdb2315678afecb367f032d93f642f64180aa3
+
+PASS ui-lifecycle: 15 on-chain steps, CID bafkreiar43zlomdxx5wnf3z35zvdu6rc4mpzarofusxfyn25hs4vbq3ofy
+> C:\PROJECT\BLOCKCHAIN\cleanroom\.runtime\node.exe scripts/mode-check.mjs
+PASS demo API serves seeded demo batches 8 rows
+PASS demo data contains no transaction hashes (nothing pretends to be on-chain) 
+PASS demo data contains no fake CIDs 
+PASS demo UI is labelled Demo, has no wallet button and no Web3 object 
+PASS demo passport states it is demo data without certificate value 
+[32meth_chainId[0m
+[32meth_chainId (2)[0m
+[32meth_getCode[0m
+[32meth_blockNumber[0m
+[32meth_chainId[0m
+[32meth_getLogs[0m
+[32meth_chainId[0m
+[32meth_call[0m
+  Contract call:       AgriChain#get
+  From:                0xf39fd6e51aad88f6f4ce6ab8827279cfffb92266
+  To:                  0x5fbdb2315678afecb367f032d93f642f64180aa3
+
+[32meth_call[0m
+  Contract call:       AgriChain#get
+  From:                0xf39fd6e51aad88f6f4ce6ab8827279cfffb92266
+  To:                  0x5fbdb2315678afecb367f032d93f642f64180aa3
+
+[32meth_call[0m
+  Contract call:       AgriChain#get
+  From:                0xf39fd6e51aad88f6f4ce6ab8827279cfffb92266
+  To:                  0x5fbdb2315678afecb367f032d93f642f64180aa3
+
+[32meth_call[0m
+  Contract call:       AgriChain#get
+  From:                0xf39fd6e51aad88f6f4ce6ab8827279cfffb92266
+  To:                  0x5fbdb2315678afecb367f032d93f642f64180aa3
+
+[32meth_chainId[0m
+[32meth_call[0m
+  Contract call:       AgriChain#get
+  From:                0xf39fd6e51aad88f6f4ce6ab8827279cfffb92266
+  To:                  0x5fbdb2315678afecb367f032d93f642f64180aa3
+
+[32meth_call[0m
+  Contract call:       AgriChain#get
+  From:                0xf39fd6e51aad88f6f4ce6ab8827279cfffb92266
+  To:                  0x5fbdb2315678afecb367f032d93f642f64180aa3
+
+[32meth_call[0m
+  Contract call:       AgriChain#get
+  From:                0xf39fd6e51aad88f6f4ce6ab8827279cfffb92266
+  To:                  0x5fbdb2315678afecb367f032d93f642f64180aa3
+
+[32meth_call[0m
+  Contract call:       AgriChain#get
+  From:                0xf39fd6e51aad88f6f4ce6ab8827279cfffb92266
+  To:                  0x5fbdb2315678afecb367f032d93f642f64180aa3
+
+[32meth_chainId[0m
+[32meth_call[0m
+  Contract call:       AgriChain#get
+  From:                0xf39fd6e51aad88f6f4ce6ab8827279cfffb92266
+  To:                  0x5fbdb2315678afecb367f032d93f642f64180aa3
+
+[32meth_call[0m
+  Contract call:       AgriChain#get
+  From:                0xf39fd6e51aad88f6f4ce6ab8827279cfffb92266
+  To:                  0x5fbdb2315678afecb367f032d93f642f64180aa3
+
+[32meth_call[0m
+  Contract call:       AgriChain#get
+  From:                0xf39fd6e51aad88f6f4ce6ab8827279cfffb92266
+  To:                  0x5fbdb2315678afecb367f032d93f642f64180aa3
+
+[32meth_call[0m
+  Contract call:       AgriChain#get
+  From:                0xf39fd6e51aad88f6f4ce6ab8827279cfffb92266
+  To:                  0x5fbdb2315678afecb367f032d93f642f64180aa3
+
+[32meth_chainId[0m
+[32meth_call[0m
+  Contract call:       AgriChain#get
+  From:                0xf39fd6e51aad88f6f4ce6ab8827279cfffb92266
+  To:                  0x5fbdb2315678afecb367f032d93f642f64180aa3
+
+PASS web3 UI shows network, wallet button and Web3 object 
+[32meth_chainId[0m
+[32meth_chainId (2)[0m
+[32meth_getCode[0m
+[32meth_blockNumber[0m
+[32meth_chainId[0m
+[32meth_getLogs[0m
+[32meth_chainId[0m
+[32meth_call[0m
+  Contract call:       AgriChain#get
+  From:                0xf39fd6e51aad88f6f4ce6ab8827279cfffb92266
+  To:                  0x5fbdb2315678afecb367f032d93f642f64180aa3
+
+[32meth_call[0m
+  Contract call:       AgriChain#get
+  From:                0xf39fd6e51aad88f6f4ce6ab8827279cfffb92266
+  To:                  0x5fbdb2315678afecb367f032d93f642f64180aa3
+
+[32meth_call[0m
+  Contract call:       AgriChain#get
+  From:                0xf39fd6e51aad88f6f4ce6ab8827279cfffb92266
+  To:                  0x5fbdb2315678afecb367f032d93f642f64180aa3
+
+[32meth_call[0m
+  Contract call:       AgriChain#get
+  From:                0xf39fd6e51aad88f6f4ce6ab8827279cfffb92266
+  To:                  0x5fbdb2315678afecb367f032d93f642f64180aa3
+
+[32meth_chainId[0m
+[32meth_call[0m
+  Contract call:       AgriChain#get
+  From:                0xf39fd6e51aad88f6f4ce6ab8827279cfffb92266
+  To:                  0x5fbdb2315678afecb367f032d93f642f64180aa3
+
+[32meth_call[0m
+  Contract call:       AgriChain#get
+  From:                0xf39fd6e51aad88f6f4ce6ab8827279cfffb92266
+  To:                  0x5fbdb2315678afecb367f032d93f642f64180aa3
+
+[32meth_call[0m
+  Contract call:       AgriChain#get
+  From:                0xf39fd6e51aad88f6f4ce6ab8827279cfffb92266
+  To:                  0x5fbdb2315678afecb367f032d93f642f64180aa3
+
+[32meth_call[0m
+  Contract call:       AgriChain#get
+  From:                0xf39fd6e51aad88f6f4ce6ab8827279cfffb92266
+  To:                  0x5fbdb2315678afecb367f032d93f642f64180aa3
+
+[32meth_chainId[0m
+[32meth_call[0m
+  Contract call:       AgriChain#get
+  From:                0xf39fd6e51aad88f6f4ce6ab8827279cfffb92266
+  To:                  0x5fbdb2315678afecb367f032d93f642f64180aa3
+
+[32meth_call[0m
+  Contract call:       AgriChain#get
+  From:                0xf39fd6e51aad88f6f4ce6ab8827279cfffb92266
+  To:                  0x5fbdb2315678afecb367f032d93f642f64180aa3
+
+[32meth_call[0m
+  Contract call:       AgriChain#get
+  From:                0xf39fd6e51aad88f6f4ce6ab8827279cfffb92266
+  To:                  0x5fbdb2315678afecb367f032d93f642f64180aa3
+
+[32meth_call[0m
+  Contract call:       AgriChain#get
+  From:                0xf39fd6e51aad88f6f4ce6ab8827279cfffb92266
+  To:                  0x5fbdb2315678afecb367f032d93f642f64180aa3
+
+[32meth_chainId[0m
+[32meth_call[0m
+  Contract call:       AgriChain#get
+  From:                0xf39fd6e51aad88f6f4ce6ab8827279cfffb92266
+  To:                  0x5fbdb2315678afecb367f032d93f642f64180aa3
+
+PASS every web3 history item carries a real transaction hash 13 batches
+PASS no demo seed ids or sample text in Web3 build output 63 files scanned
+PASS mode-check: 8 checks
+> C:\PROJECT\BLOCKCHAIN\cleanroom\.runtime\node.exe scripts/security-check.mjs
+PASS security headers on pages: CSP, nosniff, frame deny, referrer, no X-Powered-By
+[32meth_chainId[0m
+[32meth_chainId (2)[0m
+[32meth_getCode[0m
+[32meth_blockNumber[0m
+[32meth_chainId[0m
+[32meth_getLogs[0m
+[32meth_chainId[0m
+[32meth_call[0m
+  Contract call:       AgriChain#get
+  From:                0xf39fd6e51aad88f6f4ce6ab8827279cfffb92266
+  To:                  0x5fbdb2315678afecb367f032d93f642f64180aa3
+
+[32meth_call[0m
+  Contract call:       AgriChain#get
+  From:                0xf39fd6e51aad88f6f4ce6ab8827279cfffb92266
+  To:                  0x5fbdb2315678afecb367f032d93f642f64180aa3
+
+[32meth_call[0m
+  Contract call:       AgriChain#get
+  From:                0xf39fd6e51aad88f6f4ce6ab8827279cfffb92266
+  To:                  0x5fbdb2315678afecb367f032d93f642f64180aa3
+
+[32meth_call[0m
+  Contract call:       AgriChain#get
+  From:                0xf39fd6e51aad88f6f4ce6ab8827279cfffb92266
+  To:                  0x5fbdb2315678afecb367f032d93f642f64180aa3
+
+[32meth_chainId[0m
+[32meth_call[0m
+  Contract call:       AgriChain#get
+  From:                0xf39fd6e51aad88f6f4ce6ab8827279cfffb92266
+  To:                  0x5fbdb2315678afecb367f032d93f642f64180aa3
+
+[32meth_call[0m
+  Contract call:       AgriChain#get
+  From:                0xf39fd6e51aad88f6f4ce6ab8827279cfffb92266
+  To:                  0x5fbdb2315678afecb367f032d93f642f64180aa3
+
+[32meth_call[0m
+  Contract call:       AgriChain#get
+  From:                0xf39fd6e51aad88f6f4ce6ab8827279cfffb92266
+  To:                  0x5fbdb2315678afecb367f032d93f642f64180aa3
+
+[32meth_call[0m
+  Contract call:       AgriChain#get
+  From:                0xf39fd6e51aad88f6f4ce6ab8827279cfffb92266
+  To:                  0x5fbdb2315678afecb367f032d93f642f64180aa3
+
+[32meth_chainId[0m
+[32meth_call[0m
+  Contract call:       AgriChain#get
+  From:                0xf39fd6e51aad88f6f4ce6ab8827279cfffb92266
+  To:                  0x5fbdb2315678afecb367f032d93f642f64180aa3
+
+[32meth_call[0m
+  Contract call:       AgriChain#get
+  From:                0xf39fd6e51aad88f6f4ce6ab8827279cfffb92266
+  To:                  0x5fbdb2315678afecb367f032d93f642f64180aa3
+
+[32meth_call[0m
+  Contract call:       AgriChain#get
+  From:                0xf39fd6e51aad88f6f4ce6ab8827279cfffb92266
+  To:                  0x5fbdb2315678afecb367f032d93f642f64180aa3
+
+[32meth_call[0m
+  Contract call:       AgriChain#get
+  From:                0xf39fd6e51aad88f6f4ce6ab8827279cfffb92266
+  To:                  0x5fbdb2315678afecb367f032d93f642f64180aa3
+
+[32meth_chainId[0m
+[32meth_call[0m
+  Contract call:       AgriChain#get
+  From:                0xf39fd6e51aad88f6f4ce6ab8827279cfffb92266
+  To:                  0x5fbdb2315678afecb367f032d93f642f64180aa3
+
+PASS API responses carry nosniff
+PASS rejected with 4xx: invalid JSON (422)
+PASS rejected with 4xx: array body (422)
+PASS rejected with 4xx: null body (422)
+PASS rejected with 4xx: wrong content-type (403)
+PASS rejected with 4xx: MIME spoof: html declared as pdf (422)
+PASS rejected with 4xx: declared mime html (422)
+PASS rejected with 4xx: id with path traversal (422)
+PASS rejected with 4xx: id with lowercase and spaces (422)
+PASS rejected with 4xx: prototype pollution keys (422)
+PASS rejected with 4xx: oversized body (413)
+PASS rejected with 4xx: lat out of range (422)
+PASS rejected with 4xx: negative weight (422)
+PASS rejected with 4xx: future harvest date (422)
+PASS rejected with 4xx: base64 with embedded comma and junk (422)
+PASS API id parameter validated: traversal, markup, long and SQL-like ids -> 400
+PASS no file disclosure via traversal or direct paths (.env, deployment.json, package.json, .run, scripts)
+PASS upload endpoint refuses GET (405)
+[32meth_chainId[0m
+[32meth_accounts[0m
+[32meth_accounts (2)[0m
+[32meth_chainId[0m
+PASS hostile markup refused at upload (429)
+[32meth_chainId (2)[0m
+[32meth_chainId (3)[0m
+[32meth_getCode[0m
+[32meth_blockNumber[0m
+[32meth_chainId[0m
+[32meth_getLogs[0m
+[32meth_chainId[0m
+[32meth_chainId (2)[0m
+[32meth_getCode[0m
+[32meth_blockNumber[0m
+[32meth_chainId[0m
+[32meth_getLogs[0m
+[32meth_chainId[0m
+[32meth_chainId (2)[0m
+[32meth_getCode[0m
+[32meth_blockNumber[0m
+[32meth_chainId[0m
+[32meth_getLogs[0m
+[32meth_chainId[0m
+[32meth_call[0m
+  Contract call:       AgriChain#get
+  From:                0xf39fd6e51aad88f6f4ce6ab8827279cfffb92266
+  To:                  0x5fbdb2315678afecb367f032d93f642f64180aa3
+
+[32meth_call[0m
+  Contract call:       AgriChain#get
+  From:                0xf39fd6e51aad88f6f4ce6ab8827279cfffb92266
+  To:                  0x5fbdb2315678afecb367f032d93f642f64180aa3
+
+[32meth_call[0m
+  Contract call:       AgriChain#get
+  From:                0xf39fd6e51aad88f6f4ce6ab8827279cfffb92266
+  To:                  0x5fbdb2315678afecb367f032d93f642f64180aa3
+
+[32meth_call[0m
+  Contract call:       AgriChain#get
+  From:                0xf39fd6e51aad88f6f4ce6ab8827279cfffb92266
+  To:                  0x5fbdb2315678afecb367f032d93f642f64180aa3
+
+[32meth_chainId[0m
+[32meth_call[0m
+  Contract call:       AgriChain#get
+  From:                0xf39fd6e51aad88f6f4ce6ab8827279cfffb92266
+  To:                  0x5fbdb2315678afecb367f032d93f642f64180aa3
+
+[32meth_call[0m
+  Contract call:       AgriChain#get
+  From:                0xf39fd6e51aad88f6f4ce6ab8827279cfffb92266
+  To:                  0x5fbdb2315678afecb367f032d93f642f64180aa3
+
+[32meth_call[0m
+  Contract call:       AgriChain#get
+  From:                0xf39fd6e51aad88f6f4ce6ab8827279cfffb92266
+  To:                  0x5fbdb2315678afecb367f032d93f642f64180aa3
+
+[32meth_call[0m
+  Contract call:       AgriChain#get
+  From:                0xf39fd6e51aad88f6f4ce6ab8827279cfffb92266
+  To:                  0x5fbdb2315678afecb367f032d93f642f64180aa3
+
+[32meth_chainId[0m
+[32meth_call[0m
+  Contract call:       AgriChain#get
+  From:                0xf39fd6e51aad88f6f4ce6ab8827279cfffb92266
+  To:                  0x5fbdb2315678afecb367f032d93f642f64180aa3
+
+[32meth_call[0m
+  Contract call:       AgriChain#get
+  From:                0xf39fd6e51aad88f6f4ce6ab8827279cfffb92266
+  To:                  0x5fbdb2315678afecb367f032d93f642f64180aa3
+
+[32meth_call[0m
+  Contract call:       AgriChain#get
+  From:                0xf39fd6e51aad88f6f4ce6ab8827279cfffb92266
+  To:                  0x5fbdb2315678afecb367f032d93f642f64180aa3
+
+[32meth_call[0m
+  Contract call:       AgriChain#get
+  From:                0xf39fd6e51aad88f6f4ce6ab8827279cfffb92266
+  To:                  0x5fbdb2315678afecb367f032d93f642f64180aa3
+
+[32meth_chainId[0m
+[32meth_call[0m
+  Contract call:       AgriChain#get
+  From:                0xf39fd6e51aad88f6f4ce6ab8827279cfffb92266
+  To:                  0x5fbdb2315678afecb367f032d93f642f64180aa3
+
+[32meth_chainId[0m
+[32meth_chainId (2)[0m
+[32meth_getCode[0m
+[32meth_blockNumber[0m
+[32meth_chainId[0m
+[32meth_getLogs[0m
+[32meth_chainId[0m
+[32meth_call[0m
+  Contract call:       AgriChain#get
+  From:                0xf39fd6e51aad88f6f4ce6ab8827279cfffb92266
+  To:                  0x5fbdb2315678afecb367f032d93f642f64180aa3
+
+[32meth_call[0m
+  Contract call:       AgriChain#get
+  From:                0xf39fd6e51aad88f6f4ce6ab8827279cfffb92266
+  To:                  0x5fbdb2315678afecb367f032d93f642f64180aa3
+
+[32meth_call[0m
+  Contract call:       AgriChain#get
+  From:                0xf39fd6e51aad88f6f4ce6ab8827279cfffb92266
+  To:                  0x5fbdb2315678afecb367f032d93f642f64180aa3
+
+[32meth_call[0m
+  Contract call:       AgriChain#get
+  From:                0xf39fd6e51aad88f6f4ce6ab8827279cfffb92266
+  To:                  0x5fbdb2315678afecb367f032d93f642f64180aa3
+
+[32meth_chainId[0m
+[32meth_call[0m
+  Contract call:       AgriChain#get
+  From:                0xf39fd6e51aad88f6f4ce6ab8827279cfffb92266
+  To:                  0x5fbdb2315678afecb367f032d93f642f64180aa3
+
+[32meth_call[0m
+  Contract call:       AgriChain#get
+  From:                0xf39fd6e51aad88f6f4ce6ab8827279cfffb92266
+  To:                  0x5fbdb2315678afecb367f032d93f642f64180aa3
+
+[32meth_call[0m
+  Contract call:       AgriChain#get
+  From:                0xf39fd6e51aad88f6f4ce6ab8827279cfffb92266
+  To:                  0x5fbdb2315678afecb367f032d93f642f64180aa3
+
+[32meth_call[0m
+  Contract call:       AgriChain#get
+  From:                0xf39fd6e51aad88f6f4ce6ab8827279cfffb92266
+  To:                  0x5fbdb2315678afecb367f032d93f642f64180aa3
+
+[32meth_chainId[0m
+[32meth_call[0m
+  Contract call:       AgriChain#get
+  From:                0xf39fd6e51aad88f6f4ce6ab8827279cfffb92266
+  To:                  0x5fbdb2315678afecb367f032d93f642f64180aa3
+
+[32meth_call[0m
+  Contract call:       AgriChain#get
+  From:                0xf39fd6e51aad88f6f4ce6ab8827279cfffb92266
+  To:                  0x5fbdb2315678afecb367f032d93f642f64180aa3
+
+[32meth_call[0m
+  Contract call:       AgriChain#get
+  From:                0xf39fd6e51aad88f6f4ce6ab8827279cfffb92266
+  To:                  0x5fbdb2315678afecb367f032d93f642f64180aa3
+
+[32meth_call[0m
+  Contract call:       AgriChain#get
+  From:                0xf39fd6e51aad88f6f4ce6ab8827279cfffb92266
+  To:                  0x5fbdb2315678afecb367f032d93f642f64180aa3
+
+[32meth_chainId[0m
+[32meth_call[0m
+  Contract call:       AgriChain#get
+  From:                0xf39fd6e51aad88f6f4ce6ab8827279cfffb92266
+  To:                  0x5fbdb2315678afecb367f032d93f642f64180aa3
+
+[32meth_chainId[0m
+[32meth_chainId (2)[0m
+[32meth_getCode[0m
+[32meth_blockNumber[0m
+[32meth_chainId[0m
+[32meth_getLogs[0m
+[32meth_chainId[0m
+[32meth_call[0m
+  Contract call:       AgriChain#get
+  From:                0xf39fd6e51aad88f6f4ce6ab8827279cfffb92266
+  To:                  0x5fbdb2315678afecb367f032d93f642f64180aa3
+
+[32meth_call[0m
+  Contract call:       AgriChain#get
+  From:                0xf39fd6e51aad88f6f4ce6ab8827279cfffb92266
+  To:                  0x5fbdb2315678afecb367f032d93f642f64180aa3
+
+[32meth_call[0m
+  Contract call:       AgriChain#get
+  From:                0xf39fd6e51aad88f6f4ce6ab8827279cfffb92266
+  To:                  0x5fbdb2315678afecb367f032d93f642f64180aa3
+
+[32meth_call[0m
+  Contract call:       AgriChain#get
+  From:                0xf39fd6e51aad88f6f4ce6ab8827279cfffb92266
+  To:                  0x5fbdb2315678afecb367f032d93f642f64180aa3
+
+[32meth_chainId[0m
+[32meth_call[0m
+  Contract call:       AgriChain#get
+  From:                0xf39fd6e51aad88f6f4ce6ab8827279cfffb92266
+  To:                  0x5fbdb2315678afecb367f032d93f642f64180aa3
+
+[32meth_call[0m
+  Contract call:       AgriChain#get
+  From:                0xf39fd6e51aad88f6f4ce6ab8827279cfffb92266
+  To:                  0x5fbdb2315678afecb367f032d93f642f64180aa3
+
+[32meth_call[0m
+  Contract call:       AgriChain#get
+  From:                0xf39fd6e51aad88f6f4ce6ab8827279cfffb92266
+  To:                  0x5fbdb2315678afecb367f032d93f642f64180aa3
+
+[32meth_call[0m
+  Contract call:       AgriChain#get
+  From:                0xf39fd6e51aad88f6f4ce6ab8827279cfffb92266
+  To:                  0x5fbdb2315678afecb367f032d93f642f64180aa3
+
+[32meth_chainId[0m
+[32meth_call[0m
+  Contract call:       AgriChain#get
+  From:                0xf39fd6e51aad88f6f4ce6ab8827279cfffb92266
+  To:                  0x5fbdb2315678afecb367f032d93f642f64180aa3
+
+[32meth_call[0m
+  Contract call:       AgriChain#get
+  From:                0xf39fd6e51aad88f6f4ce6ab8827279cfffb92266
+  To:                  0x5fbdb2315678afecb367f032d93f642f64180aa3
+
+[32meth_call[0m
+  Contract call:       AgriChain#get
+  From:                0xf39fd6e51aad88f6f4ce6ab8827279cfffb92266
+  To:                  0x5fbdb2315678afecb367f032d93f642f64180aa3
+
+[32meth_call[0m
+  Contract call:       AgriChain#get
+  From:                0xf39fd6e51aad88f6f4ce6ab8827279cfffb92266
+  To:                  0x5fbdb2315678afecb367f032d93f642f64180aa3
+
+[32meth_chainId[0m
+[32meth_call[0m
+  Contract call:       AgriChain#get
+  From:                0xf39fd6e51aad88f6f4ce6ab8827279cfffb92266
+  To:                  0x5fbdb2315678afecb367f032d93f642f64180aa3
+
+PASS CSP blocks an external script injected into the page (script-src-elem)
+PASS security-check: 21 checks
+SKIP metamask-e2e: extension not found (.metamask/ext)
+local --verify exit 0

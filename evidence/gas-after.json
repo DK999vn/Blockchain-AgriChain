@@ -1,0 +1,11 @@
+{
+ "deploy": 3315073,
+ "createOrg": 70698,
+ "assign": 96594,
+ "register": 292242,
+ "approveQuality": 42560,
+ "initiateHandover": 117717,
+ "confirmHandover": 50816,
+ "measure": 42228,
+ "recallBatch": 48066
+}
