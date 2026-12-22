@@ -13,7 +13,7 @@ Quy trình mới được diễn tập bằng chain giả lập, chưa chạy tr
 
 Windows: nhấp đúp `SEPOLIA.cmd`. Máy khác: `npm ci` rồi `npm run sepolia`.
 
-Cửa sổ lệnh hỏi JWT của Pinata. Dán vào rồi bấm Enter, chữ không hiện ra. JWT nằm trong `.env.sepolia` trên máy bạn, git bỏ qua tệp này. Sau đó trang http://localhost:3700 tự mở.
+Trang http://localhost:3700 tự mở. Dán JWT của Pinata vào ô đầu tiên rồi bấm **Lưu khóa**. JWT nằm trong `.env.sepolia` trên máy bạn, git bỏ qua tệp này.
 
 ## 3. Làm theo trang triển khai
 

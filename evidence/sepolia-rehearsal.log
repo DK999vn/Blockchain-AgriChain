@@ -1,6 +1,7 @@
 PASS npm run sepolia starts the deployment page on localhost
 PASS the page endpoint refuses a request without its one-time token
 PASS a wallet on another network is asked to switch to Sepolia; fewer than five accounts are refused
+PASS the Pinata key is typed into the local page, checked, stored in .env.sepolia only, and required before deployment
 PASS deployment stays blocked until the five accounts have five different roles
 PASS deployment from an account other than the administrator is refused
 PASS contract deployed from the wallet; administrator and the four roles are correct on chain
@@ -9,4 +10,4 @@ PASS web app built and started for Sepolia
 PASS batch registered: the server uploaded the document to Pinata (stand-in), the CID is on chain and the profile hash matches
 PASS passport opens for a visitor without a wallet; the Pinata key is in no page or script
 PASS no page errors; the Etherscan verification file was written
-PASS rehearse-sepolia: 11 checks
+PASS rehearse-sepolia: 12 checks

@@ -38,7 +38,7 @@ try{
   const cid=spawnSync(ipfs,['--offline','add','-Q','--cid-version=1','--pin=true'],{env:ienv,input:Buffer.from(await form.get('file').arrayBuffer()),encoding:'utf8'}).stdout.trim()
   res.setHeader('Content-Type','application/json');res.end(JSON.stringify({data:{cid}}))
  }).listen(GW,'127.0.0.1')
- const tool=spawn(process.execPath,['scripts/sepolia.cjs'],{cwd:dir,env:{...env,SEPOLIA_RPC_URL:RPC,PINATA_JWT:JWT,PINATA_UPLOAD_URL:'http://127.0.0.1:'+GW+'/v3/files',IPFS_GATEWAY:'http://127.0.0.1:'+GW+'/ipfs/',AGRI_PORT:'3510',AGRI_DEPLOY_PORT:'3710',AGRI_NO_OPEN:'1'},windowsHide:true})
+ const tool=spawn(process.execPath,['scripts/sepolia.cjs'],{cwd:dir,env:{...env,SEPOLIA_RPC_URL:RPC,PINATA_JWT:'',PINATA_UPLOAD_URL:'http://127.0.0.1:'+GW+'/v3/files',IPFS_GATEWAY:'http://127.0.0.1:'+GW+'/ipfs/',AGRI_PORT:'3510',AGRI_DEPLOY_PORT:'3710',AGRI_NO_OPEN:'1'},windowsHide:true})
  children.push(tool);let log='';tool.stdout.on('data',d=>log+=d);tool.stderr.on('data',d=>log+=d)
  await until(async()=>(await fetch(PAGE)).ok,'deployment page').catch(e=>{throw Error(e.message+'\n'+log.slice(-800))})
  pass('npm run sepolia starts the deployment page on localhost')
@@ -62,6 +62,9 @@ try{
  await p.goto(PAGE);await p.click('#connect');await text('#s1','Mới có 3 tài khoản');assert.equal(wallet.chain,'0xaa36a7')
  pass('a wallet on another network is asked to switch to Sepolia; fewer than five accounts are refused')
  wallet.accounts=accounts;await p.click('#connect');await text('#s1','Đã kết nối 5')
+ assert.ok(await p.locator('#deploy').isDisabled());await p.fill('#jwt','not a key');await p.click('#keyform button');await text('#s0','không phải JWT')
+ await p.fill('#jwt',JWT);await p.click('#keyform button');await text('#s0','Đã lưu khóa');assert.equal(await p.inputValue('#jwt'),'');assert.equal(readFileSync(join(dir,'.env.sepolia'),'utf8').trim(),'PINATA_JWT='+JWT)
+ pass('the Pinata key is typed into the local page, checked, stored in .env.sepolia only, and required before deployment')
  const roles=p.locator('select[data-a]');await roles.nth(1).selectOption('admin');assert.ok(await p.locator('#deploy').isDisabled());await roles.nth(1).selectOption('inspector')
  pass('deployment stays blocked until the five accounts have five different roles')
  wallet.active=2;await p.click('#deploy');await text('#s3','chuyển MetaMask sang tài khoản quản trị');wallet.active=0

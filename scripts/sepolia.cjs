@@ -1,5 +1,5 @@
 // Puts AgriChain on the real Sepolia test network with public IPFS (Pinata). The contract is deployed from MetaMask in the
-// browser, so no private key is ever typed, stored or read here. The Pinata key is typed into this terminal and kept in
+// browser, so no private key is ever typed, stored or read here. The Pinata key is typed into the same local page and kept in
 // .env.sepolia (ignored by git). Usage:
 //   npm run sepolia               first run: deployment page, then the app; later runs: the app only
 //   npm run sepolia -- --new      deploy a new contract
@@ -15,23 +15,10 @@ const PORT=process.env.AGRI_PORT||'3000',PAGE=Number(process.env.AGRI_DEPLOY_POR
 const EXPLORER='https://sepolia.etherscan.io',args=process.argv.slice(2),say=m=>console.log('[SEPOLIA] '+m)
 fs.mkdirSync(run,{recursive:true})
 const readEnv=()=>fs.existsSync(ENV)?Object.fromEntries(fs.readFileSync(ENV,'utf8').split(/\r?\n/).map(l=>l.match(/^([A-Z_]+)=(.*)$/)).filter(Boolean).map(m=>[m[1],m[2]])):{}
-function secret(question){ // typed characters are not echoed
- return new Promise(done=>{
-  process.stdout.write(question)
-  const i=process.stdin;let text=''
-  if(i.isTTY)i.setRawMode(true)
-  i.resume();i.setEncoding('utf8')
-  const finish=()=>{if(i.isTTY)i.setRawMode(false);i.pause();i.removeListener('data',on);process.stdout.write('\n');done(text.trim())}
-  const on=s=>{for(const c of s){if(c==='\u0003')process.exit(1);if(c==='\r'||c==='\n')return finish();text=c==='\u007f'||c==='\b'?text.slice(0,-1):text+c}}
-  i.on('data',on);i.once('end',finish)
- })
-}
-async function pinataKey(){
- let jwt=process.env.PINATA_JWT||readEnv().PINATA_JWT
- if(!jwt){jwt=await secret('Dán JWT của Pinata rồi bấm Enter (chữ sẽ không hiện ra): ');if(!jwt)throw Error('Chưa có JWT của Pinata.')}
+const savedKey=()=>process.env.PINATA_JWT||readEnv().PINATA_JWT||''
+function saveKey(jwt){
  if(!/^[\w-]+\.[\w-]+\.[\w-]+$/.test(jwt))throw Error('Chuỗi vừa dán không phải JWT. Trên Pinata hãy chép ô "JWT", không phải "API Key" hay "API Secret".')
  fs.writeFileSync(ENV,'PINATA_JWT='+jwt+'\n',{mode:0o600});say('Đã lưu khóa Pinata trong '+ENV+' (git bỏ qua tệp này).')
- return jwt
 }
 const artifact=()=>JSON.parse(fs.readFileSync('artifacts/contracts/AgriChain.sol/AgriChain.json','utf8'))
 // Everything is re-read from the chain: the page only supplies a transaction hash.
@@ -66,21 +53,25 @@ async function startApp(dep,jwt){
  throw Error('Ứng dụng web không khởi động, xem .run/next.log')
 }
 function openBrowser(url){if(process.env.AGRI_NO_OPEN)return;const [c,a]=process.platform==='win32'?['cmd',['/c','start','',url]]:process.platform==='darwin'?['open',[url]]:['xdg-open',[url]];spawn(c,a,{detached:true,stdio:'ignore',windowsHide:true}).on('error',()=>{}).unref()}
-function deployPage(jwt){
+function deployPage(){
  const token=crypto.randomBytes(16).toString('hex'),state={},{abi,bytecode}=artifact()
  const files={'/':['scripts/sepolia/index.html','text/html; charset=utf-8'],'/page.js':['scripts/sepolia/page.js','text/javascript; charset=utf-8'],'/ethers.js':['node_modules/ethers/dist/ethers.umd.min.js','text/javascript; charset=utf-8']}
  const server=http.createServer(async(q,s)=>{
   const send=(code,body)=>{s.writeHead(code,{'Content-Type':'application/json','Cache-Control':'no-store'});s.end(JSON.stringify(body))}
   if(!['localhost:'+PAGE,'127.0.0.1:'+PAGE].includes(q.headers.host))return send(403,{error:'host'})
   if(q.method==='GET'&&files[q.url]){const [f,t]=files[q.url];s.writeHead(200,{'Content-Type':t,'X-Frame-Options':'DENY','X-Content-Type-Options':'nosniff'});return s.end(fs.readFileSync(f))}
-  if(q.method==='GET'&&q.url==='/info')return send(200,{abi,bytecode,token})
+  if(q.method==='GET'&&q.url==='/info')return send(200,{abi,bytecode,token,key:!!savedKey()})
   if(q.method==='GET'&&q.url==='/status')return send(200,state)
+  if(q.method==='POST'&&q.url==='/key'&&q.headers['x-agri-token']===token){
+   let body='';for await(const c of q){body+=c;if(body.length>4000)return send(413,{error:'size'})}
+   try{saveKey(String(JSON.parse(body).jwt||'').trim());return send(200,{ok:true})}catch(e){return send(400,{error:e.message})}
+  }
   if(q.method==='POST'&&q.url==='/deployed'&&q.headers['x-agri-token']===token){
    let body='';for await(const c of q){body+=c;if(body.length>2000)return send(413,{error:'size'})}
    try{
     const {hash}=JSON.parse(body);if(!/^0x[0-9a-f]{64}$/i.test(hash))throw Error('Mã giao dịch không hợp lệ.')
     const dep=await record(hash);send(200,{address:dep.address,explorer:EXPLORER+'/address/'+dep.address})
-    startApp(dep,jwt).then(url=>{state.url=url;say('Xong. Giữ cửa sổ này mở cho tới khi chia ETH xong, rồi bấm Ctrl+C. Ứng dụng vẫn chạy.')},e=>{state.error=e.message;console.error('[SEPOLIA] LỖI: '+e.message)})
+    startApp(dep,savedKey()).then(url=>{state.url=url;say('Xong. Giữ cửa sổ này mở cho tới khi chia ETH xong, rồi bấm Ctrl+C. Ứng dụng vẫn chạy.')},e=>{state.error=e.message;console.error('[SEPOLIA] LỖI: '+e.message)})
    }catch(e){send(400,{error:e.message})}
    return
   }
@@ -88,9 +79,8 @@ function deployPage(jwt){
  }).on('error',e=>{console.error('[SEPOLIA] LỖI: '+e.message);process.exit(1)}).listen(PAGE,'127.0.0.1',()=>{const url='http://localhost:'+PAGE;say('Mở '+url+' trong trình duyệt có MetaMask.');openBrowser(url)})
 }
 ;(async()=>{
- const jwt=await pinataKey()
  const c=spawnSync(process.execPath,[require.resolve('hardhat/internal/cli/cli.js'),'compile'],{stdio:'inherit',windowsHide:true});if(c.status!==0)throw Error('Không biên dịch được hợp đồng.')
  verifyInput()
- if(fs.existsSync(FILE)&&!args.includes('--new')){say('Dùng hợp đồng đã triển khai trong '+FILE+' (thêm --new để triển khai mới).');openBrowser(await startApp(JSON.parse(fs.readFileSync(FILE,'utf8')),jwt));return}
- deployPage(jwt)
+ if(fs.existsSync(FILE)&&!args.includes('--new')&&savedKey()){say('Dùng hợp đồng đã triển khai trong '+FILE+' (thêm --new để triển khai mới).');openBrowser(await startApp(JSON.parse(fs.readFileSync(FILE,'utf8')),savedKey()));return}
+ deployPage()
 })().catch(e=>{console.error('[SEPOLIA] LỖI: '+e.message);process.exitCode=1})

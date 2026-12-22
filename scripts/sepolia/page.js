@@ -1,7 +1,7 @@
 /* global ethers */
 const $=id=>document.getElementById(id),E=window.ethereum
 const labels={admin:'Quản trị',inspector:'Kiểm định',producer:'Nông trại',carrier:'Vận chuyển',retailer:'Cửa hàng'},order=Object.keys(labels)
-let info,accounts=[],done=false
+let info,accounts=[],done=false,key=false
 const say=(id,text,kind='')=>{$(id).textContent=text;$(id).className=kind}
 const reason=e=>e?.code===4001||e?.code==='ACTION_REJECTED'?'Bạn đã từ chối trong MetaMask.':(e?.shortMessage||e?.message||String(e)).slice(0,200)
 const link=(id,text,url,label)=>{$(id).className='ok';$(id).textContent=text+' ';const a=document.createElement('a');a.href=url;a.target='_blank';a.rel='noopener';a.textContent=label;$(id).append(a)}
@@ -20,8 +20,16 @@ async function admin(){
  return provider().getSigner(active)
 }
 function check(){
- const p=picked(),full=order.every(r=>p[r]);$('deploy').disabled=!full||done
+ const p=picked(),full=order.every(r=>p[r]);$('deploy').disabled=!full||done||!key
  return full
+}
+$('keyform').onsubmit=async e=>{
+ e.preventDefault()
+ try{
+  const r=await fetch('/key',{method:'POST',headers:{'Content-Type':'application/json','x-agri-token':info.token},body:JSON.stringify({jwt:$('jwt').value})}),j=await r.json()
+  if(!r.ok)throw Error(j.error)
+  $('jwt').value='';key=true;say('s0','Đã lưu khóa Pinata trên máy này.','ok');check()
+ }catch(e){say('s0',reason(e),'bad')}
 }
 $('connect').onclick=async()=>{
  try{
@@ -71,4 +79,4 @@ async function poll(){
   await new Promise(r=>setTimeout(r,1500))
  }
 }
-fetch('/info').then(r=>r.json()).then(j=>{info=j}).catch(()=>say('s1','Mất kết nối với chương trình trên máy. Hãy chạy lại npm run sepolia.','bad'))
+fetch('/info').then(r=>r.json()).then(j=>{info=j;key=j.key;if(key)say('s0','Đã có khóa Pinata từ lần trước.','ok')}).catch(()=>say('s1','Mất kết nối với chương trình trên máy. Hãy chạy lại npm run sepolia.','bad'))
