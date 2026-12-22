@@ -1,6 +1,7 @@
 'use client'
 import {useRef,useState} from 'react'
 import {Field} from '../components/forms'
+import {PageHead} from '../components/Scenes'
 import {useApp} from '../context'
 
 export function Lookup(){
@@ -26,8 +27,8 @@ export function Lookup(){
    }
   }catch(e){stop();fail(e)}finally{setBusy(false)}
  }
- return <div className="lookup"><h1>Tra cứu hộ chiếu</h1><p>Nhập mã lô in trên bao, hoặc quét mã QR bằng camera.</p>
+ return <><PageHead name="verify" title="Tra cứu hộ chiếu" text="Nhập mã lô in trên bao, hoặc quét mã QR bằng camera."/><div className="lookup">
   <form data-action="lookup" onSubmit={submit}><Field name="id" title="Mã lô" placeholder="DAKLAK-2601" autoCapitalize="characters"/><button>Xem hộ chiếu</button></form>
   {supported?<><button id="scan" className="light" disabled={busy} onClick={scan}>Quét mã QR</button><button id="stop" className="light" hidden={!live} onClick={stop}>Dừng camera</button><video ref={video} playsInline hidden={!live}/></>:<p className="hint">Trình duyệt này không quét được QR. Hãy mở camera điện thoại và hướng vào mã trên bao.</p>}
- </div>
+ </div></>
 }

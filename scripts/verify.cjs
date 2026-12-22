@@ -14,7 +14,7 @@ const lanes=[
  ],
  [
   [['full-stack',node,['scripts/local.cjs','--verify']]],
-  [['public-rehearsal',node,['scripts/rehearse-public.mjs']]]
+  [['public-rehearsal',node,['scripts/rehearse-public.mjs']],['sepolia-rehearsal',node,['scripts/rehearse-sepolia.mjs']]]
  ]
 ]
 const result={started:new Date().toISOString(),node:process.version,platform:process.platform,status:'running',steps:[]}

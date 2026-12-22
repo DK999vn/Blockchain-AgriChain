@@ -1,5 +1,6 @@
-PASS Tab order: brand, then Tổng quan → Tra cứu → Nông trại → Kiểm định → Vận chuyển → Cửa hàng 
+PASS Tab order: brand, motion switch, then Tổng quan → Tra cứu → Nông trại → Kiểm định → Vận chuyển → Cửa hàng 
 PASS focus is visible (outline ≥ 2px) on every one of the first 9 stops 
+PASS the motion switch works from the keyboard, stops every animation and is remembered 
 PASS Shift+Tab moves focus backwards 
 PASS lookup form submits with Enter and opens /verify/DL-2602 
 PASS confirm dialog opened from the keyboard; dismissing it (Escape/Cancel) changed nothing Duyệt chất lượng DL-2605?
@@ -7,4 +8,4 @@ PASS accepting the dialog with the keyboard applied the action (state 1 → 2)
 PASS "Đăng ký lô mới" section opens with Enter on its summary 
 PASS no element uses a positive tabindex 
 PASS no page errors during keyboard session 
-PASS keyboard-check: 9 checks
+PASS keyboard-check: 10 checks

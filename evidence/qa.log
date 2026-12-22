@@ -1,7 +1,7 @@
    ▲ Next.js 15.5.31
 
    Creating an optimized production build ...
- ✓ Compiled successfully in 4.9s
+ ✓ Compiled successfully in 6.3s
    Linting and checking validity of types ...
    Collecting page data ...
    Generating static pages (0/4) ...
@@ -15,13 +15,13 @@
  ✓ Exporting (2/2)
 
 Route (app)                                 Size  First Load JS
-┌ ○ /_not-found                            988 B         103 kB
-└ ● /[[...path]]                         19.5 kB         122 kB
+┌ ○ /_not-found                            988 B         104 kB
+└ ● /[[...path]]                         24.6 kB         127 kB
     └ /
-+ First Load JS shared by all             102 kB
++ First Load JS shared by all             103 kB
   ├ chunks/45dbde0b-16538ebec644d20f.js  54.2 kB
   ├ chunks/716-7cc8d9b1d51671f0.js       46.2 kB
-  └ other shared chunks (total)          1.93 kB
+  └ other shared chunks (total)          2.07 kB
 
 
 ○  (Static)  prerendered as static content

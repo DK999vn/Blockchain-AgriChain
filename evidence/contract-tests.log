@@ -4,7 +4,7 @@
   AgriChain extra
     deployment
       ✔ sets administrator, immutable constants and initial roles
-      ✔ rejects a zero address or duplicate wallet at deployment (40ms)
+      ✔ rejects a zero address or duplicate wallet at deployment (55ms)
     register
       ✔ stores hash, CID, proof and emits History
       ✔ only a producer can register (a refused)
@@ -88,7 +88,7 @@
       ✔ removing a device invalidates its future readings; only the admin manages devices
       ✔ keeps the same rules as measure (wrong holder role or ranges)
     guided walk to Sold, then invariants
-      ✔ Sold is terminal except recall; nothing else moves it and immutable data is unchanged (85ms)
+      ✔ Sold is terminal except recall; nothing else moves it and immutable data is unchanged (73ms)
       ✔ a Sold batch can also be recalled by its producer
 
   AgriChain
@@ -101,14 +101,14 @@
     ✔ locks 200,650,126
     ✔ separates admin and inspection; supports second carrier and suspension
     ✔ rejects invalid declarations
-    ✔ suspends the group without restoring wallets revoked individually
+    ✔ suspends the group without restoring wallets revoked individually (38ms)
 
   AgriChain fuzz and properties
-    ✔ register accepts exactly the valid profiles (random boundary inputs) (167ms)
-    ✔ measure locks a batch exactly when a reading leaves the limits (402ms)
+    ✔ register accepts exactly the valid profiles (random boundary inputs) (277ms)
+    ✔ measure locks a batch exactly when a reading leaves the limits (454ms)
       random walk: 720 steps in 8 episodes, states reached: Pending, Approved, Rejected, Recalled
-    ✔ random walk: invariants hold after every step (terminal states, immutability, no outsider access) (2688ms)
-    ✔ events: addresses are indexed, filterable and still decode by name (38ms)
+    ✔ random walk: invariants hold after every step (terminal states, immutability, no outsider access) (2629ms)
+    ✔ events: addresses are indexed, filterable and still decode by name
 
 
   86 passing (6s)

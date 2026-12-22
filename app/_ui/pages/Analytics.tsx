@@ -2,11 +2,14 @@
 import {actionNames,isDanger,stageOf,stages,statusOf} from '../../../lib/model'
 import type {Batch} from '../../../lib/model'
 import {when} from '../components/widgets'
+import {Count} from '../motion'
 
 // Lots standing at each point of the road. Each stop filters the list below.
-export function Road({items,stage,onStage}:{items:Batch[];stage:string;onStage:(s:string)=>void}){
+// Pointing at a stop also moves the camera of the 3D village to it.
+export function Road({items,stage,onStage,onOver}:{items:Batch[];stage:string;onStage:(s:string)=>void;onOver:(i:number)=>void}){
  const moving=items.filter(b=>!isDanger(b)),stopped=items.length-moving.length
- const stop=(name:string,n:number,kind='')=><li key={name}><button type="button" className={'stop '+kind+(stage===name?' on':'')} aria-pressed={stage===name} onClick={()=>onStage(stage===name?'':name)}><b>{n}</b><span>{name}</span></button></li>
+ const look=(name:string)=>onOver([1,0,2,3,4,-1][stages.indexOf(name)]??-1)
+ const stop=(name:string,n:number,kind='')=><li key={name}><button type="button" className={'stop '+kind+(stage===name?' on':'')} aria-pressed={stage===name} onPointerEnter={()=>look(name)} onPointerLeave={()=>look(stage)} onFocus={()=>look(name)} onBlur={()=>look(stage)} onClick={()=>onStage(stage===name?'':name)}><b><Count n={n}/></b><span>{name}</span></button></li>
  return <ul className="road" aria-label="Số lô ở từng chặng">{stages.map((s,i)=>stop(s,moving.filter(b=>stageOf(b)===i).length))}{stop('Đã dừng',stopped,'halt')}</ul>
 }
 export const atStage=(b:Batch,stage:string)=>!stage||(stage==='Đã dừng'?isDanger(b):!isDanger(b)&&stages[stageOf(b)]===stage)

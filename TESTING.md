@@ -4,7 +4,7 @@
 
 <!-- results:begin -->
 
-Lần chạy 2026-12-22 10:28 UTC, Node v22.24.0, linux. Kết quả chung: **đạt**.
+Lần chạy 2026-12-22 14:50 UTC, Node v22.24.0, linux. Kết quả chung: **đạt**.
 
 | Nhóm kiểm thử | Lệnh | Kết quả | Nhật ký |
 |---|---|---|---|
@@ -12,7 +12,7 @@ Lần chạy 2026-12-22 10:28 UTC, Node v22.24.0, linux. Kết quả chung: **đ
 | Độ phủ hợp đồng | `npm run coverage` | câu lệnh 100 %, nhánh 96.36 %, hàm 100 %, dòng 100 % | [coverage.log](evidence/coverage.log) |
 | Kiểu dữ liệu và lint | `npm run typecheck`, `npm run lint` | 0 lỗi, 0 cảnh báo | [typecheck.log](evidence/typecheck.log) |
 | API và Demo Mode, tích hợp mô phỏng | `npm run qa` | 48 khẳng định HTTP + 5 bộ kiểm tra | [qa.log](evidence/qa.log) |
-| Bàn phím | `npm run keyboard` | 9 kiểm tra | [keyboard.log](evidence/keyboard.log) |
+| Bàn phím | `npm run keyboard` | 10 kiểm tra | [keyboard.log](evidence/keyboard.log) |
 | Phụ thuộc khi chạy thật | `npm audit --omit=dev` | 0 lỗ hổng | [npm-audit.log](evidence/npm-audit.log) |
 | Lỗi thật trên Hardhat, Next.js, Kubo | `npm run live` | 27 ca | [full-stack.log](evidence/full-stack.log) |
 | Giao diện với ví (shim EIP-1193) | `npm run live` | 12 kiểm tra | [full-stack.log](evidence/full-stack.log) |
@@ -23,6 +23,7 @@ Lần chạy 2026-12-22 10:28 UTC, Node v22.24.0, linux. Kết quả chung: **đ
 | Tách Demo Mode và Web3 Mode | `node scripts/mode-check.mjs` | 8 kiểm tra | [full-stack.log](evidence/full-stack.log) |
 | MetaMask thật 13.61.1 | `npm run metamask` | 13 kiểm tra | [full-stack.log](evidence/full-stack.log) |
 | Diễn tập cấu hình Sepolia (chain cục bộ) | `npm run rehearse-public` | 12 kiểm tra | [public-rehearsal.log](evidence/public-rehearsal.log) |
+| Diễn tập `npm run sepolia` (ví và Pinata giả lập) | `npm run rehearse-sepolia` | 11 kiểm tra | [sepolia-rehearsal.log](evidence/sepolia-rehearsal.log) |
 
 Gas đo bằng `npm run gas`:
 
@@ -37,7 +38,7 @@ Gas đo bằng `npm run gas`:
 | `confirmHandover` | 50.923 |
 | `measure` | 42.506 |
 | `setDevice` | 48.847 |
-| `measureSigned` | 73.282 |
+| `measureSigned` | 73.302 |
 | `proposeAdmin` | 52.387 |
 | `acceptAdmin` | 105.822 |
 | `recallBatch` | 48.164 |
@@ -51,7 +52,9 @@ Gas đo bằng `npm run gas`:
 - **Giao diện** (`ui-e2e.mjs`, `ui-lifecycle.mjs`, `ui-admin.mjs`): trình duyệt thật và Hardhat thật, nhưng ví là một shim EIP-1193. Mỗi giao dịch được đọc lại receipt từ chuỗi.
 - **MetaMask** (`metamask-e2e.mjs`): tiện ích MetaMask thật trong hồ sơ trình duyệt tạm, ví mới với mật khẩu ngẫu nhiên. Bài thử thêm mạng, kết nối, ký tải lên, Confirm, Reject, sai vai trò và ngắt kết nối. Không đọc cụm khôi phục.
 - **Bảo mật** (`security-check.mjs`): tiêu đề HTTP, đầu vào xấu, giả chữ ký và phát lại chữ ký, văn bản độc hại lưu trên chuỗi.
-- **Sepolia** (`rehearse-public.mjs`): chạy đúng các lệnh triển khai trên một chain cục bộ báo Chain ID 11155111. Đây là diễn tập, không phải Sepolia thật.
+- **Vòng đời với 5 ví MetaMask thật** (`metamask-lifecycle.mjs`): năm hồ sơ trình duyệt, mỗi vai trò một ví. Chạy riêng trên chain trống: `npm run start-all -- --reset`, rồi `npm run e2e:metamask-lifecycle`.
+- **Sepolia** (`rehearse-sepolia.mjs`): đi hết trang triển khai và đăng ký một lô qua Pinata, với chain, ví và Pinata giả lập.
+- **Sepolia bằng lệnh** (`rehearse-public.mjs`): chạy đúng các lệnh triển khai trên một chain cục bộ báo Chain ID 11155111. Đây là diễn tập, không phải Sepolia thật.
 
 ## Chạy riêng
 

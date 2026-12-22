@@ -13,7 +13,7 @@ Mỗi lô cà phê có một "hộ chiếu" trên blockchain. Hồ sơ lô và c
 
 ## Công nghệ
 
-Solidity 0.8.24 và Hardhat (Chain ID 31337, có cấu hình Sepolia), Next.js 15, React 19, TypeScript, Tailwind CSS, ethers v6, MetaMask, IPFS (Kubo 0.43.2) và mã QR.
+Solidity 0.8.24 và Hardhat (Chain ID 31337, có cấu hình Sepolia), Next.js 15, React 19, TypeScript, Tailwind CSS, Three.js, ethers v6, MetaMask, IPFS (Kubo 0.43.2) và mã QR.
 
 Dự án chỉ dùng tài khoản thử nghiệm trên mạng cục bộ. Không nhập khóa của ví thật.
 
@@ -63,6 +63,8 @@ Nếu MetaMask báo sai nonce sau khi đặt lại chain, vào Cài đặt, Nân
 - Số đo do cảm biến ký (EIP-712) được phân biệt với số đo tự khai. Mô phỏng cảm biến bằng `npm run sensor -- new`, đăng ký địa chỉ ở trang Quản trị, rồi `npm run sensor -- <mã lô> 21 60 11`.
 - Bán, thu hồi và cảnh báo đỏ trên hộ chiếu. Hồ sơ bị sửa ngoài chuỗi được báo là không khớp.
 
+Giao diện có cảnh 3D và chuyển động. Nút tạm dừng cạnh tên mạng tắt mọi chuyển động; hệ thống đang bật "giảm chuyển động" thì tắt sẵn.
+
 ## Hai chế độ
 
 | | Web3 Mode | Demo Mode |
@@ -102,7 +104,7 @@ Số liệu lần chạy gần nhất ở [TESTING.md](TESTING.md).
 |---|---|
 | `contracts/AgriChain.sol` | Hợp đồng thông minh |
 | `test/` | Kiểm thử hợp đồng |
-| `app/_ui/` | Giao diện React theo từng vai trò |
+| `app/_ui/` | Giao diện React theo từng vai trò, cảnh 3D ở `three/` |
 | `app/api/` | API đọc lô và nhận hồ sơ |
 | `lib/` | Lớp ví và hợp đồng, kiểm tra hồ sơ, lưu trữ IPFS |
 | `demo.cjs`, `lib/demo.ts` | Demo Mode |

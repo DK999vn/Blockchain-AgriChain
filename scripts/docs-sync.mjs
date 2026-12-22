@@ -27,7 +27,8 @@ const rows=[
  ['Trợ năng WCAG 2.1 A/AA (axe-core)','`npm run a11y`',count(stack,/a11y-check: (\d+) page views, 0 /,'a11y')+' lượt xem, 0 vi phạm','full-stack'],
  ['Tách Demo Mode và Web3 Mode','`node scripts/mode-check.mjs`',`${json('mode-check').results.length} kiểm tra`,'full-stack'],
  ['MetaMask thật '+json('metamask-e2e').metamask.replace(/\.0$/,''),'`npm run metamask`',count(stack,/metamask-e2e: (\d+) checks/,'metamask')+' kiểm tra','full-stack'],
- ['Diễn tập cấu hình Sepolia (chain cục bộ)','`npm run rehearse-public`',((log('public-rehearsal').match(/^PASS /gm)||[]).length-(/PASS temp copy/.test(log('public-rehearsal'))?1:0))+' kiểm tra','public-rehearsal']
+ ['Diễn tập cấu hình Sepolia (chain cục bộ)','`npm run rehearse-public`',((log('public-rehearsal').match(/^PASS /gm)||[]).length-(/PASS temp copy/.test(log('public-rehearsal'))?1:0))+' kiểm tra','public-rehearsal'],
+ ['Diễn tập `npm run sepolia` (ví và Pinata giả lập)','`npm run rehearse-sepolia`',count(log('sepolia-rehearsal'),/rehearse-sepolia: (\d+) checks/,'sepolia rehearsal')+' kiểm tra','sepolia-rehearsal']
 ]
 const failed=run.steps.filter(s=>!s.ok).map(s=>s.name)
 if(run.status!=='passed'||failed.length)throw Error('evidence/run.json is not a passing run: '+failed.join(', '))

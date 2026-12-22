@@ -1,9 +1,11 @@
 'use client'
 import {useRef} from 'react'
+import type {CSSProperties} from 'react'
 import {QRCodeSVG} from 'qrcode.react'
 import {actionNames,isDanger,readingSource,roleNames} from '../../../lib/model'
 import type {Batch,HistoryItem} from '../../../lib/model'
 import {Badge,Gauges,Tx,when} from '../components/widgets'
+import {Stage3D} from '../components/Stage3D'
 import {useApp} from '../context'
 import {Controls} from './Controls'
 
@@ -13,8 +15,8 @@ function Journey({b}:{b:Batch}){
  const {demo}=useApp()
  const find=(action:string,role?:string)=>b.history.find(x=>x.action===action&&(!role||x.role===role))
  const stops=[['Đăng ký',find('register')],['Kiểm định',find('approveQuality')],['Vận chuyển',find('confirmHandover','carrier')],['Cửa hàng',find('confirmHandover','retailer')],['Bán cho khách',find('sell')]] as [string,HistoryItem|undefined][]
- const halted=isDanger(b)
- return <ol className={'journey '+(halted?'halted':'')}>{stops.map(([name,x])=><li key={name} className={x?'done':''}><b>{name}</b><small>{x?(demo?'':(x.org||roleNames[x.role||''])+', ')+day(x.time):halted?'Đã dừng':'Chưa tới'}</small></li>)}</ol>
+ const halted=isDanger(b),at=Math.max(0,stops.findLastIndex(([,x])=>x))
+ return <ol className={'journey '+(halted?'halted':'')} style={{'--at':at} as CSSProperties}>{stops.map(([name,x],i)=><li key={name} className={x?'done':''} style={{'--i':i} as CSSProperties}>{i===0&&<span className="cargo" aria-hidden="true"><svg viewBox="0 0 58 34"><path d="M2 6h34v20H2z" fill="#C9965E"/><path d="M2 12h34v4H2z" fill={halted?'#B3141B':'#0E5A45'}/><path d="M38 11h10l8 9v6H38z" fill={halted?'#B3141B':'#0E5A45'}/><path d="M42 14h5l4 6h-9z" fill="#A6DCEB"/><g fill="#2B1511"><circle cx="13" cy="27" r="6"/><circle cx="45" cy="27" r="6"/></g></svg></span>}<b>{name}</b><small>{x?(demo?'':(x.org||roleNames[x.role||''])+', ')+day(x.time):halted?'Đã dừng':'Chưa tới'}</small></li>)}</ol>
 }
 export function Detail({b}:{b:Batch}){
  const {role,verify,web,demo}=useApp()
@@ -31,7 +33,7 @@ export function Detail({b}:{b:Batch}){
  return <>
   <a href={'/'+(verify?'verify':role)} className="back">{verify?'Tra cứu lô khác':'Về danh sách lô'}</a>
   <div className="passport">
-   <div className="ticket"><div><p>Hộ chiếu cà phê Đắk Lắk</p><h1 className="lot">{b.id}</h1><Badge b={b}/></div>
+   <div className="ticket"><Stage3D className="sack" label={'Bao cà phê 3D in mã lô '+b.id} load={async c=>{await document.fonts.load('800 100px "Big Shoulders Variable"','ĐẮK '+b.id);return (await import('../three/sack')).mount(c,b.id,b.state===6?'ĐÃ THU HỒI':danger?'KHÔNG DÙNG':'')}}/><div><p>Hộ chiếu cà phê Đắk Lắk</p><h1 className="lot">{b.id}</h1><Badge b={b}/></div>
     <div className={'notice '+(danger?'red':b.state===1||b.owner!=='retailer'?'amber':'')}><strong>{alert}</strong><span>{b.match?'Dữ liệu khớp với mã băm đã lưu.':'Không thể xác minh hồ sơ. Dữ liệu đã thay đổi hoặc không tải được.'}{b.issue?' '+b.issue+'.':''} {demo?'Dữ liệu demo, không có giá trị chứng nhận.':''}</span></div></div>
    <Journey b={b}/>
   </div>

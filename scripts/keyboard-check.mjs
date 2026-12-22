@@ -25,11 +25,19 @@ try{
  // 1. Tab order through the header: brand, then nav links in visual order
  const seen=[]
  for(let i=0;i<9;i++){await page.keyboard.press('Tab');seen.push(await describe(page))}
- assert.deepEqual(seen.slice(0,7).map(x=>x.href),['/','/','/verify','/producer','/inspector','/carrier','/retailer'],JSON.stringify(seen))
- pass('Tab order: brand, then Tổng quan → Tra cứu → Nông trại → Kiểm định → Vận chuyển → Cửa hàng')
+ assert.deepEqual(seen.slice(0,8).map(x=>x.href),['/',null,'/','/verify','/producer','/inspector','/carrier','/retailer'],JSON.stringify(seen))
+ pass('Tab order: brand, motion switch, then Tổng quan → Tra cứu → Nông trại → Kiểm định → Vận chuyển → Cửa hàng')
  // 2. every focused element shows a visible focus indicator
  for(const x of seen)assert.ok(x&&x.outline!=='none'&&x.width>=2,'no focus ring on '+JSON.stringify(x))
  pass('focus is visible (outline ≥ 2px) on every one of the first 9 stops')
+ // 2b. the motion switch stops every animation, is remembered, and turns it on again
+ assert.equal(seen[1].id,'motion')
+ const moving=()=>page.evaluate(()=>[document.documentElement.dataset.motion,document.getAnimations().filter(a=>a.playState==='running').length])
+ assert.equal((await moving())[0],'on');await page.locator('#motion').focus();await page.keyboard.press('Enter');await page.waitForTimeout(1200)
+ assert.deepEqual(await moving(),['off',0]);await page.reload();await page.waitForSelector('#list .row');await page.waitForTimeout(1200);assert.deepEqual(await moving(),['off',0])
+ await page.locator('#motion').focus();await page.keyboard.press('Enter');assert.equal((await moving())[0],'on')
+ pass('the motion switch works from the keyboard, stops every animation and is remembered')
+ for(let i=0;i<7;i++)await page.keyboard.press('Tab')
  // 3. Shift+Tab goes back
  await page.keyboard.press('Shift+Tab');const back=await describe(page);assert.deepEqual(back,seen[7])
  pass('Shift+Tab moves focus backwards')

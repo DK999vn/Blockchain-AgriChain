@@ -1,12 +1,16 @@
 {
-  "when": "2026-12-22T14:23:35.570Z",
+  "when": "2026-12-22T14:47:29.717Z",
   "results": [
     {
-      "name": "Tab order: brand, then Tổng quan → Tra cứu → Nông trại → Kiểm định → Vận chuyển → Cửa hàng",
+      "name": "Tab order: brand, motion switch, then Tổng quan → Tra cứu → Nông trại → Kiểm định → Vận chuyển → Cửa hàng",
       "detail": ""
     },
     {
       "name": "focus is visible (outline ≥ 2px) on every one of the first 9 stops",
+      "detail": ""
+    },
+    {
+      "name": "the motion switch works from the keyboard, stops every animation and is remembered",
       "detail": ""
     },
     {

@@ -1,5 +1,5 @@
 {
-  "started": "2026-12-22T14:23:13.906Z",
+  "started": "2026-12-22T14:46:44.448Z",
   "node": "v22.24.0",
   "platform": "linux",
   "status": "passed",
@@ -22,43 +22,48 @@
     {
       "name": "contract-tests",
       "ok": true,
-      "seconds": 6
+      "seconds": 7
     },
     {
       "name": "qa",
       "ok": true,
-      "seconds": 14
-    },
-    {
-      "name": "demo-browser",
-      "ok": true,
-      "seconds": 6
-    },
-    {
-      "name": "keyboard",
-      "ok": true,
-      "seconds": 2
+      "seconds": 16
     },
     {
       "name": "coverage",
       "ok": true,
-      "seconds": 26
+      "seconds": 27
     },
     {
       "name": "gas",
       "ok": true,
-      "seconds": 3
+      "seconds": 4
     },
     {
-      "name": "public-rehearsal",
+      "name": "demo-browser",
       "ok": true,
       "seconds": 23
     },
     {
+      "name": "keyboard",
+      "ok": true,
+      "seconds": 6
+    },
+    {
+      "name": "public-rehearsal",
+      "ok": true,
+      "seconds": 25
+    },
+    {
+      "name": "sepolia-rehearsal",
+      "ok": true,
+      "seconds": 40
+    },
+    {
       "name": "full-stack",
       "ok": true,
-      "seconds": 176
+      "seconds": 194
     }
   ],
-  "finished": "2026-12-22T14:26:46.106Z"
+  "finished": "2026-12-22T14:50:43.701Z"
 }

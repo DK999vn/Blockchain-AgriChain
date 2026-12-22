@@ -1,8 +1,8 @@
 {
-  "when": "2026-12-22T14:24:32.124Z",
+  "when": "2026-12-22T14:48:15.746Z",
   "note": "test EIP-1193 shim on real Hardhat; not MetaMask",
-  "batch": "UI-MXYSOW9Z",
-  "tx": "0x8fe77d98a228f952ba5d64117a96c70df637fe7bef18cdafc5074145d14f6933",
+  "batch": "UI-MXYTJCWZ",
+  "tx": "0x88c97342d5a03e519b7d91a2fb938eb0c8f9c827ad575b91fe9297d7853e3115",
   "results": [
     {
       "name": "wrong network: wallet_addEthereumChain sent for Hardhat Local (31337)",
@@ -10,7 +10,7 @@
     },
     {
       "name": "connect shows address, role, balance, chain",
-      "detail": "Nông trại · 0x7099…79C8 · 9999.9958 ETH · chain 31337"
+      "detail": "Nông trại · 0x7099…79C8 · 9999.9959 ETH · chain 31337"
     },
     {
       "name": "user rejection (4001) shown as \"Bạn đã từ chối giao dịch\"",
@@ -22,18 +22,18 @@
     },
     {
       "name": "confirmed with receipt (block, gas, hash)",
-      "detail": "Đã xác nhận · Block 58 · Gas 277215 · 0x8fe77d98a228f952ba5d64117a96c70df637fe7bef18cdafc5074145d14f6933"
+      "detail": "Đã xác nhận · Block 55 · Gas 277155 · 0x88c97342d5a03e519b7d91a2fb938eb0c8f9c827ad575b91fe9297d7853e3115"
     },
     {
       "name": "receipt re-read from chain independently",
-      "detail": "status=1 block=58 gasUsed=277215"
+      "detail": "status=1 block=55 gasUsed=277155"
     },
     {
       "name": "batch readable via app API with real CID and hash match",
-      "detail": "bafkreiakhmeexeicvbbpepsbd7nlythfyjevxh3fwfmbwx2tyempintt4i"
+      "detail": "bafkreif7nicb7obokibtphuci7t2s4uaymvaexzvrhbqkgpg3j4o3d2d3i"
     },
     {
-      "name": "consumer opens /verify/UI-MXYSOW9Z with no wallet object",
+      "name": "consumer opens /verify/UI-MXYTJCWZ with no wallet object",
       "detail": ""
     },
     {

@@ -5,6 +5,8 @@ import type {Batch} from '../../../lib/model'
 import {Branch} from '../components/Branch'
 import {Field} from '../components/forms'
 import {Network} from '../components/Network'
+import {Drift,PageHead} from '../components/Scenes'
+import {Stage3D} from '../components/Stage3D'
 import {Badge,Progress} from '../components/widgets'
 import {useApp} from '../context'
 import {Admin} from './Admin'
@@ -28,7 +30,7 @@ function Lot({b,href,task}:{b:Batch;href:string;task?:string}){
 
 export function Home(){
  const {rows,role,web,demo,fail,submit,account}=useApp()
- const [query,setQuery]=useState(''),[filter,setFilter]=useState(''),[partner,setPartner]=useState(''),[days,setDays]=useState(0),[page,setPage]=useState(1),[mine,setMine]=useState(''),[forced,setForced]=useState(false),[stage,setStage]=useState('')
+ const [query,setQuery]=useState(''),[filter,setFilter]=useState(''),[partner,setPartner]=useState(''),[days,setDays]=useState(0),[page,setPage]=useState(1),[mine,setMine]=useState(''),[forced,setForced]=useState(false),[stage,setStage]=useState(''),[over,setOver]=useState(-1)
  const visible=rows.filter(b=>atStage(b,stage)&&(!mine||[b.producer,b.ownerAddress,b.recipient,...b.history.map(x=>x.actor)].some(x=>x?.toLowerCase()===mine))&&(!days||Date.now()-b.history.at(-1)!.time<=days*86400000)&&(!partner||[b.meta?.farm,b.holder,...b.history.map(x=>x.org)].includes(partner))&&(!filter||statusOf(b)===filter)&&[b.id,b.meta?.area,b.meta?.variety].join(' ').toLowerCase().includes(query.toLowerCase()))
  const pages=Math.max(1,Math.ceil(visible.length/PAGE_SIZE))
  const partners=[...new Set(rows.flatMap(b=>[b.meta?.farm,b.holder,...b.history.map(x=>x.org)]).filter(Boolean))] as string[]
@@ -49,12 +51,12 @@ export function Home(){
   <div className="hero"><div className="hero-in"><h1>Cà phê Đắk Lắk, truy được từng bao</h1>
     <p>Nhập mã in trên bao để xem nơi trồng, chứng từ kiểm định và từng lần đổi chủ.</p>
     <form data-action="lookup" onSubmit={submit}><Field name="id" title="Mã lô" placeholder="DAKLAK-2601" autoCapitalize="characters"/><button>Xem hộ chiếu</button></form></div>
-   <Branch/></div>
-  <Road items={rows} stage={stage} onStage={s=>reset(()=>setStage(s))}/>
+   <Drift/><Stage3D className="village" focus={over} fallback={<Branch/>} load={async c=>(await import('../three/village')).mount(c)} label="Mô hình 3D: xe chở cà phê từ nhà dài và rẫy cà phê, qua phòng kiểm định, tới quán cà phê. Mỗi chặng làm sáng một khối trên chuỗi."/></div>
+  <Road items={rows} stage={stage} onOver={setOver} onStage={s=>reset(()=>setStage(s))}/>
   <div className="desk"><div>{list}<Network/></div><aside><Activity items={rows}/></aside></div>
  </>
  return <>
-  <div className="page-head"><h1>{roleNames[role]}</h1><p>{duty[role]}</p></div>
+  <PageHead name={role} title={roleNames[role]} text={duty[role]}/>
   {role==='producer'&&<Register open={forced||location.hash==='#new'} onOpen={()=>setForced(true)}/>}
   {role==='admin'&&<Admin/>}
   {role!=='admin'&&<section className="tasks"><h2>Việc cần làm{tasks.length?' ('+tasks.length+')':''}</h2>{tasks.length?tasks.map(({b,task})=><Lot key={b.id} b={b} href={href(b)} task={task}/>):<p>Hiện không có lô nào chờ bạn xử lý.</p>}</section>}

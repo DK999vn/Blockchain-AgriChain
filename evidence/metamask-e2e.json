@@ -1,9 +1,9 @@
 {
-  "when": "2026-12-22T14:26:45.898Z",
+  "when": "2026-12-22T14:50:43.500Z",
   "metamask": "13.61.1.0",
-  "account": "0x9db7bed22f1d7c1cfcd08bed85b1300eedacd5eb",
-  "batch": "MM-MXYSRKA2",
-  "tx": "0x6b5b2490704466cf57dcf61ed59db1bd93abf426a4ae9b38477170edbed9278b",
+  "account": "0x7bc9fb502767386b7a0fa59925a83d287e8cb300",
+  "batch": "MM-MXYTMCBU",
+  "tx": "0x9a89096eda4bead30d6c97d9ce8e9945411b79707924d14e7df0c0a710a4c7d1",
   "results": [
     {
       "name": "MetaMask 13.x installed and a new test wallet created (recovery phrase never touched)",
@@ -19,11 +19,11 @@
     },
     {
       "name": "Connect Wallet shows role, address, balance, chain from real MetaMask",
-      "detail": "Chưa phân quyền · 0x9db7…d5eb · 0.0000 ETH · chain 31337"
+      "detail": "Chưa phân quyền · 0x7BC9…b300 · 0.0000 ETH · chain 31337"
     },
     {
       "name": "fresh MetaMask account funded and granted Producer by admin on chain",
-      "detail": "0x9db7bed22f1d7c1cfcd08bed85b1300eedacd5eb"
+      "detail": "0x7bc9fb502767386b7a0fa59925a83d287e8cb300"
     },
     {
       "name": "MetaMask showed the upload signature request and the user signed it",
@@ -31,15 +31,15 @@
     },
     {
       "name": "transaction confirmed in MetaMask, UI shows block, gas and hash",
-      "detail": "Đã xác nhận · Block 73 · Gas 277215 · 0x6b5b2490704466cf57dcf61ed59db1bd93abf426a4ae9b38477170edbed9278b"
+      "detail": "Đã xác nhận · Block 73 · Gas 277155 · 0x9a89096eda4bead30d6c97d9ce8e9945411b79707924d14e7df0c0a710a4c7d1"
     },
     {
       "name": "receipt re-read from chain: signed by the MetaMask account, status 1",
-      "detail": "block 73 gasUsed 277215"
+      "detail": "block 73 gasUsed 277155"
     },
     {
       "name": "batch on chain belongs to the MetaMask account, IPFS CID and hash match",
-      "detail": "bafkreif5i4wukrc5xgcc5eqguxwtnxnjnwdnkwpn73v5sxatnz4uloghei"
+      "detail": "bafkreicevitvmva5jsc4t7mwnyhmsjh765vf7d3u4gkbqrinj6da7o25au"
     },
     {
       "name": "Reject in MetaMask shown as \"Bạn đã từ chối giao dịch\"",

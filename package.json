@@ -19,6 +19,9 @@
     "security": "node scripts/security-check.mjs",
     "a11y": "node scripts/a11y-check.mjs",
     "rehearse-public": "node scripts/rehearse-public.mjs",
+    "sepolia": "node scripts/sepolia.cjs",
+    "rehearse-sepolia": "node scripts/rehearse-sepolia.mjs",
+    "e2e:metamask-lifecycle": "node scripts/metamask-lifecycle.mjs",
     "public-check": "node scripts/public-check.mjs",
     "persistence": "node scripts/persistence-check.cjs",
     "gas": "hardhat run scripts/gas.cjs",
@@ -47,7 +50,8 @@
     "next": "^15.5.10",
     "qrcode.react": "^4.2.0",
     "react": "^19.2.4",
-    "react-dom": "^19.2.4"
+    "react-dom": "^19.2.4",
+    "three": "^0.188.0"
   },
   "devDependencies": {
     "@eslint/eslintrc": "^3.3.7",
@@ -55,6 +59,7 @@
     "@types/node": "^22",
     "@types/react": "^19",
     "@types/react-dom": "^19",
+    "@types/three": "^0.188.0",
     "autoprefixer": "^10.4.21",
     "axe-core": "^4.14.1",
     "eslint": "^9.39.5",

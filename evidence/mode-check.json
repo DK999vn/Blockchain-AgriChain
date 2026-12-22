@@ -1,5 +1,5 @@
 {
-  "when": "2026-12-22T14:24:26.701Z",
+  "when": "2026-12-22T14:48:09.150Z",
   "results": [
     {
       "name": "demo API serves seeded demo batches",
@@ -27,11 +27,11 @@
     },
     {
       "name": "every web3 history item carries a real transaction hash",
-      "detail": "10 batches"
+      "detail": "11 batches"
     },
     {
       "name": "no demo seed ids or sample text in Web3 build output",
-      "detail": "65 files scanned"
+      "detail": "73 files scanned"
     }
   ]
 }

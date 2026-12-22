@@ -7,6 +7,7 @@ import type {Web} from '../../lib/web'
 import {actionNames,confirmable,roleNames,rolesFor} from '../../lib/model'
 import type {Batch,Directory} from '../../lib/model'
 import {Nav} from './components/Nav'
+import {Burst} from './components/Scenes'
 import {AppContext} from './context'
 import {Detail} from './pages/Detail'
 import {Explorer} from './pages/Explorer'
@@ -126,7 +127,8 @@ export default function App(){
  return <div id="root" className="min-h-screen antialiased"><AppContext.Provider value={ctx}>
   <Nav label={wallet.label} connected={wallet.connected} onWallet={()=>showWallet(web,false)} onDisconnect={()=>web.disconnect()}/>
   <main>
-   <div id="msg" role="status" className={msg.kind}>{msg.text}</div>
+   {/^Đã (xác nhận|lưu) ·/.test(msg.text)&&<Burst/>}
+   <div id="msg" role="status" className={msg.kind+(/^(Chờ xác nhận|Đang chờ)/.test(msg.text)?' busy':'')}>{msg.text}</div>
    {note?<p>Đang tải hồ sơ…</p>:ready&&(route==='explorer'&&!demo?<Explorer/>:selected?(b?<Detail b={b}/>:<><h1>Không tìm thấy lô</h1><a href="/verify">Tra cứu lại</a></>):verify?<Lookup/>:<Home/>)}
   </main>
  </AppContext.Provider></div>

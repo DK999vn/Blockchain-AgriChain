@@ -1,0 +1,107 @@
+/* All movement of the interface. Each rule sits under html[data-motion=on], which the switch in the header controls.
+   Text only ever moves; it never fades, so it stays readable from the first frame. */
+@view-transition{navigation:auto}
+.stage3d{position:relative}
+.stage3d canvas{display:block;width:100%;height:100%;touch-action:pan-y;cursor:grab;opacity:0}
+.stage3d canvas:active{cursor:grabbing}
+.stage3d.ready canvas{opacity:1}
+.picture{display:block;overflow:hidden}
+.drift{position:absolute;inset:0;overflow:hidden;z-index:-1;pointer-events:none}
+.drift svg{position:absolute;top:-40px;overflow:visible}
+.burst{position:fixed;left:50%;top:130px;z-index:20;pointer-events:none}
+.burst svg{position:absolute;width:30px;overflow:visible;opacity:0}
+.s-block,.s-hop,.s-check,.s-wheel{transform-box:fill-box;transform-origin:center}
+.s-check{stroke-dasharray:44}
+html:not([data-motion=on]) .drift svg{top:auto;bottom:calc(8% + 1px)}
+html:not([data-motion=on]) :is(.s-smoke,.s-bubble,.s-drop){display:none}
+
+html[data-motion=on]{
+ .stage3d canvas{transition:opacity .9s}
+ .drift svg{animation:drift linear infinite}
+ .burst svg{animation:burst 1.5s cubic-bezier(.12,.7,.3,1) both}
+ .s-sun{animation:glow 3s ease-in-out infinite alternate}
+ .s-rays{animation:turn 24s linear infinite}
+ .s-plant{animation:sway 4.2s ease-in-out infinite alternate}
+ .s-sway{animation:sway 5s ease-in-out infinite alternate}
+ .s-drop{animation:drop 1.9s cubic-bezier(.5,0,.9,.6) infinite}
+ .s-scan{animation:scan 6s ease-in-out infinite}
+ .s-bubble{animation:bubble 2.1s ease-in infinite}
+ .s-pop{animation:pop 4s cubic-bezier(.3,1.7,.5,1) infinite}
+ .s-check{animation:draw 4s ease infinite}
+ .s-far{animation:pass 26s linear infinite}
+ .s-near{animation:pass 9s linear infinite}
+ .s-road{animation:dash 1.1s linear infinite}
+ .s-truck{animation:shake .34s ease-in-out infinite alternate}
+ .s-wheel{animation:turn .8s linear infinite}
+ .s-smoke{animation:smoke 1.4s ease-out infinite}
+ .s-flap{animation:flap 1.7s ease-in-out infinite alternate;transform-box:fill-box;transform-origin:top}
+ .s-steam{animation:steam 2.4s ease-in-out infinite}
+ .s-hop{animation:hop 2.2s ease-in-out infinite}
+ .s-dash{animation:flow 1.2s linear infinite}
+ .s-float{animation:float 3.4s ease-in-out infinite alternate}
+ .s-turn{animation:float 2.6s ease-in-out infinite alternate}
+ .s-block{animation:hop 2.8s ease-in-out infinite}
+ .s-fall{animation:fall 4.5s cubic-bezier(.3,1.4,.5,1) infinite}
+ .s-phone{animation:float 3.2s ease-in-out infinite alternate}
+ .s-laser{animation:laser 1.8s ease-in-out infinite alternate}
+
+ /* page content rises into place, one piece after the other */
+ .hero h1,.hero p,.hero form,.page-head>div,.road li,.desk>*>*,main>section,#new,.desks>*,.passport{animation:rise .7s cubic-bezier(.2,.9,.25,1) both}
+ .hero p,.road li:nth-child(2),.desk>*>*:nth-child(2){animation-delay:.08s}
+ .hero form,.road li:nth-child(3),.desk>*>*:nth-child(3){animation-delay:.16s}
+ .road li:nth-child(4){animation-delay:.22s}.road li:nth-child(5){animation-delay:.28s}.road li:nth-child(6){animation-delay:.34s}
+ .page-head .picture{animation:enter .9s cubic-bezier(.2,.9,.25,1) both}
+ .row,.task,.feed li,#events details{animation:slide .55s cubic-bezier(.2,.9,.25,1) both}
+ :is(.row,.task,.feed li):nth-child(2){animation-delay:.05s}:is(.row,.task,.feed li):nth-child(3){animation-delay:.1s}:is(.row,.task,.feed li):nth-child(4){animation-delay:.15s}:is(.row,.task,.feed li):nth-child(n+5){animation-delay:.2s}
+ .stop::after{transform-origin:left;animation:grow 1s .35s cubic-bezier(.2,.8,.2,1) both}
+ .stop,.row,.task,button,.link{transition:background-color .15s,transform .2s,box-shadow .2s}
+ .stop:hover b{transform:translateY(-3px)}.stop b{transition:transform .2s;display:inline-block}
+ .row:hover,.task:hover{transform:translateX(6px)}
+ button:not(.stop):not(:disabled):hover{transform:translateY(-2px);box-shadow:0 6px 14px rgb(59 23 18/.2)}
+ button:not(.stop):not(:disabled):active{transform:none;box-shadow:none}
+ .brand:hover svg{animation:ring .6s ease}
+ .steps i{animation:grow .4s cubic-bezier(.2,.8,.2,1) both;transform-origin:left}
+ .steps i:nth-child(2){animation-delay:.12s}.steps i:nth-child(3){animation-delay:.24s}.steps i:nth-child(4){animation-delay:.36s}.steps i:nth-child(5){animation-delay:.48s}
+ .scale i{transform-origin:left;animation:grow .9s .2s cubic-bezier(.2,.8,.2,1) both}
+ .scale em{animation:needle 1.1s .25s cubic-bezier(.3,1.5,.5,1) both}
+ .journey li::before{animation:dot .45s cubic-bezier(.3,1.8,.5,1) both;animation-delay:calc(var(--i)*.28s)}
+ .journey li::after{transform-origin:left;animation:grow .4s linear both;animation-delay:calc(var(--i)*.28s + .12s)}
+ .journey .cargo{animation:arrive calc(var(--at)*.28s + .6s) cubic-bezier(.4,0,.2,1) both}
+ .journey .cargo svg{animation:shake .4s ease-in-out infinite alternate}
+ .journey.halted .cargo svg{animation:none}
+ .log li::before{animation:dot .5s cubic-bezier(.3,1.8,.5,1) both}
+ .busy::before{animation:hop .7s ease-in-out infinite}
+ .notice.red strong{display:inline-block;animation:nudge .5s .7s ease both}
+ #qr svg{animation:pop-in .7s .3s cubic-bezier(.3,1.5,.5,1) both}
+}
+@keyframes drift{from{transform:translate3d(0,-10vh,0) rotate(0)}50%{transform:translate3d(60px,45vh,0) rotate(200deg)}to{transform:translate3d(-20px,110vh,0) rotate(420deg)}}
+@keyframes burst{0%{opacity:1;transform:translate(-50%,0) scale(.3)}55%{opacity:1}100%{opacity:0;transform:translate(var(--x),calc(var(--y) + 260px)) rotate(var(--r))}}
+@keyframes glow{to{r:39px}}
+@keyframes turn{to{transform:rotate(1turn)}}
+@keyframes sway{from{transform:rotate(-2.6deg)}to{transform:rotate(2.6deg)}}
+@keyframes drop{0%{transform:translateY(-46px);opacity:0}15%{opacity:1}85%{opacity:1}100%{transform:translateY(62px);opacity:0}}
+@keyframes scan{0%,100%{transform:translateX(-44px)}50%{transform:translateX(96px)}}
+@keyframes bubble{0%{transform:none;opacity:0}20%{opacity:.9}100%{transform:translateY(-52px);opacity:0}}
+@keyframes pop{0%,20%{transform:scale(0)}35%,92%{transform:none}100%{transform:scale(0)}}
+@keyframes pop-in{from{transform:scale(.7) rotate(-6deg)}}
+@keyframes draw{0%,35%{stroke-dashoffset:44}50%,100%{stroke-dashoffset:0}}
+@keyframes pass{to{transform:translateX(-420px)}}
+@keyframes dash{to{transform:translateX(-70px)}}
+@keyframes shake{to{transform:translateY(-2.5px)}}
+@keyframes smoke{from{transform:none;opacity:.7}to{transform:translate(-62px,-24px) scale(1.7);opacity:0}}
+@keyframes flap{to{transform:scaleY(.86)}}
+@keyframes steam{0%{transform:translateY(14px);opacity:0}45%{opacity:1}100%{transform:translateY(-22px);opacity:0}}
+@keyframes hop{0%,60%,100%{transform:none}30%{transform:translateY(-10px)}}
+@keyframes flow{to{stroke-dashoffset:-28}}
+@keyframes float{from{transform:translateY(5px)}to{transform:translateY(-7px)}}
+@keyframes fall{0%{transform:translate(20px,-190px)}30%,100%{transform:none}}
+@keyframes laser{to{transform:translateY(70px)}}
+@keyframes rise{from{transform:translateY(26px)}}
+@keyframes enter{from{transform:translateX(70px)}}
+@keyframes slide{from{transform:translateX(-22px)}}
+@keyframes grow{from{transform:scaleX(0)}}
+@keyframes dot{from{transform:scale(0)}}
+@keyframes needle{from{left:0}}
+@keyframes arrive{from{left:0}}
+@keyframes ring{30%{transform:rotate(-16deg)}65%{transform:rotate(12deg)}}
+@keyframes nudge{25%{transform:translateX(-7px)}50%{transform:translateX(6px)}75%{transform:translateX(-3px)}}

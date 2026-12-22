@@ -1,44 +1,33 @@
 # Đưa AgriChain lên mạng công khai (Sepolia + Pinata + tên miền)
 
 Chỉ dùng **mạng thử nghiệm Sepolia** và **ví thử nghiệm tạo riêng cho việc này**. Không dùng ví chứa tiền thật, không dùng mainnet.
-Phần này chưa từng được chạy thật (cần tài khoản của bạn), nên coi đây là quy trình đã chuẩn bị, chưa phải đã kiểm chứng.
+Quy trình mới được diễn tập bằng chain giả lập, chưa chạy trên Sepolia thật.
 
-## 0. Diễn tập không tốn gì (đã chạy, qua)
+## 1. Chuẩn bị (khoảng 15 phút, bạn tự làm)
 
-`npm run rehearse-public` (`scripts/rehearse-public.mjs`) dựng một chain cục bộ báo chainId 11155111 (id của Sepolia) trong thư mục tạm, dùng ví thử nghiệm công khai của Hardhat, rồi chạy đúng các lệnh của quy trình dưới đây: `preflight-public.cjs` (READY, và từ chối chain sai), `hardhat run scripts/deploy.js --network sepolia`, `next build` với biến môi trường chế độ công khai, đọc lô qua RPC và cổng IPFS, nhãn `Sepolia · Pinata`, địa chỉ QR công khai, không tự thêm mạng Hardhat khi sai mạng. 12/12 qua. **Chưa kiểm chứng** vì cần tài khoản thật: RPC Sepolia thật, ETH thử từ faucet thật, và việc trình duyệt tải hồ sơ lên `api.pinata.cloud` bằng JWT thật.
+1. **MetaMask:** tạo 5 tài khoản mới, chỉ dùng cho thử nghiệm: quản trị, kiểm định, nông trại, vận chuyển, cửa hàng.
+2. **ETH thử:** xin khoảng 0,05 Sepolia ETH cho tài khoản quản trị, ví dụ ở https://sepolia-faucet.pk910.de. Bốn tài khoản còn lại được chia ở bước 3.
+3. **Pinata:** tạo tài khoản miễn phí, tạo khóa API có quyền ghi tệp (Files: Write), chép ô **JWT**.
 
-## 1. Chuẩn bị (bạn làm, mất khoảng 15 phút)
+## 2. Chạy công cụ
 
-1. **Ví thử nghiệm.** Trong MetaMask tạo 5 tài khoản mới (không dùng ví đang có tiền):
-   - 1 tài khoản **triển khai** (sẽ thành quản trị viên, không nằm trong 4 vai trò).
-   - 4 tài khoản vai trò: Kiểm định, Nông trại, Vận chuyển, Cửa hàng.
-2. **ETH thử.** Xin Sepolia ETH miễn phí từ một faucet cho tài khoản triển khai (cần khoảng 0,02 ETH) và một ít cho 4 tài khoản vai trò (đủ trả gas).
-3. **RPC Sepolia.** Lấy một địa chỉ RPC miễn phí (ví dụ từ Alchemy, Infura hoặc `https://ethereum-sepolia-rpc.publicnode.com`).
-4. **Pinata.** Tạo tài khoản miễn phí, tạo khóa API có quyền `pinFileToIPFS`, lấy **JWT**. JWT chỉ nhập vào trình duyệt lúc đăng ký lô, không lưu vào mã nguồn.
-5. **Tên miền.** Tạo tài khoản miễn phí trên Vercel, Render hoặc Railway (đều cấp địa chỉ `*.vercel.app`, `*.onrender.com`...). `pages.dev` của Cloudflare chỉ phục vụ trang tĩnh, không chạy được máy chủ Next.js của dự án này.
+Windows: nhấp đúp `SEPOLIA.cmd`. Máy khác: `npm ci` rồi `npm run sepolia`.
 
-## 2. Kiểm tra trước khi triển khai (không gửi giao dịch nào)
+Cửa sổ lệnh hỏi JWT của Pinata. Dán vào rồi bấm Enter, chữ không hiện ra. JWT nằm trong `.env.sepolia` trên máy bạn, git bỏ qua tệp này. Sau đó trang http://localhost:3700 tự mở.
 
-Đặt biến trong cửa sổ PowerShell của chính bạn (đừng dán vào tệp hay chat):
+## 3. Làm theo trang triển khai
 
-```powershell
-$env:RPC_URL='https://ethereum-sepolia-rpc.publicnode.com'
-$env:DEPLOY_KEY='0x<khóa riêng của tài khoản triển khai thử nghiệm>'
-$env:INSPECTOR='0x...'; $env:PRODUCER='0x...'; $env:CARRIER='0x...'; $env:RETAILER='0x...'
-$env:PINATA_JWT='<jwt>'
-node scripts/preflight-public.cjs
-```
+1. **Kết nối MetaMask** và chọn cả 5 tài khoản.
+2. **Chọn vai trò** cho từng tài khoản.
+3. **Triển khai** từ tài khoản quản trị, xác nhận trong MetaMask.
+4. **Chia ETH** cho 4 tài khoản vai trò, mỗi lần một xác nhận.
+5. **Mở ứng dụng** ở http://localhost:3000 khi trang báo xong.
 
-Script chỉ đọc: kiểm tra đúng mạng 11155111, số dư, địa chỉ khác nhau, khóa Pinata. Phải ra `READY`.
+Công cụ không hỏi khóa riêng hay cụm từ khôi phục. Nó đọc lại giao dịch triển khai từ Sepolia, so mã hợp đồng với mã nguồn trong máy rồi mới ghi `deployment.sepolia.json`. Lần sau chạy lại là mở luôn ứng dụng. Thêm `-- --new` để triển khai hợp đồng mới, `-- --lan` để điện thoại cùng Wi-Fi quét được QR. Quay về mạng cục bộ bằng `npm run start-all`.
 
-## 3. Triển khai hợp đồng
+Xác minh mã nguồn trên Etherscan: chọn "Solidity (Standard-Json-Input)", trình biên dịch 0.8.24, tải lên `.run/etherscan-input.json`. Tham số khởi tạo nằm ở `constructorArguments` trong `deployment.sepolia.json`.
 
-```powershell
-npx hardhat compile
-npx hardhat run scripts/deploy.js --network sepolia
-```
-
-Lệnh ghi địa chỉ hợp đồng vào `deployment.json`. Mở địa chỉ trên `https://sepolia.etherscan.io` để xem.
+`npm run rehearse-sepolia` diễn tập toàn bộ các bước trên với chain, ví và Pinata giả lập. `npm run rehearse-public` diễn tập đường triển khai bằng lệnh Hardhat.
 
 ## 4. Chạy máy chủ công khai
 
@@ -50,13 +39,14 @@ Cấu hình trên nền tảng bạn chọn (biến môi trường, không đưa
 | `AGRI_STORAGE` | `pinata` (không đặt `kubo`) |
 | `NEXT_PUBLIC_AGRI_STORAGE` | `pinata` |
 | `NEXT_PUBLIC_QR_ORIGIN` | địa chỉ công khai của site, ví dụ `https://agrichain.vercel.app` |
+| `PINATA_JWT` | JWT của Pinata, chỉ máy chủ đọc |
 | `START_BLOCK` | số khối của giao dịch triển khai |
 
 Lệnh build là `npm run build`, lệnh chạy là `npm start`. Bản triển khai phải là bản build sau khi `deployment.json` đã có địa chỉ Sepolia.
 
 ## 5. Các điểm chưa được kiểm chứng (cần thử và sửa nếu lỗi)
 
-- Đường Pinata (tải hồ sơ lên bằng JWT trong trình duyệt, đọc lại qua cổng `gateway.pinata.cloud`) mới được kiểm thử bằng mô phỏng, chưa chạy với tài khoản thật. Cổng IPFS công khai có thể chậm hoặc giới hạn tốc độ.
+- Đường Pinata (máy chủ tải hồ sơ lên, đọc lại qua cổng IPFS công khai) mới được kiểm thử bằng mô phỏng, chưa chạy với tài khoản thật. Cổng IPFS công khai có thể chậm hoặc giới hạn tốc độ.
 - Chưa đo độ trễ và giới hạn tốc độ của RPC công khai khi đọc lịch sử sự kiện (mỗi lần quét 4.000 khối).
 - Giới hạn tốc độ tải tài liệu (60 yêu cầu mỗi phút theo IP, 20 theo ví) đặt trong bộ nhớ của một tiến trình, nên không đúng khi chạy nhiều bản sao.
 - Nền tảng serverless có thể không cho phép chạy lệnh Kubo; vì vậy chế độ `pinata` là bắt buộc trên bản công khai.
