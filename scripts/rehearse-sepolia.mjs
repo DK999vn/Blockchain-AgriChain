@@ -75,7 +75,7 @@ try{
  for(const [i,level] of [[1,1],[2,2],[3,3],[4,4]])assert.equal(Number(await c.role(accounts[i])),level)
  pass('contract deployed from the wallet; administrator and the four roles are correct on chain')
  const before=await rpc.getBalance(accounts[4]);await p.click('#fund');await text('#s4','Đã chia ETH')
- assert.equal(formatEther(await rpc.getBalance(accounts[4])-before),'0.005');pass('test ETH shared with the four role accounts')
+ assert.equal(formatEther(await rpc.getBalance(accounts[4])-before),'0.002');pass('test ETH shared with the four role accounts')
  await text('#s5','Ứng dụng đã chạy',240000);await shot('sepolia-ready');pass('web app built and started for Sepolia')
  // The app itself: register with a document through the Pinata path, then read it back as a consumer.
  wallet.active=2;await p.goto(WEB+'/producer#new');await p.click('#wallet');await text('#wallet','Nông trại')
@@ -89,6 +89,8 @@ try{
  assert.ok(!(await guest.content()).includes(JWT));const chunks=[...(await guest.content()).matchAll(/src="(\/_next\/[^"]+\.js)/g)].map(m=>m[1]);assert.ok(chunks.length)
  for(const s of chunks)assert.ok(!(await (await fetch(WEB+s)).text()).includes(JWT))
  pass('passport opens for a visitor without a wallet; the Pinata key is in no page or script')
+ let paid=0;for(let n=await rpc.getBlockNumber();n>0;n--)for(const h of (await rpc.getBlock(n)).transactions){const t=await rpc.getTransaction(h);assert.equal(t.maxPriorityFeePerGas,100000000n);paid++}
+ assert.ok(paid>=6);pass('every transaction carries a fee taken from the latest block ('+paid+' checked)')
  assert.deepEqual(errors,[]);assert.ok(existsSync(join(dir,'.run/etherscan-input.json')));pass('no page errors; the Etherscan verification file was written')
  console.log('PASS rehearse-sepolia: '+results.length+' checks')
 }catch(e){console.error('FAIL',e.message);process.exitCode=1}

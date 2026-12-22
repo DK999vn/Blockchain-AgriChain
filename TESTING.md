@@ -23,7 +23,7 @@ Lần chạy 2026-12-22 14:50 UTC, Node v22.24.0, linux. Kết quả chung: **đ
 | Tách Demo Mode và Web3 Mode | `node scripts/mode-check.mjs` | 8 kiểm tra | [full-stack.log](evidence/full-stack.log) |
 | MetaMask thật 13.61.1 | `npm run metamask` | 13 kiểm tra | [full-stack.log](evidence/full-stack.log) |
 | Diễn tập cấu hình Sepolia (chain cục bộ) | `npm run rehearse-public` | 12 kiểm tra | [public-rehearsal.log](evidence/public-rehearsal.log) |
-| Diễn tập `npm run sepolia` (ví và Pinata giả lập) | `npm run rehearse-sepolia` | 12 kiểm tra | [sepolia-rehearsal.log](evidence/sepolia-rehearsal.log) |
+| Diễn tập `npm run sepolia` (ví và Pinata giả lập) | `npm run rehearse-sepolia` | 13 kiểm tra | [sepolia-rehearsal.log](evidence/sepolia-rehearsal.log) |
 
 Gas đo bằng `npm run gas`:
 

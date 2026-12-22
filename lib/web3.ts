@@ -102,11 +102,14 @@ export function createWeb(w:any):Web{
    else if(d.action==='measureSigned'){const r=parseReading(d.reading,d.id);args=[r.temp,r.rh,r.bean,r.signedAt,r.signature]}
    else if(d.action==='approveQuality')args=[d.digest]
    else if(d.note)args=[d.note]
+   // MetaMask's own suggestion on Sepolia can be far above the market, so a public network gets a fee from the latest block.
+   const base=config.chain===31337?null:(await p.getBlock('latest'))?.baseFeePerGas
+   const fee=base==null?{}:{maxPriorityFeePerGas:BigInt(1e8),maxFeePerGas:base*BigInt(3)+BigInt(1e8)}
    const params=d.action==='assign'?[d.wallet,Number(d.level),d.org]:['revoke','proposeAdmin'].includes(d.action)?[d.wallet]:['cancelAdminProposal','acceptAdmin'].includes(d.action)?[]:[d.id,...args]
-   const request=async()=>d.action==='createOrg'?await c.createOrg(d.org):
-     ['enableOrg','disableOrg'].includes(d.action)?await c.setOrg(d.org,d.action==='enableOrg'):
-     ['enableDevice','disableDevice'].includes(d.action)?await c.setDevice(d.wallet,d.action==='enableDevice'):
-     await c[d.action](...params)
+   const request=async()=>d.action==='createOrg'?await c.createOrg(d.org,fee):
+     ['enableOrg','disableOrg'].includes(d.action)?await c.setOrg(d.org,d.action==='enableOrg',fee):
+     ['enableDevice','disableDevice'].includes(d.action)?await c.setDevice(d.wallet,d.action==='enableDevice',fee):
+     await c[d.action](...params,fee)
    const tx=await request().catch((e:any)=>{throw decoded(c,e)})
    d.pending?.(tx.hash)
    const receipt=await tx.wait()

@@ -6,6 +6,11 @@ const say=(id,text,kind='')=>{$(id).textContent=text;$(id).className=kind}
 const reason=e=>e?.code===4001||e?.code==='ACTION_REJECTED'?'Bạn đã từ chối trong MetaMask.':(e?.shortMessage||e?.message||String(e)).slice(0,200)
 const link=(id,text,url,label)=>{$(id).className='ok';$(id).textContent=text+' ';const a=document.createElement('a');a.href=url;a.target='_blank';a.rel='noopener';a.textContent=label;$(id).append(a)}
 const provider=()=>new ethers.BrowserProvider(E)
+// MetaMask's own suggestion on Sepolia can be far above the market. The page sends a fee taken from the latest block.
+async function fees(){
+ const tip=100000000n,base=(await provider().getBlock('latest'))?.baseFeePerGas??0n
+ return {maxPriorityFeePerGas:tip,maxFeePerGas:base*3n+tip}
+}
 const picked=()=>Object.fromEntries([...document.querySelectorAll('select[data-a]')].map(s=>[s.value,s.dataset.a]))
 async function onSepolia(){
  const hex='0xaa36a7'
@@ -44,7 +49,7 @@ $('connect').onclick=async()=>{
    s.value=order[i];s.onchange=check;row.insertCell().append(s)
    row.insertCell().textContent=Number(ethers.formatEther(await provider().getBalance(a))).toFixed(4)
   }
-  const fee=(await provider().getFeeData()).maxFeePerGas||0n
+  const fee=(await fees()).maxFeePerGas
   $('cost').textContent='Phí triển khai tối đa khoảng '+Number(ethers.formatEther(fee*4300000n)).toFixed(5)+' ETH theo giá gas hiện tại.'
   say('s1','Đã kết nối '+accounts.length+' tài khoản trên Sepolia.','ok');check()
  }catch(e){say('s1',reason(e),'bad')}
@@ -54,7 +59,7 @@ $('deploy').onclick=async()=>{
  try{
   const signer=await admin(),p=picked()
   say('s3','Chờ bạn xác nhận trong MetaMask…')
-  const tx=await new ethers.ContractFactory(info.abi,info.bytecode,signer).deploy(p.producer,p.carrier,p.retailer,p.inspector)
+  const tx=await new ethers.ContractFactory(info.abi,info.bytecode,signer).deploy(p.producer,p.carrier,p.retailer,p.inspector,await fees())
   const hash=tx.deploymentTransaction().hash;say('s3','Đã gửi, chờ ghi khối: '+hash)
   await tx.waitForDeployment()
   const r=await fetch('/deployed',{method:'POST',headers:{'Content-Type':'application/json','x-agri-token':info.token},body:JSON.stringify({hash})}),j=await r.json()
@@ -67,7 +72,7 @@ $('fund').onclick=async()=>{
  try{
   const signer=await admin(),p=picked(),value=ethers.parseEther($('amount').value.trim().replace(',','.'))
   if(value<=0n||value>ethers.parseEther('0.05'))throw Error('Chọn số từ 0 đến 0.05 ETH.')
-  for(const r of order.slice(1)){say('s4','Xác nhận chuyển cho '+labels[r]+' trong MetaMask…');await (await signer.sendTransaction({to:p[r],value})).wait()}
+  for(const r of order.slice(1)){say('s4','Xác nhận chuyển cho '+labels[r]+' trong MetaMask…');await (await signer.sendTransaction({to:p[r],value,...await fees()})).wait()}
   say('s4','Đã chia ETH cho 4 tài khoản.','ok')
  }catch(e){say('s4',reason(e),'bad');$('fund').disabled=false}
 }
