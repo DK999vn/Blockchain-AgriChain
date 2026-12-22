@@ -28,3 +28,4 @@ typechain-types/
 demo-data.json
 batches-v2.json
 *.log.tmp
+demo-ui/

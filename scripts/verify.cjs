@@ -13,7 +13,8 @@ function step(name,args){
 }
 try{
  persist()
- for(const name of ['regression','check','wallet-check','integration','html-check'])step(name,['scripts/'+name+'.mjs'])
+ step('build demo UI',['scripts/build-demo.mjs'])
+ for(const name of ['regression','check','wallet-check','integration'])step(name,['scripts/'+name+'.mjs'])
  step('install browser',['node_modules/playwright/cli.js','install','chromium'])
  step('demo responsive and workflow',['scripts/browser.mjs'])
  step('Hardhat, Next, Kubo, gas, explorer, mobile',['scripts/local.cjs','--verify'])

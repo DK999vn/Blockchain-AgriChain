@@ -1,20 +1,20 @@
 'use client'
 import {useCallback,useEffect,useMemo,useRef,useState} from 'react'
 import type {FormEvent} from 'react'
-import {createWeb,explainError,listenWallet} from '../../lib/web3'
-import type {Web} from '../../lib/web3'
-import {actionNames,confirmable,roleNames} from '../../lib/model'
+import {explainError} from '../../lib/errors'
+import {createSource} from '../../lib/source'
+import type {Web} from '../../lib/web'
+import {actionNames,confirmable,roleNames,rolesFor} from '../../lib/model'
 import type {Batch,Directory} from '../../lib/model'
-import {AppContext} from './parts'
-import {Detail,Explorer,Home,Lookup,Nav} from './views'
+import {Nav} from './components/Nav'
+import {AppContext} from './context'
+import {Detail} from './pages/Detail'
+import {Explorer} from './pages/Explorer'
+import {Home} from './pages/Home'
+import {Lookup} from './pages/Lookup'
 
 type Msg={text:string;kind:string}
 const empty:Directory={organizations:[],members:[],permissions:[]}
-
-async function post(data:any){
- const r=await fetch('/api/batches',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify(data)})
- const result=await r.json();if(!r.ok)throw Error(result.error);return result
-}
 
 export default function App(){
  const [web,setWeb]=useState<Web|null>(null)
@@ -26,7 +26,8 @@ export default function App(){
  const busy=useRef(false)
  const rowsRef=useRef<Batch[]>([])
  const [route,slug]=useMemo(()=>typeof location==='undefined'?['','']:location.pathname.split('/').slice(1) as [string,string],[])
- const verify=route==='verify',role=Object.hasOwn(roleNames,route)?route:''
+ const demo=process.env.NEXT_PUBLIC_AGRI_MODE==='demo',roles=useMemo(()=>rolesFor(demo),[demo])
+ const verify=route==='verify',role=Object.hasOwn(roles,route)?route:''
  const selected=typeof location==='undefined'?null:(slug||new URLSearchParams(location.search).get('id'))
 
  const fail=useCallback((e:any)=>{
@@ -35,18 +36,18 @@ export default function App(){
  },[])
 
  const load=useCallback(async(w:Web,first:boolean)=>{
-  const res=await fetch('/api/batches?'+(verify?'':'summary=1&')+(selected?'id='+encodeURIComponent(selected):''),{cache:'no-store',signal:AbortSignal.timeout(25000)})
+  const res=await fetch('/api/batches'+(demo?'':'?'+(verify?'':'summary=1&')+(selected?'id='+encodeURIComponent(selected):'')),{cache:'no-store',signal:AbortSignal.timeout(25000)})
   if(!res.ok)throw Error((await res.json().catch(()=>({}))).error||'Không đọc được blockchain. Kiểm tra RPC và deployment.json.')
   const result=await res.json()
   const data:Batch[]=Array.isArray(result)?result:result.rows
   if(!Array.isArray(result))setDirectory({organizations:result.organizations||[],members:result.members,permissions:result.permissions,block:result.block})
   for(const b of data){
    let cached:string|null=null;try{cached=localStorage.getItem('agri:'+b.digest)}catch{}
-   if(cached){try{b.match=b.match&&w.digest(JSON.parse(cached))===b.digest}catch{b.match=false}}
+   if(cached){try{b.match=b.match&&(await w.digest(JSON.parse(cached)))===b.digest}catch{b.match=false}}
   }
   if(!first&&JSON.stringify(rowsRef.current)===JSON.stringify(data))return
   rowsRef.current=data;setRows(data);setReady(true)
- },[verify,selected])
+ },[verify,selected,demo])
 
  const showWallet=useCallback(async(w:Web,silent:boolean)=>{
   try{
@@ -60,21 +61,23 @@ export default function App(){
 
  useEffect(()=>{
   const w=window as any
-  const instance=createWeb(w)
-  w.agri=instance
-  listenWallet(w)
-  setWeb(instance)
-  try{const note=sessionStorage.getItem('agri-result');if(note){sessionStorage.removeItem('agri-result');setMsg({text:note,kind:'notice'})}}catch{}
-  load(instance,true).catch(fail)
-  if(!verify)showWallet(instance,true)
-  if(verify&&slug){
-   let refreshing=false
-   const timer=setInterval(async()=>{
-    if(refreshing)return;refreshing=true
-    try{await load(instance,false)}catch(e){setRows([]);fail(e)}finally{refreshing=false}
-   },15000)
-   return()=>clearInterval(timer)
-  }
+  let timer:ReturnType<typeof setInterval>|undefined,cancelled=false
+  createSource(w).then(instance=>{
+   if(cancelled)return
+   if(instance.kind==='web3')w.agri=instance
+   setWeb(instance)
+   try{const note=sessionStorage.getItem('agri-result');if(note){sessionStorage.removeItem('agri-result');setMsg({text:note,kind:'notice'})}}catch{}
+   load(instance,true).catch(fail)
+   if(!verify&&instance.kind==='web3')showWallet(instance,true)
+   if(verify&&slug){
+    let refreshing=false
+    timer=setInterval(async()=>{
+     if(refreshing)return;refreshing=true
+     try{await load(instance,false)}catch(e){setRows([]);fail(e)}finally{refreshing=false}
+    },15000)
+   }
+  }).catch(fail)
+  return()=>{cancelled=true;if(timer)clearInterval(timer)}
  // eslint-disable-next-line react-hooks/exhaustive-deps
  },[])
 
@@ -100,27 +103,29 @@ export default function App(){
    if(action==='measure')data.values=[+d.v0,+d.v1,+d.v2]
    if(confirmable.includes(action)&&!confirm(actionNames[action]+' '+(selected||d.wallet||d.org||'')+'?'))return
    const notify=(text:string)=>{setMsg({text,kind:'notice'});scrollTo(0,0)}
-   notify('Chờ xác nhận trong MetaMask…')
-   data.pending=(hash:string)=>notify('Đang chờ ghi khối · '+hash)
+   if(!demo){
+    notify('Chờ xác nhận trong MetaMask…')
+    data.pending=(hash:string)=>notify('Đang chờ ghi khối · '+hash)
+   }
    const result=await web.send(data)
-   const report='Đã xác nhận · Block '+result.block+' · Gas '+result.gas+' · '+result.hash
+   const report=demo?'Đã lưu · '+actionNames[action]:'Đã xác nhận · Block '+result.block+' · Gas '+result.gas+' · '+result.hash
    try{sessionStorage.setItem('agri-result',report)}catch{}
-   if(data.meta)try{localStorage.setItem('agri:'+web.digest(d),JSON.stringify(d))}catch{}
+   if(data.meta)try{localStorage.setItem('agri:'+(await web.digest(d)),JSON.stringify(d))}catch{}
    location.href='/'+role+(data.id?'?id='+data.id:'')
   }catch(err){fail(err)}finally{busy.current=false;btn.disabled=false;btn.textContent=actionNames[action]}
- },[web,role,selected,fail])
+ },[web,role,selected,fail,demo])
 
  // Server render and first client render match: only the empty root until the client has mounted.
  if(!web)return <div id="root" className="min-h-screen antialiased"/>
 
- const ctx={web,role,route,verify,selected,rows,directory,submit,fail}
+ const ctx={web,demo,roles,role,route,verify,selected,rows,directory,submit,fail}
  const b=rows.find(x=>x.id===selected)
  const note=!ready&&!msg.text
  return <div id="root" className="min-h-screen antialiased"><AppContext.Provider value={ctx}>
   <Nav label={wallet.label} connected={wallet.connected} onWallet={()=>showWallet(web,false)} onDisconnect={()=>web.disconnect()}/>
   <main>
    <div id="msg" role="status" className={msg.kind}>{msg.text}</div>
-   {note?'Đang tải hồ sơ…':ready&&(route==='explorer'?<Explorer/>:selected?(b?<Detail b={b}/>:<><h1>Không tìm thấy lô</h1><a href="/verify">Tra cứu lại</a></>):verify?<Lookup/>:<Home/>)}
+   {note?'Đang tải hồ sơ…':ready&&(route==='explorer'&&!demo?<Explorer/>:selected?(b?<Detail b={b}/>:<><h1>Không tìm thấy lô</h1><a href="/verify">Tra cứu lại</a></>):verify?<Lookup/>:<Home/>)}
   </main>
  </AppContext.Provider></div>
 }

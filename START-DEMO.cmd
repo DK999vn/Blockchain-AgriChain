@@ -6,6 +6,7 @@ if errorlevel 1 (
  pause
  exit /b 1
 )
+if not exist demo-ui\index.html node scripts\build-demo.mjs
 start "" "http://127.0.0.1:3000"
 node demo.cjs
 pause

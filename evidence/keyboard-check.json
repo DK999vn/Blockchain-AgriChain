@@ -1,0 +1,41 @@
+{
+  "when": "2026-12-22T09:28:24.944Z",
+  "results": [
+    {
+      "name": "Tab order: brand, then Tổng quan → Nông trại → Kiểm định → Vận chuyển → Cửa hàng → Tra cứu",
+      "detail": ""
+    },
+    {
+      "name": "focus is visible (outline ≥ 2px) on every one of the first 9 stops",
+      "detail": ""
+    },
+    {
+      "name": "Shift+Tab moves focus backwards",
+      "detail": ""
+    },
+    {
+      "name": "lookup form submits with Enter and opens /verify/DL-2602",
+      "detail": ""
+    },
+    {
+      "name": "confirm dialog opened from the keyboard; dismissing it (Escape/Cancel) changed nothing",
+      "detail": "Duyệt chất lượng DL-2605?"
+    },
+    {
+      "name": "accepting the dialog with the keyboard applied the action (state 1 → 2)",
+      "detail": ""
+    },
+    {
+      "name": "\"Đăng ký lô mới\" section opens with Enter on its summary",
+      "detail": ""
+    },
+    {
+      "name": "no element uses a positive tabindex",
+      "detail": ""
+    },
+    {
+      "name": "no page errors during keyboard session",
+      "detail": ""
+    }
+  ]
+}

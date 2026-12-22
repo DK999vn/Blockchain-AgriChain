@@ -1,4 +1,4 @@
-const http=require('node:http'),fs=require('node:fs'),crypto=require('node:crypto'),QR=require('./vendor/QRCode')
+const path=require('node:path'),http=require('node:http'),fs=require('node:fs'),crypto=require('node:crypto'),QR=require('./vendor/QRCode')
 const alg=crypto.getHashes().includes('keccak-256')?'keccak-256':'sha256'
 const hash=x=>'0x'+crypto.createHash(alg).update(x).digest('hex')
 const {validate}=require('./lib/profile.cjs')
@@ -80,7 +80,7 @@ http.createServer(async(req,res)=>{
  try{
  res.setHeader('X-Content-Type-Options','nosniff')
  res.setHeader('Referrer-Policy','no-referrer')
- res.setHeader('Content-Security-Policy',"default-src 'self'; img-src 'self' data:; object-src 'none'; base-uri 'none'; frame-ancestors 'self'")
+ res.setHeader('Content-Security-Policy',"default-src 'self'; script-src 'self' 'unsafe-inline'; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob:; media-src 'self' blob:; connect-src 'self'; object-src 'none'; base-uri 'none'; frame-ancestors 'self'")
  const u=new URL(req.url,'http://localhost')
  if(req.method==='POST'){
   if(!limit(req.socket.remoteAddress)){res.statusCode=429;return send(JSON.stringify({error:'Thử lại sau một phút.'}))}
@@ -98,7 +98,15 @@ http.createServer(async(req,res)=>{
  if(u.pathname==='/api/batches')return send(JSON.stringify(rows.map(({secret,used,...b})=>({...b,match:hash(JSON.stringify(b.meta))===b.digest}))))
  if(u.pathname==='/DEMO.pdf')return send(fs.readFileSync(__dirname+'/public/DEMO.pdf'),'application/pdf')
  if(u.pathname==='/qr')return send(qr(u.searchParams.get('url')||''),'image/svg+xml')
- if(['/ui.js','/style.css'].includes(u.pathname))return send(fs.readFileSync(__dirname+'/public'+u.pathname),u.pathname.endsWith('js')?'text/javascript':'text/css')
- send('<!doctype html><html lang="vi"><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>AgriChain · Đắk Lắk</title><link rel="stylesheet" href="/style.css"><body><div id="root"></div><script src="/ui.js"></script></body></html>','text/html')
+ const ui=path.join(__dirname,'demo-ui')
+ if(!fs.existsSync(path.join(ui,'index.html'))){res.statusCode=503;return send('Chưa có giao diện demo. Chạy: node scripts/build-demo.mjs','text/plain')}
+ const types={'.js':'text/javascript','.css':'text/css','.html':'text/html','.svg':'image/svg+xml','.png':'image/png','.ico':'image/x-icon','.json':'application/json','.txt':'text/plain','.woff2':'font/woff2'}
+ const asset=path.join(ui,path.normalize(decodeURIComponent(u.pathname)).replace(/^([\\/]*\.\.)+/,''))
+ const inside=asset.startsWith(ui+path.sep)&&fs.existsSync(asset)&&fs.statSync(asset).isFile()
+ // every other path is a client-side route (/producer, /verify/ID …): serve the single page
+ const target=inside?asset:path.join(ui,'index.html')
+ res.setHeader('Cache-Control',target.includes('_next')?'public, max-age=31536000, immutable':'no-store')
+ res.setHeader('Content-Type',(types[path.extname(target)]||'application/octet-stream')+(/\.(js|css|html|txt|json)$/.test(target)?'; charset=utf-8':''))
+ return res.end(fs.readFileSync(target))
  }catch(e){res.statusCode=400;send(JSON.stringify({error:e.message}))}
 }).listen(process.env.PORT||3000,process.env.HOST||'127.0.0.1',()=>console.log('AgriChain demo http://localhost:'+(process.env.PORT||3000)))

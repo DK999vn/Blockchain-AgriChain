@@ -19,7 +19,7 @@ try{
   const page=await browser.newPage({viewport:{width,height:900}})
   page.on('pageerror',e=>errors.push(e.message))
   page.on('console',m=>{if(m.type()==='error')errors.push(m.text())})
-  for(const [name,path,selector] of [['dashboard','/','#list .row'],['passport','/verify/DL-2602','#qr img'],['alert','/verify/DL-2603','.notice.red'],['register','/producer#new','input[name=farm]']]){
+  for(const [name,path,selector] of [['dashboard','/','#list .row'],['passport','/verify/DL-2602','#qr svg'],['alert','/verify/DL-2603','.notice.red'],['register','/producer#new','input[name=farm]']]){
    await page.goto(base+path)
    await page.waitForSelector(selector)
    assert.ok(await page.evaluate(()=>document.documentElement.scrollWidth<=innerWidth),name+width)

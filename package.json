@@ -12,7 +12,7 @@
     "local": "node scripts/local.cjs",
     "smoke": "node scripts/smoke.cjs",
     "browser": "node scripts/browser.mjs",
-    "qa": "node scripts/upload-auth-check.mjs && node scripts/regression.mjs && node scripts/check.mjs && node scripts/wallet-check.mjs && node scripts/integration.mjs && node scripts/html-check.mjs",
+    "qa": "node scripts/build-demo.mjs && node scripts/upload-auth-check.mjs && node scripts/regression.mjs && node scripts/check.mjs && node scripts/wallet-check.mjs && node scripts/integration.mjs",
     "verify": "node scripts/verify.cjs",
     "live": "node scripts/live-failures.cjs && node scripts/ui-e2e.mjs && node scripts/ui-lifecycle.mjs",
     "metamask": "node scripts/metamask-e2e.mjs",
@@ -21,7 +21,11 @@
     "rehearse-public": "node scripts/rehearse-public.mjs",
     "public-check": "node scripts/public-check.mjs",
     "persistence": "node scripts/persistence-check.cjs",
-    "gas": "npx hardhat run scripts/gas.cjs"
+    "gas": "npx hardhat run scripts/gas.cjs",
+    "build:demo": "node scripts/build-demo.mjs",
+    "typecheck": "tsc --noEmit",
+    "lint": "eslint app lib --max-warnings 0",
+    "keyboard": "node scripts/keyboard-check.mjs"
   },
   "overrides": {
     "next": {
@@ -36,12 +40,15 @@
     "react-dom": "^19.2.4"
   },
   "devDependencies": {
+    "@eslint/eslintrc": "^3.3.7",
     "@nomicfoundation/hardhat-ethers": "^3.1.0",
     "@types/node": "^22",
     "@types/react": "^19",
     "@types/react-dom": "^19",
     "autoprefixer": "^10.4.21",
     "axe-core": "^4.14.1",
+    "eslint": "^9.39.5",
+    "eslint-config-next": "^15.5.31",
     "hardhat": "^2.27.0",
     "kubo": "latest",
     "playwright": "^1.51.0",

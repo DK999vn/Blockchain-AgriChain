@@ -34,7 +34,7 @@ with tempfile.TemporaryDirectory() as tmp:
    url=origin+'/verify/'+key
    actual=decode(read(origin+'/qr?url='+url),str(base/'evidence'/(key+'.png')))
    assert actual==url
-   assert b'/ui.js' in read(actual)
+   assert b'_next/static' in read(actual)
    b=next(x for x in json.loads(read(origin+'/api/batches')) if x['id']==actual.split('/')[-1])
    assert b['match'] and b['state']==state
    print('PASS',actual,'state',state,'verified via SVG -> grayscale -> ZBar -> HTTP + API')

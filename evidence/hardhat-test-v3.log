@@ -1,0 +1,115 @@
+      fuzz seed 20261222 runs 1
+
+
+  AgriChain extra
+    deployment
+      ✔ sets administrator, immutable constants and initial roles
+      ✔ rejects a zero address or duplicate wallet at deployment
+    register
+      ✔ stores hash, CID, proof and emits History
+      ✔ only a producer can register (a refused)
+      ✔ only a producer can register (c refused)
+      ✔ only a producer can register (r refused)
+      ✔ only a producer can register (admin refused)
+      ✔ only a producer can register (other refused)
+      ✔ validates id, hash, CID and proof fields
+      ✔ cannot overwrite an existing batch even after recall
+    quality gate
+      ✔ approve requires matching hash and Pending state
+      ✔ only inspector can approve/reject (p)
+      ✔ only inspector can approve/reject (c)
+      ✔ only inspector can approve/reject (r)
+      ✔ only inspector can approve/reject (admin)
+      ✔ only inspector can approve/reject (other)
+      ✔ reject needs a real reason and blocks circulation
+      ✔ unapproved batch cannot be handed over, measured or sold
+    two-step handover
+      ✔ producer may only hand to a carrier, carrier only to a retailer
+      ✔ only the current owner can initiate; no double pending handover
+      ✔ code must match, be at least 6 chars, and only the named recipient confirms
+      ✔ short code cannot be confirmed
+      ✔ a handover code can never be reused, even after cancel
+      ✔ cancel only by owner while pending
+      ✔ emits Destination and History events with actor
+      ✔ revoked recipient cannot confirm
+    storage conditions
+      ✔ values exactly at the limits are safe; one step over locks
+      ✔ rejects non-physical readings
+      ✔ only the holding carrier/retailer measures (p)
+      ✔ only the holding carrier/retailer measures (a)
+      ✔ only the holding carrier/retailer measures (r)
+      ✔ only the holding carrier/retailer measures (admin)
+      ✔ only the holding carrier/retailer measures (other)
+      ✔ compromised batch freezes: no measure, handover, confirm or sale, but recall still works
+      ✔ reading is recorded as History with the numbers
+      ✔ carrier needs a fresh reading for each custody leg
+    retail and recall
+      ✔ retailer must measure then sell; only the holder sells; cannot sell twice
+      ✔ recall: only inspector or the producer of that batch, with a reason, once
+      ✔ a different producer cannot recall someone elses batch
+      ✔ recalled batch stays frozen: nothing can move it
+      ✔ recall clears a pending handover
+    membership and organizations
+      ✔ only the administrator manages organizations and roles
+      ✔ organization names are validated and unique
+      ✔ setOrg needs a known org and a real change; AgriChain org is protected
+      ✔ assign cannot create admins, cannot target AgriChain org, cannot stack roles, zero address, unknown or disabled org
+      ✔ a revoked wallet can only regain its original role and organization
+      ✔ revoke needs an active non-admin wallet and emits Permission
+      ✔ revoked producer can no longer register
+      ✔ history and ownership survive permission changes
+    tamper evidence
+      ✔ stored hash is immutable: no function overwrites metadataHash or cid
+      ✔ approval of a modified document is impossible
+
+  AgriChain v2
+    administrator transfer (two steps)
+      ✔ proposes, accepts, and the old admin loses every power
+      ✔ the previous admin can never come back as another role and the new admin cannot be revoked
+      ✔ only the admin proposes; only the nominee accepts; bad nominees are refused
+      ✔ a nomination can be withdrawn; a role granted meanwhile blocks acceptance
+      ✔ batches and roles keep working across a transfer
+    specific errors
+      ✔ wrong id characters, existing id and blank profile use distinct errors
+      ✔ state, owner, recipient and code errors are told apart
+    confirmHandover re-checks both roles
+      ✔ the recipient lost its role after the handover started
+      ✔ the sender lost its role, so the leg is no longer valid
+      ✔ the recipient organization was disabled
+      ✔ a revoked owner cannot cancel; after restore it can
+    pagination
+      ✔ batchCount, idAt and list agree with ids
+    device-signed readings (EIP-712)
+      ✔ the contract digest equals the standard EIP-712 hash
+      ✔ a registered device reading is accepted, recorded and cannot be replayed
+      ✔ a bad signed reading still locks the batch
+      ✔ refuses unknown signers, edited values, other batches, bad signatures and wrong senders
+      ✔ refuses readings from the future or older than an hour
+      ✔ removing a device invalidates its future readings; only the admin manages devices
+      ✔ keeps the same rules as measure (wrong holder role or ranges)
+    guided walk to Sold, then invariants
+      ✔ Sold is terminal except recall; nothing else moves it and immutable data is unchanged (48ms)
+      ✔ a Sold batch can also be recalled by its producer
+
+  AgriChain
+    ✔ rejects wrong role, duplicate, unapproved and rejected batches
+    ✔ allows recall after sale
+    ✔ clears pending transfers
+    ✔ locks 149,650,125
+    ✔ locks 251,650,125
+    ✔ locks 200,651,125
+    ✔ locks 200,650,126
+    ✔ separates admin and inspection; supports second carrier and suspension
+    ✔ rejects invalid declarations
+    ✔ suspends the group without restoring wallets revoked individually
+
+  AgriChain fuzz and properties
+    ✔ register accepts exactly the valid profiles (random boundary inputs) (73ms)
+    ✔ measure locks a batch exactly when a reading leaves the limits (215ms)
+      random walk: 720 steps in 8 episodes, states reached: Pending, Approved, Rejected, Recalled
+    ✔ random walk: invariants hold after every step (terminal states, immutability, no outsider access) (1676ms)
+    ✔ events: addresses are indexed, filterable and still decode by name
+
+
+  86 passing (4s)
+

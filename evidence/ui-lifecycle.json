@@ -1,128 +1,128 @@
 {
-  "when": "2026-12-22T09:10:27.153Z",
+  "when": "2026-12-22T09:30:27.233Z",
   "note": "UI-driven, test EIP-1193 shim on real Hardhat; not MetaMask",
   "contract": "0x5FbDB2315678afecb367f032d93F642f64180aa3",
-  "cid_A": "bafkreifyzxyctwextz7ittpyheyct55aa365nfngjef6642657iurxetuu",
+  "cid_A": "bafkreiajwsb7t5keiupfouaopav4z3miqk7e67hpry4twlogkggpfrvisa",
   "steps": [
     {
       "role": "producer",
       "action": "register",
-      "id": "E2E-MXYHGVVD-A",
-      "block": 60,
-      "gas": 278049,
-      "hash": "0x0e317ce2f9cc7a850a6d3cd7796975001c00a631131cbe44cb68fc46c59f511e"
+      "id": "E2E-MXYI6JTG-A",
+      "block": 86,
+      "gas": 278109,
+      "hash": "0x61c5df13a0414a43d5eede99cb5aef7abd501e15c0b9d43025260c6e1ffe0ab9"
     },
     {
       "role": "inspector",
       "action": "approveQuality",
-      "id": "E2E-MXYHGVVD-A",
-      "block": 61,
+      "id": "E2E-MXYI6JTG-A",
+      "block": 87,
       "gas": 42700,
-      "hash": "0xa3c5784dc080badd7cfb426216bcca7dff810d22fe1a3d38424e1ca3d32a4e61"
+      "hash": "0xc909eb686d576103338aae62fd52d89f3401ebcd2be78158cb99109ac971951e"
     },
     {
       "role": "producer",
       "action": "initiateHandover",
-      "id": "E2E-MXYHGVVD-A",
-      "block": 62,
+      "id": "E2E-MXYI6JTG-A",
+      "block": 88,
       "gas": 116961,
-      "hash": "0x7ff6bceb5c773ff30af1f2cffb6294600616de39e79d62c6a1d5dd15afe1d31f"
+      "hash": "0xe836d1c224edfcfa642d7aa5a1cf80efa48455498b87580be89e3ada0c842846"
     },
     {
       "role": "carrier",
       "action": "confirmHandover",
-      "id": "E2E-MXYHGVVD-A",
-      "block": 63,
+      "id": "E2E-MXYI6JTG-A",
+      "block": 89,
       "gas": 51175,
-      "hash": "0x37ee2d78a1db39f1b79475b05c9bc2c8e451886625af07709b110f110d16cbf1"
+      "hash": "0xca084793fc166c4af374c299babbce9bc8b33454c1168776e749c13c9852b8d3"
     },
     {
       "role": "carrier",
       "action": "measure",
-      "id": "E2E-MXYHGVVD-A",
-      "block": 64,
+      "id": "E2E-MXYI6JTG-A",
+      "block": 90,
       "gas": 42638,
-      "hash": "0x3ef06aba3fa557d263627b878a756b1aeaa4b585de79ef7b1e51aa3c1c2899b8"
+      "hash": "0x2a01f9d0254763b89c1dd85c4610e6ec39e3614a045250e8a1c00bf2e8eb7121"
     },
     {
       "role": "carrier",
       "action": "initiateHandover",
-      "id": "E2E-MXYHGVVD-A",
-      "block": 65,
+      "id": "E2E-MXYI6JTG-A",
+      "block": 91,
       "gas": 117160,
-      "hash": "0xf0f7d08b943598cf3c2ddd12c871103be3eb1859f35f46bc0dda3eeb565aed45"
+      "hash": "0x89787d4aa639db971a7f0dcf2669b3e1f4f11865e318525654cb91b28e3810da"
     },
     {
       "role": "retailer",
       "action": "confirmHandover",
-      "id": "E2E-MXYHGVVD-A",
-      "block": 66,
+      "id": "E2E-MXYI6JTG-A",
+      "block": 92,
       "gas": 54031,
-      "hash": "0xc7fc21b4fd66390028b1b589781875aadbc876d15f38952fd4de5ffb24c368ad"
+      "hash": "0xc0f1dda4cacce497fe0163f7cdebf4d4edff73b946980925fb9414aef047487b"
     },
     {
       "role": "retailer",
       "action": "measure",
-      "id": "E2E-MXYHGVVD-A",
-      "block": 67,
+      "id": "E2E-MXYI6JTG-A",
+      "block": 93,
       "gas": 42678,
-      "hash": "0x0fb31637291199eb6a945743cd39332b14c3010893f975ff31b585328423cd05"
+      "hash": "0x2ad1f93fd46738c687ab6b01d45d9f47e29003003fe5c0e9c6f9fc7274199084"
     },
     {
       "role": "retailer",
       "action": "sell",
-      "id": "E2E-MXYHGVVD-A",
-      "block": 68,
+      "id": "E2E-MXYI6JTG-A",
+      "block": 94,
       "gas": 44537,
-      "hash": "0xb96b8aeb8ee9a9b5eaae3c80f079098b86417d244881fa6acf4b3011f59920fb"
+      "hash": "0x61f5b14a78b619b52e948951f52e3100289b387bd9ee37c1ef2e1ffe281f63c6"
     },
     {
       "role": "inspector",
       "action": "recallBatch",
-      "id": "E2E-MXYHGVVD-A",
-      "block": 69,
+      "id": "E2E-MXYI6JTG-A",
+      "block": 95,
       "gas": 48587,
-      "hash": "0xcc206e0b0da9838b546b76d78f28117374993fca4705b5aa18ad5c50333622ea"
+      "hash": "0xd75ebd187ecc78ef83dd00baa44ccb405009ff3116ebc7a8a11c679e18bd048e"
     },
     {
       "role": "producer",
       "action": "register",
-      "id": "E2E-MXYHGVVD-B",
-      "block": 70,
-      "gas": 278049,
-      "hash": "0xa4cc8d98a52fd78aa916d9097784e166d60ec9c2d19c4ddfd2fad314d4d8730d"
+      "id": "E2E-MXYI6JTG-B",
+      "block": 96,
+      "gas": 278109,
+      "hash": "0x24260467c834d0c181eb559ba853e14c2911f1f849ab0c028145576d5b39b1e4"
     },
     {
       "role": "inspector",
       "action": "approveQuality",
-      "id": "E2E-MXYHGVVD-B",
-      "block": 71,
+      "id": "E2E-MXYI6JTG-B",
+      "block": 97,
       "gas": 42700,
-      "hash": "0xa522d5883b9e130b8231ea1ca6500fd353b661eed0dd2366726d50878e0465a7"
+      "hash": "0x9959e435e2f1ac0462499d2f9df94283bc8453cc7beb207a14f3b10e74357da1"
     },
     {
       "role": "producer",
       "action": "initiateHandover",
-      "id": "E2E-MXYHGVVD-B",
-      "block": 72,
+      "id": "E2E-MXYI6JTG-B",
+      "block": 98,
       "gas": 116961,
-      "hash": "0xd09561c130baf7733e89d49e438007cb35acb7d6df7d2d7461147b027d60925c"
+      "hash": "0x445193483373f85a4421c6da6b8c956cc2ed708ec7654e1bccfd7737b47ece1d"
     },
     {
       "role": "carrier",
       "action": "confirmHandover",
-      "id": "E2E-MXYHGVVD-B",
-      "block": 73,
+      "id": "E2E-MXYI6JTG-B",
+      "block": 99,
       "gas": 51175,
-      "hash": "0x38db8aff9409054194808ffcf1a89bf84ef5b8d821ec7a4c7b8c7b40068e1c7b"
+      "hash": "0xaa02d6d838a9453a0c740b977c50270463118a806fa748afed7aaf18a77b06fe"
     },
     {
       "role": "carrier",
       "action": "measure",
-      "id": "E2E-MXYHGVVD-B",
-      "block": 74,
+      "id": "E2E-MXYI6JTG-B",
+      "block": 100,
       "gas": 47328,
-      "hash": "0xee0f74b012a8d55637139c849db32640476825534f09f9a5cf026dd8f554e711"
+      "hash": "0x7380c3cbf4e56814532bd7386ae5fd37173e996ecb49912f26430e7df8a370db"
     }
   ]
 }

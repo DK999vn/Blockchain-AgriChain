@@ -12,6 +12,8 @@ export type Wallet={address:string;role?:string;balance:string;chain:number}
 
 export const roleNames:Record<string,string>={admin:'Quản trị',producer:'Nông trại',inspector:'Kiểm định',carrier:'Vận chuyển',retailer:'Cửa hàng'}
 export const roleKeys=Object.keys(roleNames)
+// Demo Mode has no wallets, so no administrator pages.
+export const rolesFor=(demo:boolean):Record<string,string>=>demo?Object.fromEntries(Object.entries(roleNames).filter(([k])=>k!=='admin')):roleNames
 export const actionNames:Record<string,string>={createOrg:'Tạo tổ chức',enableOrg:'Kích hoạt lại',disableOrg:'Tạm khóa tổ chức',assign:'Cấp quyền',revoke:'Thu hồi quyền',register:'Đăng ký lô',approveQuality:'Duyệt chất lượng',rejectQuality:'Từ chối',initiateHandover:'Bắt đầu bàn giao',confirmHandover:'Xác nhận nhận hàng',cancelHandover:'Hủy bàn giao',measure:'Ghi chỉ số',sell:'Xác nhận đã bán',recallBatch:'Thu hồi lô'}
 export const stateNames=['Không rõ','Chờ duyệt','Đã duyệt','Từ chối','Vi phạm bảo quản','Đã bán','Đã thu hồi']
 export const confirmable=['createOrg','disableOrg','enableOrg','assign','revoke','initiateHandover','confirmHandover','approveQuality','recallBatch','sell','rejectQuality']
