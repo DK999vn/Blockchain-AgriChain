@@ -36,10 +36,12 @@ $('keyform').onsubmit=async e=>{
   $('jwt').value='';key=true;say('s0','Đã lưu khóa Pinata trên máy này.','ok');check()
  }catch(e){say('s0',reason(e),'bad')}
 }
-$('connect').onclick=async()=>{
+// asked=false: after a reload, list the accounts that are already connected without opening MetaMask.
+async function list(asked){
  try{
   if(!E)throw Error('Chưa thấy MetaMask. Hãy cài tiện ích MetaMask trong trình duyệt này.')
-  await E.request({method:'wallet_requestPermissions',params:[{eth_accounts:{}}]})
+  if(asked)await E.request({method:'wallet_requestPermissions',params:[{eth_accounts:{}}]})
+  else if((await E.request({method:'eth_accounts'})).length<5)return
   await onSepolia();accounts=await E.request({method:'eth_accounts'})
   if(accounts.length<5)throw Error('Mới có '+accounts.length+' tài khoản được kết nối. Bấm lại và chọn đủ 5.')
   const table=$('roles');while(table.rows.length>1)table.deleteRow(1)
@@ -54,6 +56,7 @@ $('connect').onclick=async()=>{
   say('s1','Đã kết nối '+accounts.length+' tài khoản trên Sepolia.','ok');check()
  }catch(e){say('s1',reason(e),'bad')}
 }
+$('connect').onclick=()=>list(true)
 $('deploy').onclick=async()=>{
  $('deploy').disabled=true
  try{
@@ -72,7 +75,7 @@ $('fund').onclick=async()=>{
  try{
   const signer=await admin(),p=picked(),value=ethers.parseEther($('amount').value.trim().replace(',','.'))
   if(value<=0n||value>ethers.parseEther('0.05'))throw Error('Chọn số từ 0 đến 0.05 ETH.')
-  for(const r of order.slice(1)){say('s4','Xác nhận chuyển cho '+labels[r]+' trong MetaMask…');await (await signer.sendTransaction({to:p[r],value,...await fees()})).wait()}
+  for(const r of order.slice(1)){if(await provider().getBalance(p[r])>=value)continue;say('s4','Xác nhận chuyển cho '+labels[r]+' trong MetaMask…');await (await signer.sendTransaction({to:p[r],value,...await fees()})).wait()}
   say('s4','Đã chia ETH cho 4 tài khoản.','ok')
  }catch(e){say('s4',reason(e),'bad');$('fund').disabled=false}
 }
@@ -84,4 +87,7 @@ async function poll(){
   await new Promise(r=>setTimeout(r,1500))
  }
 }
-fetch('/info').then(r=>r.json()).then(j=>{info=j;key=j.key;if(key)say('s0','Đã có khóa Pinata từ lần trước.','ok')}).catch(()=>say('s1','Mất kết nối với chương trình trên máy. Hãy chạy lại npm run sepolia.','bad'))
+fetch('/info').then(r=>r.json()).then(j=>{info=j;key=j.key;if(key)say('s0','Đã có khóa Pinata từ lần trước.','ok')}).then(async()=>{
+ const s=await (await fetch('/status')).json();if(s.address||s.url){done=true;$('fund').disabled=false;say('s3','Đã triển khai'+(s.address?' tại '+s.address:'')+'.','ok');poll()}
+ if(E)await list(false)
+}).catch(()=>say('s1','Mất kết nối với chương trình trên máy. Hãy chạy lại npm run sepolia.','bad'))

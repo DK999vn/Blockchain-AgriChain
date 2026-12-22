@@ -70,7 +70,7 @@ function deployPage(){
    let body='';for await(const c of q){body+=c;if(body.length>2000)return send(413,{error:'size'})}
    try{
     const {hash}=JSON.parse(body);if(!/^0x[0-9a-f]{64}$/i.test(hash))throw Error('Mã giao dịch không hợp lệ.')
-    const dep=await record(hash);send(200,{address:dep.address,explorer:EXPLORER+'/address/'+dep.address})
+    const dep=await record(hash);state.address=dep.address;send(200,{address:dep.address,explorer:EXPLORER+'/address/'+dep.address})
     startApp(dep,savedKey()).then(url=>{state.url=url;say('Xong. Giữ cửa sổ này mở cho tới khi chia ETH xong, rồi bấm Ctrl+C. Ứng dụng vẫn chạy.')},e=>{state.error=e.message;console.error('[SEPOLIA] LỖI: '+e.message)})
    }catch(e){send(400,{error:e.message})}
    return

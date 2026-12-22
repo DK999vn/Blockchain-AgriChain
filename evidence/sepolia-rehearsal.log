@@ -6,9 +6,10 @@ PASS deployment stays blocked until the five accounts have five different roles
 PASS deployment from an account other than the administrator is refused
 PASS contract deployed from the wallet; administrator and the four roles are correct on chain
 PASS test ETH shared with the four role accounts
+PASS a reload keeps the deployment and accounts; funded accounts are not paid twice
 PASS web app built and started for Sepolia
 PASS batch registered: the server uploaded the document to Pinata (stand-in), the CID is on chain and the profile hash matches
 PASS passport opens for a visitor without a wallet; the Pinata key is in no page or script
 PASS every transaction carries a fee taken from the latest block (6 checked)
 PASS no page errors; the Etherscan verification file was written
-PASS rehearse-sepolia: 13 checks
+PASS rehearse-sepolia: 14 checks
