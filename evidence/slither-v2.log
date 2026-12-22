@@ -1,0 +1,24 @@
+﻿'npx hardhat clean' running (wd: D:\HK1-26-27\Blockchain\BLOCKCHAIN\AgriChain)
+'npx hardhat clean --global' running (wd: D:\HK1-26-27\Blockchain\BLOCKCHAIN\AgriChain)
+'npx hardhat compile --force' running (wd: D:\HK1-26-27\Blockchain\BLOCKCHAIN\AgriChain)
+python.exe : INFO:Detectors:
+At line:1 char:515
++ ... tf-8'; $o = & "$P\python.exe" -m slither . --compile-force-framework  ...
++                 ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+    + CategoryInfo          : NotSpecified: (INFO:Detectors::String) [], RemoteException
+    + FullyQualifiedErrorId : NativeCommandError
+ 
+Detector: timestamp
+AgriChain.register(string,bytes32,string,AgriChain.Proof) (contracts/AgriChain.sol#336-358) uses timestamp for 
+comparisons
+	Dangerous comparisons:
+	- info.grams == 0 || info.harvested == 0 || info.harvested > block.timestamp || info.lat < - LAT_LIMIT || info.lat > 
+LAT_LIMIT || info.lng < - LNG_LIMIT || info.lng > LNG_LIMIT || info.document == 0 || digest == 0 || bytes(cid).length 
+< 20 || bytes(cid).length > 100 (contracts/AgriChain.sol#342-352)
+AgriChain.measureSigned(string,int16,uint16,uint16,uint64,bytes) (contracts/AgriChain.sol#447-463) uses timestamp for 
+comparisons
+	Dangerous comparisons:
+	- signedAt > block.timestamp || block.timestamp - signedAt > MAX_READING_AGE (contracts/AgriChain.sol#455)
+Reference: https://github.com/crytic/slither/wiki/Detector-Documentation#block-timestamp
+INFO:Slither:. analyzed (1 contracts with 102 detectors), 2 result(s) found
+

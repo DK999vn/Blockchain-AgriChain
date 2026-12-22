@@ -1,7 +1,7 @@
 'use client'
 import {useCallback,useEffect,useMemo,useRef,useState} from 'react'
 import type {FormEvent} from 'react'
-import {createWeb,listenWallet} from '../../lib/web3'
+import {createWeb,explainError,listenWallet} from '../../lib/web3'
 import type {Web} from '../../lib/web3'
 import {actionNames,confirmable,roleNames} from '../../lib/model'
 import type {Batch,Directory} from '../../lib/model'
@@ -30,7 +30,7 @@ export default function App(){
  const selected=typeof location==='undefined'?null:(slug||new URLSearchParams(location.search).get('id'))
 
  const fail=useCallback((e:any)=>{
-  setMsg({text:(e?.code==='ACTION_REJECTED'||e?.code===4001)?'Bạn đã từ chối giao dịch.':'Thất bại · '+(e?.shortMessage||e?.message),kind:'notice red'})
+  setMsg({text:explainError(e),kind:'notice red'})
   scrollTo(0,0)
  },[])
 

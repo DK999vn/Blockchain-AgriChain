@@ -1,0 +1,16 @@
+{
+ "deploy": 4221428,
+ "createOrg": 72889,
+ "assign": 98680,
+ "register": 292183,
+ "approveQuality": 42568,
+ "initiateHandover": 116817,
+ "confirmHandover": 50923,
+ "measure": 42506,
+ "setDevice": 48847,
+ "measureSigned": 73302,
+ "proposeAdmin": 52387,
+ "acceptAdmin": 105822,
+ "listPage10": 27831,
+ "recallBatch": 48164
+}
