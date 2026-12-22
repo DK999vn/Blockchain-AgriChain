@@ -2,6 +2,7 @@
 // real Hardhat node using its unlocked test accounts. It is NOT MetaMask; it proves the app's
 // own wallet flow (connect, network, pending/confirmed, rejection, account/chain change) on-chain.
 import {chromium} from 'playwright'
+import {browserOptions} from './platform.cjs'
 import {readFileSync,writeFileSync} from 'node:fs'
 import assert from 'node:assert/strict'
 const port=process.env.AGRI_PORT||3000,origin='http://127.0.0.1:'+port
@@ -13,7 +14,7 @@ const rpc=async(method,params=[])=>{
  return r.result
 }
 const state={account:producer,chain:'0x7a69',reject:false,known:true,log:[]}
-const browser=await chromium.launch(process.env.AGRI_BROWSER?{channel:process.env.AGRI_BROWSER}:{})
+const browser=await chromium.launch(browserOptions())
 const out=[]
 const pass=(n,d='')=>{out.push({name:n,detail:d});console.log('PASS',n,d)}
 try{

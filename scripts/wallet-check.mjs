@@ -1,15 +1,14 @@
 import {readFileSync} from 'node:fs'
 import {stripTypeScriptTypes} from 'node:module'
-import {createHash} from 'node:crypto'
+import {id} from 'ethers'
 import validation from '../lib/profile.cjs'
 import vm from 'node:vm'
 import assert from 'node:assert/strict'
 const read=f=>readFileSync(new URL('../'+f,import.meta.url),'utf8')
 const clean=s=>stripTypeScriptTypes(s.replace(/^import .*$/gm,'').replaceAll('export ',''))
-const id=x=>createHash('keccak-256').update(x).digest('hex')
-const roles=['admin','farm','carrier','shop']
+const roles=['admin','farm','carrier','shop','root']
 const config={roles,chain:31337,address:'0xAbC0000000000000000000000000000000000001'}
-let account=1,chainId=31337n,uploaded,call
+let pendingAdmin='0x0',account=1,chainId=31337n,uploaded,call
 // The real signature checks live in lib/upload-auth.ts and are covered by scripts/upload-auth-check.mjs.
 // Here the route gets a stand-in that only requires the three x-agri-* headers the client must send.
 let challenges=0,signed
@@ -34,11 +33,11 @@ class BrowserProvider{
  async getBlockNumber(){return 1}
 }
 class Contract{
- constructor(){return new Proxy(this,{get:(_,k)=>k==='get'?async()=>({state:0}):k==='role'?async()=>account+1:async(...args)=>({wait:async()=>{call=[k,...args];return {status:1}}})})}
+ constructor(){return new Proxy(this,{get:(_,k)=>k==='get'?async()=>({state:0}):k==='role'?async()=>account+1:k==='pendingAdmin'?async()=>pendingAdmin:async(...args)=>({wait:async()=>{call=[k,...args];return {status:1}}})})}
 }
 const src=read('lib/web3.ts')
 const code=src.slice(src.indexOf('const local='))
-const ctx={window:{ethereum:{}},process:{env:{NEXT_PUBLIC_AGRI_STORAGE:'kubo'}},location:{origin:'http://127.0.0.1:3000',hostname:'127.0.0.1'},BrowserProvider,Contract,config,id,uploadMessage:vm.runInNewContext(clean(read('lib/upload-message.ts'))+'\nuploadMessage',{}),fetch:async(url,opt)=>{if(!opt||!opt.method){challenges++;return Response.json({nonce:'nonce-1',expires:2000000000})}const r=await upload(opt.body,undefined,opt.headers);if(!r.ok&&process.env.DBG)console.log(r.status,await r.clone().text());return r}}
+const ctx={window:{ethereum:{}},process:{env:{NEXT_PUBLIC_AGRI_STORAGE:'kubo'}},location:{origin:'http://127.0.0.1:3000',hostname:'127.0.0.1'},BrowserProvider,Contract,config,id,uploadMessage:vm.runInNewContext(clean(read('lib/upload-message.ts'))+'\nuploadMessage',{}),parseReading:vm.runInNewContext(clean(read('lib/reading.ts'))+'\nparseReading',{}),fetch:async(url,opt)=>{if(!opt||!opt.method){challenges++;return Response.json({nonce:'nonce-1',expires:2000000000})}const r=await upload(opt.body,undefined,opt.headers);if(!r.ok&&process.env.DBG)console.log(r.status,await r.clone().text());return r}}
 vm.runInNewContext(clean(code),ctx)
 ctx.window.agri=vm.runInContext('createWeb(window)',ctx)
 const wallet=ctx.window.agri
@@ -63,7 +62,23 @@ await send('carrier','confirmHandover',{code:'sample'})
 assert.equal(call[2],'sample')
 await send('carrier','measure',{values:[21.5,65.1,12.5]})
 assert.deepEqual(call,['measure',meta.id,215,651,125])
+const reading={id:meta.id,temp:215,rh:600,bean:112,signedAt:1700000000,signature:'0x'+'ab'.repeat(65)}
+await send('carrier','measureSigned',{reading:JSON.stringify(reading)})
+assert.deepEqual(call,['measureSigned',meta.id,215,600,112,1700000000,reading.signature])
+for(const bad of ['nope','null',JSON.stringify({...reading,id:'OTHER'}),JSON.stringify({...reading,temp:21.5}),JSON.stringify({...reading,signature:'0x12'})])await assert.rejects(send('carrier','measureSigned',{reading:bad}))
 account=4
+await send('admin','enableDevice',{wallet:'sensor'})
+assert.deepEqual(call,['setDevice','sensor',true])
+await send('admin','disableDevice',{wallet:'sensor'})
+assert.deepEqual(call,['setDevice','sensor',false])
+await send('admin','proposeAdmin',{wallet:'next'})
+assert.deepEqual(call,['proposeAdmin','next'])
+await send('admin','cancelAdminProposal')
+assert.deepEqual(call,['cancelAdminProposal'])
+await assert.rejects(send('admin','acceptAdmin'),/không phải người được đề cử/)
+pendingAdmin=roles[account]
+await send('admin','acceptAdmin')
+assert.deepEqual(call,['acceptAdmin'])
 await send('admin','createOrg',{org:'Farm 02'})
 assert.deepEqual(call,['createOrg','Farm 02'])
 await send('admin','disableOrg',{org:'Farm 02'})

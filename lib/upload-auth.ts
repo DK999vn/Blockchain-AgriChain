@@ -10,6 +10,8 @@ import {uploadMessage} from './upload-message'
 
 export const CHALLENGE_SECONDS=300
 const PRODUCER=2
+// Uploads per minute from one wallet.
+const WALLET_LIMIT=Number(process.env.AGRI_LIMIT_WALLET)||20
 
 export type Auth={ok:true,wallet:string}|{ok:false,status:number,error:string}
 
@@ -41,7 +43,7 @@ export async function authorize(headers:Headers,digest:string,roleCheck:(wallet:
  let wallet:string
  try{wallet=verifyMessage(uploadMessage({chain:config.chain,contract:config.address,digest,nonce,expires}),signature)}
  catch{return deny(401,'Chữ ký không hợp lệ.')}
- if(!hit('wallet:'+wallet.toLowerCase(),20,60000,now))return deny(429,'Quá nhiều lần tải lên từ ví này.')
+ if(!hit('wallet:'+wallet.toLowerCase(),WALLET_LIMIT,60000,now))return deny(429,'Quá nhiều lần tải lên từ ví này.')
  if(!spend(nonce,expires,now))return deny(401,'Thử thách đã được dùng.')
  let allowed:boolean
  try{allowed=await roleCheck(wallet)}catch{return deny(503,'Không đọc được vai trò trên chuỗi.')}

@@ -1,5 +1,6 @@
 // Security checks against the running stack: headers, hostile input, hostile on-chain text, malformed requests.
 import {chromium} from 'playwright'
+import {browserOptions} from './platform.cjs'
 import assert from 'node:assert/strict'
 import {readFileSync} from 'node:fs'
 import {JsonRpcProvider,Contract} from 'ethers'
@@ -84,7 +85,7 @@ if(up.status===200){
  await (await c.connect(inspector).recallBatch(hostile.id,payload+' <b>reason</b>')).wait()
  pass('hostile markup accepted by validation as plain text and stored on chain (cid '+stored.cid.slice(0,12)+'…)')
 }
-const browser=await chromium.launch({channel:'msedge',headless:true})
+const browser=await chromium.launch(browserOptions())
 try{
  const page=await browser.newPage();const dialogs=[];page.on('dialog',d=>{dialogs.push(d.message());d.dismiss()})
  for(const path of ['/verify/'+hostile.id,'/producer?id='+hostile.id,'/inspector','/']){

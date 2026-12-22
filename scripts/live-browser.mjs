@@ -1,12 +1,13 @@
 // Run only against the local chain started by scripts/local.cjs.
 // Read-only browser verification. Never imports wallet secrets.
 import {chromium} from 'playwright'
+import {browserOptions} from './platform.cjs'
 import {readFileSync} from 'node:fs'
 import assert from 'node:assert/strict'
 const {stamp,chain,address,receipts}=JSON.parse(readFileSync('evidence/receipts.json','utf8'))
 assert.equal(chain,31337)
 const origin='http://127.0.0.1:'+(process.env.AGRI_PORT||3000)
-const browser=await chromium.launch(process.env.AGRI_BROWSER?{channel:process.env.AGRI_BROWSER}:{})
+const browser=await chromium.launch(browserOptions())
 try{
  for(const width of [390,768,1440]){
   const page=await browser.newPage({viewport:{width,height:880}})

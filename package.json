@@ -21,11 +21,19 @@
     "rehearse-public": "node scripts/rehearse-public.mjs",
     "public-check": "node scripts/public-check.mjs",
     "persistence": "node scripts/persistence-check.cjs",
-    "gas": "npx hardhat run scripts/gas.cjs",
+    "gas": "hardhat run scripts/gas.cjs",
     "build:demo": "node scripts/build-demo.mjs",
     "typecheck": "tsc --noEmit",
     "lint": "eslint app lib --max-warnings 0",
-    "keyboard": "node scripts/keyboard-check.mjs"
+    "keyboard": "node scripts/keyboard-check.mjs",
+    "start-all": "node scripts/start-all.cjs",
+    "stop-all": "node scripts/stop-all.cjs",
+    "coverage": "node scripts/coverage.cjs",
+    "verify:stack": "node scripts/local.cjs --verify",
+    "metamask:get": "node scripts/get-metamask.mjs",
+    "ui-admin": "node scripts/ui-admin.mjs",
+    "sensor": "node scripts/device-sign.cjs",
+    "docs": "node scripts/docs-sync.mjs"
   },
   "overrides": {
     "next": {
@@ -50,12 +58,15 @@
     "eslint": "^9.39.5",
     "eslint-config-next": "^15.5.31",
     "hardhat": "^2.27.0",
-    "kubo": "latest",
+    "kubo": "0.43.2",
     "playwright": "^1.51.0",
     "postcss": "^8.5.3",
     "solc": "0.8.24",
     "solidity-coverage": "^0.8.17",
     "tailwindcss": "^3.4.17",
     "typescript": "^5.8.0"
+  },
+  "engines": {
+    "node": ">=22.13"
   }
 }

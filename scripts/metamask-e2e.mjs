@@ -3,6 +3,7 @@
 // random password; no recovery phrase or private key is ever read, typed or stored ("Remind me later").
 // MetaMask is not driven through the DOM-evaluation API (LavaMoat blocks it); only locators/clicks are used.
 import {chromium} from 'playwright'
+import {browserOptions} from './platform.cjs'
 import {mkdtempSync,rmSync,existsSync,readFileSync,writeFileSync} from 'node:fs'
 import {tmpdir} from 'node:os'
 import {join,resolve} from 'node:path'
@@ -15,7 +16,7 @@ const cfg=JSON.parse(readFileSync('deployment.json','utf8'))
 const results=[],pass=(n,d='')=>{results.push({name:n,detail:d});console.log('PASS',n,d)}
 const profile=mkdtempSync(join(tmpdir(),'agri-mm-'))
 const password='Tt'+Math.random().toString(36).slice(2,12)+'!9'
-const ctx=await chromium.launchPersistentContext(profile,{channel:'msedge',headless:true,viewport:{width:1100,height:900},args:[`--disable-extensions-except=${ext}`,`--load-extension=${ext}`]})
+const ctx=await chromium.launchPersistentContext(profile,{...(process.env.AGRI_CHROMIUM||process.env.AGRI_BROWSER?browserOptions():{channel:'chromium',headless:true}),viewport:{width:1100,height:900},args:[`--disable-extensions-except=${ext}`,`--load-extension=${ext}`]})
 const T=(p,id)=>p.getByTestId(id)
 let failed=false
 try{
@@ -43,13 +44,20 @@ try{
    for(let i=0;i<5&&!done;i++){
     for(const id of want){
      const b=T(np,id)
-     if(await b.count()&&await b.first().isEnabled().catch(()=>false)){await b.first().click();done=true;break}
+     if(await b.count()&&await b.first().isEnabled().catch(()=>false)){
+      const request=np.url()
+      await np.screenshot({path:'evidence/mm-'+label.replace(/[^a-z]+/gi,'-').replace(/^-|-$/g,'').toLowerCase()+'.png'})
+      await b.first().click()
+      // A click made while the fee estimate is still loading can be ignored: only count it once this request has left the screen.
+      for(let w=0;w<20&&!done;w++){await np.waitForTimeout(250);done=np.isClosed()||np.url()!==request||!await b.count()}
+      break
+     }
     }
     if(!done)await np.waitForTimeout(400)
    }
   }
   if(!done){await np.screenshot({path:'evidence/mm-stuck.png'});throw Error('no MetaMask button for '+label)}
-  await np.waitForTimeout(800);await np.close().catch(()=>{})
+  if(!np.isClosed()){await np.waitForTimeout(800);await np.close().catch(()=>{})}
  }
  const pending=async()=>{const np=await ctx.newPage();await np.goto(`chrome-extension://${extId}/notification.html`);await np.waitForTimeout(1500);const n=await np.locator('[data-testid="confirm-footer-button"],[data-testid="confirm-btn"],[data-testid="page-container-footer-next"]').count();await np.close();return n}
  // 2 app asks MetaMask to add and switch to Hardhat Local, user accepts

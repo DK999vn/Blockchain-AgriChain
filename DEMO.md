@@ -1,16 +1,21 @@
-# Kịch bản 8 phút
+# Kịch bản trình diễn (khoảng 8 phút)
 
-Chuẩn bị trước giờ bảo vệ. Chỉ giới thiệu là Web3 khi đã triển khai, nhìn thấy địa chỉ hợp đồng và đối chiếu giao dịch trên RPC. Nếu dùng HTML, nêu rõ đây là mô phỏng. Không dùng tài sản thật.
+**Chuẩn bị:** chạy `START-ALL.cmd` hoặc `npm run start-all`, mở MetaMask đã nhập năm tài khoản Hardhat #0–#4. Chỉ dùng chứng từ giả như `public/DEMO.pdf`.
 
-| Phút | Thao tác | Nội dung kiểm chứng |
+| Phút | Thao tác | Điểm cần nói |
 |---|---|---|
-| 0–1 | Tổng quan, lọc lô vi phạm DL-2603 ở demo | RH 73% vượt 65%, chặn giao tiếp |
-| 1–2 | Nông trại tạo DL-9999, tải public/DEMO.pdf, chọn COA | Web3 lưu CID và Keccak-256. Chỉ dùng tài liệu giả |
-| 2–3 | Kiểm định mở chứng từ rồi duyệt | Lô chưa duyệt không có lệnh giao |
-| 3–4 | Nông trại chọn nhà xe, nhập mã riêng, nhà xe xác nhận | Mã sai không đổi người giữ |
-| 4–5 | Nhà xe ghi 21°C, RH 60%, hạt 11%, chuyển cho cửa hàng bằng mã mới | Chưa đo thì chưa được giao |
-| 5–6 | Cửa hàng nhận, đo lại rồi bán | Phép đo ở nhà xe không thay thế phép đo tại cửa hàng |
-| 6–7 | Tra cứu DL-9999, xem QR và nhật ký. Với Web3 mở Explorer | Đối chiếu ví, mã giao dịch, khối, thời gian. QR điện thoại cần LAN |
-| 7–8 | Nông trại hoặc kiểm định thu hồi, nhập lý do. Mở lại hộ chiếu | Hiện cảnh báo, vẫn giữ lịch sử bán |
+| 0–1 | Nêu vấn đề: chứng nhận PDF dễ sửa, hàng hỏng vẫn được bán | Hộ chiếu gắn trạng thái với mã băm trên chuỗi |
+| 1–2 | Quản trị (#0) mở `/admin`, xem tổ chức, ví và cảm biến | Chỉ quản trị cấp quyền. Ví khác bị hợp đồng từ chối |
+| 2–3 | Nông trại (#1) đăng ký `DEMO-01` kèm PDF, ký tải lên rồi Confirm | Hồ sơ lên IPFS, chuỗi giữ mã băm và CID. Màn hình hiện khối, gas, hash |
+| 3–3:30 | Đăng ký lô khác rồi bấm Reject | Báo "Bạn đã từ chối giao dịch", chuỗi không có lô |
+| 3:30–4 | Kiểm định (#4) đối chiếu mã băm rồi duyệt | Lô chưa duyệt không thể bàn giao |
+| 4–5 | Nông trại giao bằng mã, vận chuyển (#2) nhập sai rồi nhập đúng | Mã sai không đổi người giữ, mã chỉ dùng một lần |
+| 5–6 | Vận chuyển ghi 21 °C, RH 60 %, hạt 11 %, giao cho cửa hàng (#3) | Chưa đo thì chưa được giao. Lô khác ghi RH 65,1 % sẽ bị khóa |
+| 6–7 | Cửa hàng nhận, đo lại, bán. Mở `/verify/DEMO-01` ở cửa sổ ẩn danh | Người mua không cần ví |
+| 7–8 | Kiểm định thu hồi kèm lý do, tải lại hộ chiếu | Cảnh báo đỏ kèm lý do, lịch sử vẫn còn |
 
-Tình huống dự phòng ở demo gồm DL-2601 đã bán, 2602 đã giao, 2603 vi phạm, 2604 trên đường, 2605 chờ duyệt, 2606 từ chối, 2607 đã duyệt, 2608 đã thu hồi. Mỗi mã có tiền tố DL-. HTML và máy chủ demo có bộ dữ liệu riêng.
+**Phần thêm nếu còn thời gian:** số đo có chữ ký. Chạy `npm run sensor -- new`, đăng ký địa chỉ ở `/admin`, tạo số đo bằng `npm run sensor -- <mã lô> 21 60 11` rồi dán vào trang vận chuyển. Hộ chiếu ghi "Cảm biến ký" thay cho "Tự khai".
+
+**Dự phòng:** nếu ví hoặc mạng trục trặc, chạy Demo Mode (`npm run build:demo`, `npm run demo`) và nói rõ đó là mô phỏng. Dữ liệu mẫu gồm DL-2601 đã bán, 2602 đã giao, 2603 vi phạm bảo quản, 2604 đang chuyển, 2605 chờ duyệt, 2606 bị từ chối, 2607 đã duyệt, 2608 đã thu hồi.
+
+**Nói đúng phạm vi:** đây là chain Hardhat cục bộ, chưa phải Sepolia.

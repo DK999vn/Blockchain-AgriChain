@@ -1,4 +1,3 @@
-// Messages for the contract's custom errors (names must match contracts/AgriChain.sol). No ethers import: safe for every bundle.
 // Vietnamese messages for every custom error of the contract (names must match contracts/AgriChain.sol).
 export const contractErrors:Record<string,string>={
  Unauthorized:'Chỉ quản trị viên được thực hiện thao tác này.',

@@ -12,12 +12,13 @@
  h1{font-size:clamp(29px,4vw,46px);letter-spacing:-1.6px;line-height:1.15;margin:12px 0}
  h2{font-size:21px;letter-spacing:-.6px;margin:0 auto 12px 0}
  h3,p{margin:10px 0}
- input,select,button{border:1px solid theme('colors.line.field');border-radius:theme('borderRadius.control');padding:11px 14px;font:inherit;color:inherit;max-width:100%;min-width:0;background:theme('colors.card')}
+ input,select,textarea,button{border:1px solid theme('colors.line.field');border-radius:theme('borderRadius.control');padding:11px 14px;font:inherit;color:inherit;max-width:100%;min-width:0;background:theme('colors.card')}
  button{cursor:pointer;display:inline-block;color:white;background:theme('colors.forest.button');font-weight:600;border:0}
  button:hover{filter:brightness(.93)}
  button:disabled{opacity:.45}
  label{display:block;font-size:14px;margin-bottom:14px}
  label input{width:100%;display:block;margin-top:5px}
+ label textarea{width:100%;display:block;margin-top:5px;font-size:13px}
  label select{display:block;width:100%;margin-top:6px}
  form,details{margin-top:18px}
  summary{cursor:pointer;color:theme('colors.danger.strong');overflow-wrap:anywhere}
@@ -27,7 +28,7 @@
  meter::-webkit-meter-optimum-value{background:theme('colors.forest.meterOk')}
  video{width:100%;max-height:400px}
  button:focus-visible,a:focus-visible{outline:3px solid theme('colors.focus');outline-offset:3px}
- input:focus-visible,select:focus-visible,summary:focus-visible{outline:3px solid theme('colors.focus');outline-offset:2px}
+ input:focus-visible,select:focus-visible,textarea:focus-visible,summary:focus-visible{outline:3px solid theme('colors.focus');outline-offset:2px}
 }
 
 @layer components {

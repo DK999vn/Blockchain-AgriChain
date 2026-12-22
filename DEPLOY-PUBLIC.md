@@ -34,7 +34,6 @@ Script chỉ đọc: kiểm tra đúng mạng 11155111, số dư, địa chỉ k
 ## 3. Triển khai hợp đồng
 
 ```powershell
-$env:PATH="$PWD\.runtime;$env:PATH"
 npx hardhat compile
 npx hardhat run scripts/deploy.js --network sepolia
 ```
@@ -59,6 +58,14 @@ Lệnh build là `npm run build`, lệnh chạy là `npm start`. Bản triển k
 
 - Đường Pinata (tải hồ sơ lên bằng JWT trong trình duyệt, đọc lại qua cổng `gateway.pinata.cloud`) mới được kiểm thử bằng mô phỏng, chưa chạy với tài khoản thật. Cổng IPFS công khai có thể chậm hoặc giới hạn tốc độ.
 - Chưa đo độ trễ và giới hạn tốc độ của RPC công khai khi đọc lịch sử sự kiện (mỗi lần quét 4.000 khối).
-- Giới hạn tốc độ tải tài liệu (30 yêu cầu mỗi phút) đặt trong bộ nhớ của một tiến trình, nên không đúng khi chạy nhiều bản sao.
+- Giới hạn tốc độ tải tài liệu (60 yêu cầu mỗi phút theo IP, 20 theo ví) đặt trong bộ nhớ của một tiến trình, nên không đúng khi chạy nhiều bản sao.
 - Nền tảng serverless có thể không cho phép chạy lệnh Kubo; vì vậy chế độ `pinata` là bắt buộc trên bản công khai.
 - Cần bật HTTPS (các nền tảng trên tự bật) để MetaMask và camera quét QR hoạt động.
+
+## 6. Mở tạm chain cục bộ ra Internet (không cần tài khoản)
+
+1. Chạy `npm run start-all`, rồi `PUBLIC-UP.cmd` hoặc `node scripts/public-up.cjs`. Cần `cloudflared` trong `.tools/cloudflared`.
+2. `scripts/public-gateway.cjs` là cổng vào duy nhất. `/rpc` chỉ cho các lệnh đọc và giao dịch đã ký, chặn `hardhat_*`, `evm_*` và `eth_sendTransaction` để người ngoài không giả danh quản trị.
+3. Kiểm tra bằng `npm run public-check`.
+
+Địa chỉ `trycloudflare.com` đổi sau mỗi lần chạy và chỉ sống khi máy đang bật. Đây vẫn là chain Hardhat với ETH giả.

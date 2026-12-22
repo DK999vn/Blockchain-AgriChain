@@ -2,13 +2,14 @@
 //   node scripts/visual-diff.mjs save <dir>      store screenshots of key pages at 390/768/1440 px
 //   node scripts/visual-diff.mjs compare <dir>   re-shoot and report the share of differing pixels per page
 import {chromium} from 'playwright'
+import {browserOptions} from './platform.cjs'
 import {mkdirSync,readFileSync,writeFileSync,existsSync} from 'node:fs'
 import {join} from 'node:path'
 const [mode,dir]=process.argv.slice(2)
 if(!['save','compare'].includes(mode)||!dir){console.error('usage: visual-diff.mjs save|compare <dir>');process.exit(2)}
 const base='http://127.0.0.1:'+(process.env.AGRI_PORT||3000)
 const widths=[390,768,1440]
-const browser=await chromium.launch(process.env.AGRI_BROWSER?{channel:process.env.AGRI_BROWSER}:{})
+const browser=await chromium.launch(browserOptions())
 mkdirSync(dir,{recursive:true})
 const list=await (await fetch(base+'/api/batches')).json().catch(()=>[])
 const sample=process.env.VISUAL_ID||list.find?.(b=>b.state===2&&b.match)?.id||list[0]?.id

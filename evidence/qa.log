@@ -1,8 +1,48 @@
-npm warn Unknown env config "http-proxy". This will stop working in the next major version of npm. See `npm help npmrc` for supported config options.
+   ▲ Next.js 15.5.31
 
-> qa
-> node scripts/regression.mjs && node scripts/check.mjs && node scripts/wallet-check.mjs && node scripts/integration.mjs && node scripts/html-check.mjs
+   Creating an optimized production build ...
+ ✓ Compiled successfully in 4.8s
+   Linting and checking validity of types ...
+   Collecting page data ...
+   Generating static pages (0/4) ...
+   Generating static pages (1/4) 
+   Generating static pages (2/4) 
+   Generating static pages (3/4) 
+ ✓ Generating static pages (4/4)
+   Finalizing page optimization ...
+   Collecting build traces ...
+   Exporting (0/2) ...
+ ✓ Exporting (2/2)
 
+Route (app)                                 Size  First Load JS
+┌ ○ /_not-found                            988 B         103 kB
+└ ● /[[...path]]                         17.1 kB         119 kB
+    └ /
++ First Load JS shared by all             102 kB
+  ├ chunks/45dbde0b-16538ebec644d20f.js  54.2 kB
+  ├ chunks/716-7cc8d9b1d51671f0.js       46.2 kB
+  └ other shared chunks (total)          1.93 kB
+
+
+○  (Static)  prerendered as static content
+●  (SSG)     prerendered as static HTML (uses generateStaticParams)
+
+demo UI built: demo-ui/
+PASS 1 valid producer signature is accepted
+PASS 2 the same nonce cannot be used twice
+PASS 3 a signature over a different body does not authorise this body (recovers to a stranger)
+PASS 4 a valid signature from a wallet without the Producer role is refused (403)
+PASS 5 malformed signature is refused (401)
+PASS 6 missing headers are refused (401)
+PASS 7 an expired challenge is refused
+PASS 8 a nonce that the server did not issue (bad HMAC) is refused
+PASS 9 changing the expiry of an issued challenge is refused
+PASS 10 role lookup failure gives 503, not an accidental allow
+PASS 11 spent nonces survive a restart (state is on disk)
+PASS 12 rate limit buckets are shared through disk and slide with time
+PASS 13 per-wallet limit returns 429 after the quota (20 allowed, 5 limited)
+PASS 14 test helper message equals lib/upload-message.ts (no drift)
+TOTAL 14 upload-auth checks passed
 PASS 1 seed count => 8
 PASS 2 MISSING producer register => 400
 PASS 3 WRONG producer register => 400
@@ -56,11 +96,6 @@ Demo API + QR OK
 PASS mock admin organization create, suspend, restore, assign, revoke and unauthorized role
 PASS mock wallet rejection (4001)
 PASS wallet, upload, roles, wrong network, handover and units (mock signer, contract and Kubo)
-(node:75) ExperimentalWarning: stripTypeScriptTypes is an experimental feature and might change at any time
-(Use `node --trace-warnings ...` to show where the warning was created)
 PASS mock group suspension preserves registered wallets and historical roles
 PASS: API mapping, measurements, recall, tampering, IPFS failure, absent contract and network mismatch (mock RPC/IPFS)
 PASS simulated RPC outage returns HTTP 503
-(node:83) ExperimentalWarning: stripTypeScriptTypes is an experimental feature and might change at any time
-(Use `node --trace-warnings ...` to show where the warning was created)
-PASS offline HTML rendering in Node VM with DOM stubs: dashboard, registration, inspection, transport, retail, recalled, compromised, QR, unknown, reload

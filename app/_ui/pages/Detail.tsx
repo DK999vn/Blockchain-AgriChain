@@ -1,16 +1,16 @@
 'use client'
 import {useRef} from 'react'
 import {QRCodeSVG} from 'qrcode.react'
-import {actionNames,isDanger,roleNames} from '../../../lib/model'
+import {actionNames,isDanger,readingSource,roleNames} from '../../../lib/model'
 import type {Batch} from '../../../lib/model'
 import {Badge,Bars,Tx,when} from '../components/widgets'
 import {useApp} from '../context'
 import {Controls} from './Controls'
 
-function Chart({b}:{b:Batch}){
+function Chart({b,demo}:{b:Batch;demo:boolean}){
  const readings=b.history.filter(x=>x.values).reverse()
  if(!readings.length)return <p>Chưa có dữ liệu đo.</p>
- return <><h3>Điều kiện theo thời gian</h3>{readings.map((x,i)=><article key={i}><small>{when(x.time)} · {roleNames[x.role||'']}</small>
+ return <><h3>Điều kiện theo thời gian</h3>{readings.map((x,i)=><article key={i}><small>{when(x.time)} · {roleNames[x.role||'']}{demo?'':' · '+readingSource(x.note)}</small>
   <Bars items={[['Nhiệt (°C)',x.values![0]],['RH (%)',x.values![1]],['Ẩm hạt (%)',x.values![2]]]}/></article>)}</>
 }
 
@@ -33,13 +33,13 @@ export function Detail({b}:{b:Batch}){
   <div className={'notice '+(danger?'red':b.state===1||b.owner!=='retailer'?'amber':'')}><strong>{alert}</strong><br/>{b.match?'Dữ liệu khớp với mã băm đã lưu.':'Không thể xác minh hồ sơ. Dữ liệu đã thay đổi hoặc không tải được.'} {demo?'Dữ liệu demo, không có giá trị chứng nhận.':''}</div>
   <div className="grid"><div>
    <section><h2>Hộ chiếu cà phê</h2><div className="facts">{facts.map(([k,v])=><div key={k}><small>{k}</small><b>{v}</b></div>)}</div>
-    {last&&<p>Gần nhất · {measured}</p>}
+    {last&&<p>Gần nhất · {measured}{demo?'':' · '+readingSource(last.note)}</p>}
     {b.issue&&<p className="notice red">{b.issue}</p>}
     {b.match&&<a className="entry" target="_blank" rel="noopener noreferrer" href={`https://www.openstreetmap.org/?mlat=${Number(m.lat)}&mlon=${Number(m.lng)}#map=14/${Number(m.lat)}/${Number(m.lng)}`}>Xem vùng trồng trên bản đồ ↗</a>}
-    <Chart b={b}/>
+    <Chart b={b} demo={demo}/>
     {m.doc&&b.match?<button id="cert" className="light" onClick={()=>{const a=document.createElement('a');a.href=URL.createObjectURL(new Blob([Uint8Array.from(atob(m.doc.split(',')[1]),(c:string)=>c.charCodeAt(0))]));a.download=b.id+ext;a.click();setTimeout(()=>URL.revokeObjectURL(a.href),5000)}}>Tải chứng từ gốc ↓</button>:<p>Chưa có chứng từ xác thực</p>}
     <details><summary>{(b as any).alg||'Keccak-256'} · {b.match?'Khớp':'Chưa xác minh'}</summary><code>{b.digest}</code>{b.cid&&<p>IPFS · {b.cid}</p>}</details></section>
-   <section><h2>Nhật ký hành trình</h2>{b.history.map((x,i)=><article key={i}><b>{actionNames[x.action]} {x.values?x.values.join(' / '):''}</b><small>{roleNames[x.role||'']} · {when(x.time)}</small>{x.note}<Tx x={x}/></article>)}</section>
+   <section><h2>Nhật ký hành trình</h2>{b.history.map((x,i)=><article key={i}><b>{actionNames[x.action]} {x.values?x.values.join(' / '):''}</b><small>{roleNames[x.role||'']} · {when(x.time)}</small>{x.values?(demo?'':readingSource(x.note)):x.note}<Tx x={x}/></article>)}</section>
   </div>
   <aside><Controls b={b}/>
    <section className="center"><h2>Mã truy xuất</h2><div id="qr" ref={qrBox}><QRCodeSVG value={url} size={180} marginSize={4} title={'Mã QR mở hộ chiếu lô '+b.id}/></div><a href={url}>Mở hộ chiếu ↗</a>

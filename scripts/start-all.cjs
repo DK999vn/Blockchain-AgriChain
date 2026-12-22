@@ -11,6 +11,7 @@ const pids=fs.existsSync(pidFile)?JSON.parse(fs.readFileSync(pidFile,'utf8')):{}
 const env={...process.env,AGRI_STORAGE:'kubo',NEXT_PUBLIC_AGRI_STORAGE:'kubo',IPFS_PATH:resolve('.agri-ipfs'),RPC_URL:RPC,START_BLOCK:'0',NEXT_TELEMETRY_DISABLED:'1'}
 delete env.DEPLOY_KEY
 const journal=require('./chain-journal.cjs')
+const {kuboBinary,ours,stopTree}=require('./platform.cjs')
 const hh=require.resolve('hardhat/internal/cli/cli.js')
 const next=require.resolve('next/dist/bin/next')
 const save=()=>fs.writeFileSync(pidFile,JSON.stringify(pids,null,2))
@@ -36,17 +37,10 @@ function step(args){
  const r=spawnSync(process.execPath,args,{env,stdio:'inherit',windowsHide:true})
  if(r.status!==0)throw Error('Failed: '+args.join(' '))
 }
-function locate(dir){
- for(const item of fs.readdirSync(dir,{withFileTypes:true})){
-  const p=join(dir,item.name)
-  if(item.isFile()&&item.name==='ipfs.exe')return p
-  if(item.isDirectory()&&item.name!=='node_modules'){const f=locate(p);if(f)return f}
- }
-}
 async function main(){
  say('Node '+process.version)
  // IPFS (Kubo): real repository, real CIDs. The app calls the binary in --offline mode.
- env.KUBO_BIN=env.KUBO_BIN||locate(resolve('node_modules/kubo'))
+ env.KUBO_BIN=kuboBinary()
  if(!env.KUBO_BIN)throw Error('Kubo binary missing. Run npm install or set KUBO_BIN.')
  if(!fs.existsSync(join(env.IPFS_PATH,'config'))){say('init IPFS repo');const r=spawnSync(env.KUBO_BIN,['init','--empty-repo'],{env,stdio:'inherit'});if(r.status!==0)throw Error('ipfs init failed')}
  const v=spawnSync(env.KUBO_BIN,['--offline','id','-f','<id>'],{env,encoding:'utf8'})
@@ -55,7 +49,7 @@ async function main(){
  let fresh=false
  let running=await alive()
  // A node that is up but empty cannot take a journal (its clock and block numbers are already set): restart it from the journal.
- if(running&&journal.lines()&&await journal.head()===0&&pids.hardhat){say('Hardhat is running with an empty chain but a journal exists; restarting it to replay');try{process.kill(pids.hardhat)}catch{};await new Promise(r=>setTimeout(r,1500));running=await alive()}
+ if(running&&journal.lines()&&await journal.head()===0&&pids.hardhat){say('Hardhat is running with an empty chain but a journal exists; restarting it to replay');if(ours(pids.hardhat))stopTree(pids.hardhat);await new Promise(r=>setTimeout(r,1500));running=await alive()}
  if(running)say('Hardhat already running on 8545, reusing')
  else{
   const reset=process.argv.includes('--reset');if(reset&&fs.existsSync(journal.FILE)){fs.renameSync(journal.FILE,journal.FILE.replace('.jsonl','-'+Date.now()+'.old'));say('--reset: previous chain journal archived, starting an empty chain')}
@@ -77,11 +71,11 @@ async function main(){
   say('deploying contract');step([hh,'run','scripts/deploy.js','--network','localhost']);deployed=true
  }
  // Journal watcher: keeps .run/chain-journal.jsonl in step with the chain (started only after any replay)
- if(!pids.journal||!/node\.exe/i.test(spawnSync('tasklist',['/FI','PID eq '+pids.journal,'/FO','CSV','/NH'],{encoding:'utf8'}).stdout))service('journal',[join(__dirname,'chain-journal.cjs'),'watch'])
+ if(!ours(pids.journal))service('journal',[join(__dirname,'chain-journal.cjs'),'watch'])
  // Web app (rebuild only when a new deployment changed the embedded config)
  const newest=d=>fs.readdirSync(d,{withFileTypes:true}).reduce((m,e)=>Math.max(m,e.isDirectory()?newest(join(d,e.name)):fs.statSync(join(d,e.name)).mtimeMs),0)
  const stale=fs.existsSync('.next/BUILD_ID')&&Math.max(newest('app'),newest('lib'),fs.statSync('deployment.json').mtimeMs,fs.existsSync('next.config.js')?fs.statSync('next.config.js').mtimeMs:0)>fs.statSync('.next/BUILD_ID').mtimeMs
- if(stale&&!deployed&&pids.next){try{process.kill(pids.next)}catch{};delete pids.next;save()}
+ if(stale&&!deployed&&pids.next){if(ours(pids.next))stopTree(pids.next);delete pids.next;save()}
  if(deployed||stale||!fs.existsSync('.next/BUILD_ID')){say('building Next.js');step([next,'build'])}
  if(await http('http://127.0.0.1:'+PORT+'/'))say('web already running on '+PORT)
  else{say('starting web on '+PORT);service('next',[next,'start','-H','127.0.0.1','-p',PORT])}

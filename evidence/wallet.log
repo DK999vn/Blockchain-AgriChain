@@ -1,2 +1,0 @@
-http://127.0.0.1:3000/wallet.html  |  Ctrl+C to stop
-PASS loopback HTTP, limited file access, mock wallet refusal, connection, missing deployment, code lookup, disconnect

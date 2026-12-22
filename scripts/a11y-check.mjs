@@ -1,5 +1,6 @@
 // Accessibility audit with axe-core (WCAG 2.0/2.1 A and AA rules) on the real pages, desktop and phone width.
 import {chromium} from 'playwright'
+import {browserOptions} from './platform.cjs'
 import {readFileSync} from 'node:fs'
 import assert from 'node:assert/strict'
 const url='http://127.0.0.1:'+(process.env.AGRI_PORT||3000)
@@ -9,7 +10,7 @@ const rows=api.rows||[]
 const sample=rows.find(b=>b.state===2)||rows[0]
 assert.ok(sample,'run a lifecycle test first so there is a batch to audit')
 const pages=['/','/producer','/inspector','/carrier','/retailer','/admin','/verify','/explorer','/verify/'+sample.id,'/producer?id='+sample.id,'/inspector?id='+sample.id]
-const browser=await chromium.launch({channel:'msedge',headless:true})
+const browser=await chromium.launch(browserOptions())
 let total=0
 try{
  for(const [label,viewport] of [['desktop',{width:1440,height:900}],['phone',{width:390,height:800}]]){

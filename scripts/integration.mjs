@@ -2,12 +2,12 @@
 import assert from 'node:assert/strict'
 import {stripTypeScriptTypes} from 'node:module'
 import {readFileSync} from 'node:fs'
-import {createHash} from 'node:crypto'
+import {id as keccak} from 'ethers'
 import validation from '../lib/profile.cjs'
 import vm from 'node:vm'
 const source=readFileSync(new URL('../app/api/batches/route.ts',import.meta.url),'utf8')
 const js=stripTypeScriptTypes(source.replace(/^import .*$/gm,'').replaceAll('export ',''))
-const id=s=>'0x'+createHash('keccak-256').update(s).digest('hex')
+const id=s=>keccak(s)
 const data={id:'DL-01',area:'Buôn Đôn',variety:'Robusta',farm:'HTX',weight:1,lat:12,lng:108,date:'2025-01-01',kind:'COA',mime:'application/pdf',doc:'data:application/pdf;base64,'+readFileSync(new URL('../public/DEMO.pdf',import.meta.url)).toString('base64')}
 let payload=data,code='0x1234',chainId=31337n
 const batch={proof:{grams:1000,lat:12000000,lng:108000000,harvested:Date.parse(data.date)/1000,document:id(data.doc)},metadataHash:id(JSON.stringify(data)),cid:'bafy'+'a'.repeat(52),state:6n,owner:'shop',recipient:'zero'}
@@ -40,6 +40,8 @@ assert.equal(summary.members.find(x=>x.org==='farm').active,false)
 assert.equal(summary.members.find(x=>x.org==='farm').assigned,true)
 assert.equal(summary.permissions.some(x=>x.action==='disableOrg'),true)
 assert.equal(summary.rows[0].history.at(-1).role,'producer')
+assert.equal(summary.administrator,'')
+assert.deepEqual(summary.devices,[])
 console.log('PASS mock group suspension preserves registered wallets and historical roles')
 const b=await row()
 assert.equal(b.match,true)

@@ -5,6 +5,7 @@ import {readFileSync} from 'node:fs'
 import assert from 'node:assert/strict'
 import {JsonRpcProvider,Wallet,Contract,id} from 'ethers'
 import {chromium} from 'playwright'
+import {browserOptions} from './platform.cjs'
 import {createRequire} from 'node:module'
 const {signedPost}=createRequire(import.meta.url)('./signed-upload.cjs')
 const url=readFileSync('.run/public-url.txt','utf8').trim(),cfg=JSON.parse(readFileSync('deployment.json','utf8'))
@@ -31,7 +32,7 @@ let row;for(let i=0;i<20&&!row;i++){const j=await (await fetch(url+'/api/batches
 assert.ok(row,'batch not returned by public API');assert.equal(row.match,true,'profile hash must match');assert.equal(row.cid,upj.cid)
 pass('public web API returns the batch with matching hash and CID')
 // 4. browser: passport + wallet network request
-const b=await chromium.launch({channel:'msedge',headless:true})
+const b=await chromium.launch(browserOptions())
 try{
  const pg=await b.newPage();await pg.goto(url+'/verify/'+id1);await pg.waitForSelector('#qr svg',{timeout:30000})
  assert.ok((await pg.locator('main').innerText()).includes('HTX Public Demo'));pass('passport /verify/'+id1+' renders on the public address with QR')

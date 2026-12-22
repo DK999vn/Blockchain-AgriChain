@@ -1,4 +1,0 @@
-
-> lint
-> eslint app lib --max-warnings 0
-

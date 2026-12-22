@@ -2,6 +2,7 @@
 // Uses real key presses: Tab / Shift+Tab / Enter / Space / Escape. Native confirm() dialogs are the only dialogs in the app;
 // Playwright's dialog.dismiss() is what Escape/Cancel does to them in the browser.
 import {chromium} from 'playwright'
+import {browserOptions} from './platform.cjs'
 import {spawn} from 'node:child_process'
 import {mkdtempSync,writeFileSync,mkdirSync} from 'node:fs'
 import {tmpdir} from 'node:os'
@@ -12,10 +13,12 @@ import assert from 'node:assert/strict'
 const port=32777,base='http://127.0.0.1:'+port,out=[]
 const pass=(n,d='')=>{out.push({name:n,detail:d});console.log('PASS',n,d)}
 const server=spawn(process.execPath,[fileURLToPath(new URL('../demo.cjs',import.meta.url))],{cwd:mkdtempSync(join(tmpdir(),'agri-kbd-')),env:{...process.env,HOST:'127.0.0.1',PORT:String(port)}})
-const browser=await chromium.launch(process.env.AGRI_BROWSER?{channel:process.env.AGRI_BROWSER}:{})
+// Listen before launching the browser: the server may print its only line while the browser is still starting.
+const listening=Promise.race([once(server.stdout,'data'),once(server,'exit').then(()=>{throw Error('demo server did not start; is port '+port+' in use?')})])
+const browser=await chromium.launch(browserOptions())
 const describe=p=>p.evaluate(()=>{const e=document.activeElement;if(!e||e===document.body)return null;const s=getComputedStyle(e);return {tag:e.tagName,id:e.id,text:(e.innerText||e.getAttribute('aria-label')||e.getAttribute('name')||'').trim().slice(0,30),outline:s.outlineStyle,width:parseFloat(s.outlineWidth),href:e.getAttribute('href')}})
 try{
- await once(server.stdout,'data')
+ await listening
  const page=await browser.newPage({viewport:{width:1440,height:900}})
  const errors=[];page.on('pageerror',e=>errors.push(e.message))
  await page.goto(base+'/');await page.waitForSelector('#list .row')

@@ -1,9 +1,0 @@
-PASS demo API serves seeded demo batches 8 rows
-PASS demo data contains no transaction hashes (nothing pretends to be on-chain) 
-PASS demo data contains no fake CIDs 
-PASS demo UI is labelled Demo, has no wallet button and no Web3 object 
-PASS demo passport states it is demo data without certificate value 
-PASS web3 UI shows network, wallet button and Web3 object 
-PASS every web3 history item carries a real transaction hash 21 batches
-PASS no demo seed ids or sample text in Web3 build output 67 files scanned
-PASS mode-check: 8 checks

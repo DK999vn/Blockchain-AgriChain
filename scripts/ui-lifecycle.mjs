@@ -1,6 +1,7 @@
 // Full role-by-role lifecycle driven through the real UI on the REAL stack.
 // Wallet = test EIP-1193 shim forwarding to Hardhat's unlocked test accounts (NOT MetaMask).
 import {chromium} from 'playwright'
+import {browserOptions} from './platform.cjs'
 import {readFileSync,writeFileSync} from 'node:fs'
 import assert from 'node:assert/strict'
 const origin='http://127.0.0.1:'+(process.env.AGRI_PORT||3000)
@@ -9,7 +10,7 @@ const acct={inspector:cfg.roles[0],producer:cfg.roles[1],carrier:cfg.roles[2],re
 const rpc=async(method,params=[])=>{const r=await (await fetch('http://127.0.0.1:8545',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({jsonrpc:'2.0',id:1,method,params})})).json();if(r.error)throw Error(r.error.message);return r.result}
 const st={account:acct.producer}
 const steps=[]
-const browser=await chromium.launch(process.env.AGRI_BROWSER?{channel:process.env.AGRI_BROWSER}:{})
+const browser=await chromium.launch(browserOptions())
 try{
  const ctx=await browser.newContext({viewport:{width:1280,height:1000}})
  const page=await ctx.newPage();page.on('dialog',d=>d.accept())

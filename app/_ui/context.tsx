@@ -7,7 +7,7 @@ import type {Web} from '../../lib/web'
 export type Ctx={
  web:Web;demo:boolean;roles:Record<string,string>
  role:string;route:string;verify:boolean;selected:string|null
- rows:Batch[];directory:Directory
+ rows:Batch[];directory:Directory;account:string
  submit:(e:FormEvent<HTMLFormElement>)=>void
  fail:(e:any)=>void
 }

@@ -22,7 +22,7 @@ export default function App(){
  const [directory,setDirectory]=useState<Directory>(empty)
  const [msg,setMsg]=useState<Msg>({text:'',kind:''})
  const [ready,setReady]=useState(false)
- const [wallet,setWallet]=useState<{label:string;connected:boolean}>({label:'Kết nối ví',connected:false})
+ const [wallet,setWallet]=useState<{label:string;connected:boolean;address?:string}>({label:'Kết nối ví',connected:false})
  const busy=useRef(false)
  const rowsRef=useRef<Batch[]>([])
  const [route,slug]=useMemo(()=>typeof location==='undefined'?['','']:location.pathname.split('/').slice(1) as [string,string],[])
@@ -40,7 +40,7 @@ export default function App(){
   if(!res.ok)throw Error((await res.json().catch(()=>({}))).error||'Không đọc được blockchain. Kiểm tra RPC và deployment.json.')
   const result=await res.json()
   const data:Batch[]=Array.isArray(result)?result:result.rows
-  if(!Array.isArray(result))setDirectory({organizations:result.organizations||[],members:result.members,permissions:result.permissions,block:result.block})
+  if(!Array.isArray(result))setDirectory({organizations:result.organizations||[],members:result.members,permissions:result.permissions,administrator:result.administrator,pendingAdmin:result.pendingAdmin,devices:result.devices,block:result.block})
   for(const b of data){
    let cached:string|null=null;try{cached=localStorage.getItem('agri:'+b.digest)}catch{}
    if(cached){try{b.match=b.match&&(await w.digest(JSON.parse(cached)))===b.digest}catch{b.match=false}}
@@ -54,7 +54,9 @@ export default function App(){
    const info=silent?await w.restore():await w.connect()
    if(!info)return
    const name=roleNames[info.role]||'Chưa phân quyền'
-   setWallet({label:name+' · '+info.address.slice(0,6)+'…'+info.address.slice(-4)+' · '+info.balance+' ETH · chain '+info.chain,connected:true})
+   setWallet({label:name+' · '+info.address.slice(0,6)+'…'+info.address.slice(-4)+' · '+info.balance+' ETH · chain '+info.chain,connected:true,address:info.address})
+   // A nominated administrator has no role yet but must be able to open the admin page and accept.
+   if(role==='admin'&&!info.role&&info.nominee)return
    if(role&&info.role!==role)throw Error('Ví hiện tại thuộc nhóm '+name+'. Hãy chọn tài khoản '+roleNames[role]+'.')
   }catch(e){fail(e)}
  },[role,fail])
@@ -93,7 +95,7 @@ export default function App(){
   btn.disabled=true;btn.textContent='Đang xử lý…'
   try{
    const b=rowsRef.current.find(x=>x.id===selected)
-   const data:any={role,action,partner:d.partner,wallet:d.wallet,level:d.level,org:d.org?.trim(),id:selected,code:d.code,note:d.note?.trim(),digest:b?.digest}
+   const data:any={role,action,partner:d.partner,wallet:d.wallet,level:d.level,org:d.org?.trim(),id:selected,code:d.code,note:d.note?.trim(),reading:d.reading,digest:b?.digest}
    if(action==='register'){
     const file=d.doc as File
     if(file.size>2*1024*1024||!['image/png','image/jpeg','application/pdf'].includes(file.type))throw Error('Chọn PDF, JPG hoặc PNG tối đa 2 MB.')
@@ -118,7 +120,7 @@ export default function App(){
  // Server render and first client render match: only the empty root until the client has mounted.
  if(!web)return <div id="root" className="min-h-screen antialiased"/>
 
- const ctx={web,demo,roles,role,route,verify,selected,rows,directory,submit,fail}
+ const ctx={web,demo,roles,role,route,verify,selected,rows,directory,account:wallet.address||'',submit,fail}
  const b=rows.find(x=>x.id===selected)
  const note=!ready&&!msg.text
  return <div id="root" className="min-h-screen antialiased"><AppContext.Provider value={ctx}>

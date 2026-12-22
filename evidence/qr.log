@@ -1,3 +1,0 @@
-PASS http://127.0.0.1:32891/verify/DL-2602 state 2 verified via SVG -> grayscale -> ZBar -> HTTP + API
-PASS http://127.0.0.1:32891/verify/DL-2603 state 4 verified via SVG -> grayscale -> ZBar -> HTTP + API
-PASS http://127.0.0.1:32891/verify/DL-2608 state 6 verified via SVG -> grayscale -> ZBar -> HTTP + API

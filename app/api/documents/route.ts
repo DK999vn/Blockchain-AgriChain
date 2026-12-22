@@ -6,6 +6,8 @@ import {authorize,issueChallenge} from '../../../lib/upload-auth'
 import {hit} from '../../../lib/state'
 export const runtime='nodejs'
 export const dynamic='force-dynamic'
+// Requests per minute from one address. Raise it only for test runs that upload many batches quickly.
+const IP_LIMIT=Number(process.env.AGRI_LIMIT_IP)||60
 // Accepts the local site (localhost/127.0.0.1) and, for a real public deployment, the hosts listed in AGRI_ALLOWED_HOSTS
 // (comma separated, e.g. "agrichain.example.com"; served over https). Returns the Host and the Origin values to accept.
 function trusted(req:Request){
@@ -23,14 +25,14 @@ function client(req:Request){
 // Step 1: ask for a single-use challenge to sign.
 export async function GET(req:Request){
  if(!trusted(req))return new Response(null,{status:403})
- if(!hit(client(req),60,60000))return new Response(null,{status:429})
+ if(!hit(client(req),IP_LIMIT,60000))return new Response(null,{status:429})
  return Response.json(issueChallenge(),{headers:{'Cache-Control':'no-store'}})
 }
 // Step 2: upload the profile with x-agri-nonce, x-agri-expires and x-agri-signature headers.
 export async function POST(req:Request){
  const site=trusted(req)
  if(!site||!site.origins.includes(req.headers.get('origin')||'')||req.headers.get('content-type')!=='application/json')return new Response(null,{status:403})
- if(!hit(client(req),60,60000))return new Response(null,{status:429})
+ if(!hit(client(req),IP_LIMIT,60000))return new Response(null,{status:429})
  if(!req.headers.has('content-length')||Number(req.headers.get('content-length'))>3000000)return new Response(null,{status:413})
  const body=await req.text()
  try{validate(JSON.parse(body))}catch(e){return Response.json({error:(e as Error).message},{status:422})}

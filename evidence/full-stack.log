@@ -1,0 +1,309 @@
+> /opt/node22/bin/node ./node_modules/hardhat/internal/cli/cli.js test
+      fuzz seed 20261222 runs 1
+
+
+  AgriChain extra
+    deployment
+      ✔ sets administrator, immutable constants and initial roles
+      ✔ rejects a zero address or duplicate wallet at deployment
+    register
+      ✔ stores hash, CID, proof and emits History
+      ✔ only a producer can register (a refused)
+      ✔ only a producer can register (c refused)
+      ✔ only a producer can register (r refused)
+      ✔ only a producer can register (admin refused)
+      ✔ only a producer can register (other refused)
+      ✔ validates id, hash, CID and proof fields
+      ✔ cannot overwrite an existing batch even after recall
+    quality gate
+      ✔ approve requires matching hash and Pending state
+      ✔ only inspector can approve/reject (p)
+      ✔ only inspector can approve/reject (c)
+      ✔ only inspector can approve/reject (r)
+      ✔ only inspector can approve/reject (admin)
+      ✔ only inspector can approve/reject (other)
+      ✔ reject needs a real reason and blocks circulation
+      ✔ unapproved batch cannot be handed over, measured or sold
+    two-step handover
+      ✔ producer may only hand to a carrier, carrier only to a retailer
+      ✔ only the current owner can initiate; no double pending handover
+      ✔ code must match, be at least 6 chars, and only the named recipient confirms
+      ✔ short code cannot be confirmed
+      ✔ a handover code can never be reused, even after cancel
+      ✔ cancel only by owner while pending
+      ✔ emits Destination and History events with actor
+      ✔ revoked recipient cannot confirm
+    storage conditions
+      ✔ values exactly at the limits are safe; one step over locks
+      ✔ rejects non-physical readings
+      ✔ only the holding carrier/retailer measures (p)
+      ✔ only the holding carrier/retailer measures (a)
+      ✔ only the holding carrier/retailer measures (r)
+      ✔ only the holding carrier/retailer measures (admin)
+      ✔ only the holding carrier/retailer measures (other)
+      ✔ compromised batch freezes: no measure, handover, confirm or sale, but recall still works
+      ✔ reading is recorded as History with the numbers
+      ✔ carrier needs a fresh reading for each custody leg
+    retail and recall
+      ✔ retailer must measure then sell; only the holder sells; cannot sell twice
+      ✔ recall: only inspector or the producer of that batch, with a reason, once
+      ✔ a different producer cannot recall someone elses batch
+      ✔ recalled batch stays frozen: nothing can move it
+      ✔ recall clears a pending handover
+    membership and organizations
+      ✔ only the administrator manages organizations and roles
+      ✔ organization names are validated and unique
+      ✔ setOrg needs a known org and a real change; AgriChain org is protected
+      ✔ assign cannot create admins, cannot target AgriChain org, cannot stack roles, zero address, unknown or disabled org
+      ✔ a revoked wallet can only regain its original role and organization
+      ✔ revoke needs an active non-admin wallet and emits Permission
+      ✔ revoked producer can no longer register
+      ✔ history and ownership survive permission changes
+    tamper evidence
+      ✔ stored hash is immutable: no function overwrites metadataHash or cid
+      ✔ approval of a modified document is impossible
+
+  AgriChain v2
+    administrator transfer (two steps)
+      ✔ proposes, accepts, and the old admin loses every power
+      ✔ the previous admin can never come back as another role and the new admin cannot be revoked
+      ✔ only the admin proposes; only the nominee accepts; bad nominees are refused
+      ✔ a nomination can be withdrawn; a role granted meanwhile blocks acceptance
+      ✔ batches and roles keep working across a transfer
+    specific errors
+      ✔ wrong id characters, existing id and blank profile use distinct errors
+      ✔ state, owner, recipient and code errors are told apart
+    confirmHandover re-checks both roles
+      ✔ the recipient lost its role after the handover started
+      ✔ the sender lost its role, so the leg is no longer valid
+      ✔ the recipient organization was disabled
+      ✔ a revoked owner cannot cancel; after restore it can
+    pagination
+      ✔ batchCount, idAt and list agree with ids
+    device-signed readings (EIP-712)
+      ✔ the contract digest equals the standard EIP-712 hash
+      ✔ a registered device reading is accepted, recorded and cannot be replayed
+      ✔ a bad signed reading still locks the batch
+      ✔ refuses unknown signers, edited values, other batches, bad signatures and wrong senders
+      ✔ refuses readings from the future or older than an hour
+      ✔ removing a device invalidates its future readings; only the admin manages devices
+      ✔ keeps the same rules as measure (wrong holder role or ranges)
+    guided walk to Sold, then invariants
+      ✔ Sold is terminal except recall; nothing else moves it and immutable data is unchanged (86ms)
+      ✔ a Sold batch can also be recalled by its producer
+
+  AgriChain
+    ✔ rejects wrong role, duplicate, unapproved and rejected batches
+    ✔ allows recall after sale (41ms)
+    ✔ clears pending transfers
+    ✔ locks 149,650,125
+    ✔ locks 251,650,125
+    ✔ locks 200,651,125
+    ✔ locks 200,650,126
+    ✔ separates admin and inspection; supports second carrier and suspension
+    ✔ rejects invalid declarations
+    ✔ suspends the group without restoring wallets revoked individually
+
+  AgriChain fuzz and properties
+    ✔ register accepts exactly the valid profiles (random boundary inputs) (138ms)
+    ✔ measure locks a batch exactly when a reading leaves the limits (457ms)
+      random walk: 720 steps in 8 episodes, states reached: Pending, Approved, Rejected, Recalled
+    ✔ random walk: invariants hold after every step (terminal states, immutability, no outsider access) (3002ms)
+    ✔ events: addresses are indexed, filterable and still decode by name
+
+
+  86 passing (6s)
+
+> /opt/node22/bin/node ./node_modules/hardhat/internal/cli/cli.js run scripts/deploy.js --network localhost
+0x5FbDB2315678afecb367f032d93F642f64180aa3
+> /opt/node22/bin/node ./node_modules/next/dist/bin/next build
+   ▲ Next.js 15.5.31
+
+   Creating an optimized production build ...
+ ✓ Compiled successfully in 2.4s
+   Linting and checking validity of types ...
+   Collecting page data ...
+   Generating static pages (0/3) ...
+ ✓ Generating static pages (3/3)
+   Finalizing page optimization ...
+   Collecting build traces ...
+
+Route (app)                                 Size  First Load JS
+┌ ○ /_not-found                            992 B         104 kB
+├ ƒ /[[...path]]                         17.6 kB         120 kB
+├ ƒ /api/batches                           130 B         103 kB
+├ ƒ /api/documents                         130 B         103 kB
+└ ƒ /wallet-config.json                    130 B         103 kB
++ First Load JS shared by all             103 kB
+  ├ chunks/255-7494a9ede854e6b1.js       46.6 kB
+  ├ chunks/4bd1b696-c023c6e3521b1417.js  54.2 kB
+  └ other shared chunks (total)          1.98 kB
+
+
+○  (Static)   prerendered as static content
+ƒ  (Dynamic)  server-rendered on demand
+
+> /opt/node22/bin/node scripts/smoke.cjs
+PASS Hardhat + Next HTTP + Kubo + recall
+> /opt/node22/bin/node scripts/live-failures.cjs
+PASS carrier cannot register reverted WrongRole
+PASS inspector cannot register reverted WrongRole
+PASS zero weight rejected reverted InvalidProfile
+PASS latitude out of range rejected reverted InvalidProfile
+PASS lowercase batch id rejected reverted InvalidId
+PASS duplicate batch id rejected reverted BatchExists
+PASS producer cannot approve quality reverted WrongRole
+PASS inspector approve with wrong hash rejected reverted HashMismatch
+PASS handover blocked before approval reverted WrongState
+PASS cannot approve twice (state order) reverted WrongState
+PASS retailer cannot sell batch it does not own reverted NotOwner
+PASS producer cannot hand over straight to retailer reverted WrongRole
+PASS wrong confirmation code rejected reverted CodeMismatch
+PASS non-recipient cannot confirm reverted NotRecipient
+PASS handover code cannot be reused reverted InvalidCode
+PASS admin cannot approve quality reverted WrongRole
+PASS non-admin cannot assign roles reverted Unauthorized
+PASS tampered/mismatched metadata flagged by API issue=Hồ sơ hoặc khai báo không khớp
+PASS cross-origin upload rejected (403) 
+PASS invalid batch id rejected (400) 
+PASS unknown batch returns empty list 
+PASS invalid metadata rejected (422) 
+PASS /verify/<id> served without wallet 
+PASS unknown QR route renders (client shows not found) 
+PASS IPFS unavailable: upload returns 503 
+PASS IPFS unavailable: batch shown as unverified, no fake data issue=Không đọc được hồ sơ IPFS hợp lệ
+PASS IPFS restored: same CID returned (content addressed) 
+PASS live failure suite: 27 checks
+> scripts/mode-check.mjs
+PASS demo API serves seeded demo batches 8 rows
+PASS demo data contains no transaction hashes (nothing pretends to be on-chain) 
+PASS demo data contains no fake CIDs 
+PASS demo UI is labelled Demo, has no wallet button and no Web3 object 
+PASS demo passport states it is demo data without certificate value 
+PASS web3 UI shows network, wallet button and Web3 object 
+PASS every web3 history item carries a real transaction hash 10 batches
+PASS no demo seed ids or sample text in Web3 build output 65 files scanned
+PASS mode-check: 8 checks
+> scripts/ui-e2e.mjs
+PASS wrong network: wallet_addEthereumChain sent for Hardhat Local (31337) 
+PASS connect shows address, role, balance, chain Nông trại · 0x7099…79C8 · 9999.9958 ETH · chain 31337
+PASS user rejection (4001) shown as "Bạn đã từ chối giao dịch" 
+PASS rejected transaction left no batch on chain 
+PASS confirmed with receipt (block, gas, hash) Đã xác nhận · Block 58 · Gas 277155 · 0x5293ae862d8cb60090e24707b0a3ec9a6302fb05adfe4fc6ea8abe20b8d4bdda
+PASS receipt re-read from chain independently status=1 block=58 gasUsed=277155
+PASS batch readable via app API with real CID and hash match bafkreieq6knfuvgmfipakc6kewhfre6sck637fspel27bimxikjm3klmgq
+PASS consumer opens /verify/UI-MXYJSBHP with no wallet object 
+PASS wrong role wallet rejected by UI role check 
+PASS accountsChanged triggers reload 
+PASS chainChanged triggers reload 
+PASS disconnect revokes dapp permission (wallet_revokePermissions) 
+PASS ui-e2e: 12 checks
+> scripts/ui-lifecycle.mjs
+PASS producer register E2E-MXYJS8SR-A Đã xác nhận · Block 53 · Gas 278097 · 0xdb23c6c221e88433046b
+PASS inspector approveQuality E2E-MXYJS8SR-A block 54 gas 42688
+PASS producer initiateHandover E2E-MXYJS8SR-A block 55 gas 116961
+PASS carrier confirmHandover E2E-MXYJS8SR-A block 56 gas 51175
+PASS carrier measure E2E-MXYJS8SR-A block 57 gas 42638
+PASS carrier initiateHandover E2E-MXYJS8SR-A block 59 gas 117160
+PASS retailer confirmHandover E2E-MXYJS8SR-A block 60 gas 54031
+PASS retailer measure E2E-MXYJS8SR-A block 61 gas 42678
+PASS retailer sell E2E-MXYJS8SR-A block 62 gas 44537
+PASS consumer (no wallet) sees sold passport
+PASS passport shows origin, variety, hash match, IPFS CID, blocks
+PASS inspector recallBatch E2E-MXYJS8SR-A block 63 gas 48587
+PASS consumer sees red RECALLED with reason
+PASS producer register E2E-MXYJS8SR-B Đã xác nhận · Block 64 · Gas 278109 · 0xc55184a34ee4a27185b5
+PASS inspector approveQuality E2E-MXYJS8SR-B block 65 gas 42700
+PASS producer initiateHandover E2E-MXYJS8SR-B block 66 gas 116949
+PASS carrier confirmHandover E2E-MXYJS8SR-B block 67 gas 51175
+PASS carrier measure E2E-MXYJS8SR-B block 68 gas 47328
+PASS 70% RH locks batch as Compromised, consumer sees warning
+PASS ui-lifecycle: 15 on-chain steps, CID bafkreifapekh3slu3kmtcvo2i2aaaatrf4aqcevbb5tu5qeaydxgnqyxpa
+> scripts/live-browser.mjs
+PASS Web3 read-only browser 390
+PASS Web3 read-only browser 768
+PASS Web3 read-only browser 1440
+> scripts/a11y-check.mjs
+PASS desktop / 22 rules passed
+PASS desktop /producer 23 rules passed
+PASS desktop /inspector 22 rules passed
+PASS desktop /carrier 22 rules passed
+PASS desktop /retailer 22 rules passed
+PASS desktop /admin 22 rules passed
+PASS desktop /verify 20 rules passed
+PASS desktop /explorer 21 rules passed
+PASS desktop /verify/FAIL-MXYJS6ZS 20 rules passed
+PASS desktop /producer?id=FAIL-MXYJS6ZS 24 rules passed
+PASS desktop /inspector?id=FAIL-MXYJS6ZS 20 rules passed
+PASS phone / 23 rules passed
+PASS phone /producer 24 rules passed
+PASS phone /inspector 23 rules passed
+PASS phone /carrier 23 rules passed
+PASS phone /retailer 23 rules passed
+PASS phone /admin 23 rules passed
+PASS phone /verify 21 rules passed
+PASS phone /explorer 22 rules passed
+PASS phone /verify/FAIL-MXYJS6ZS 21 rules passed
+PASS phone /producer?id=FAIL-MXYJS6ZS 25 rules passed
+PASS phone /inspector?id=FAIL-MXYJS6ZS 21 rules passed
+PASS a11y-check: 22 page views, 0 WCAG A/AA violations
+> /opt/node22/bin/node scripts/security-check.mjs
+PASS security headers on pages: CSP, nosniff, frame deny, referrer, no X-Powered-By
+PASS API responses carry nosniff
+PASS rejected with 4xx: invalid JSON (422)
+PASS rejected with 4xx: array body (422)
+PASS rejected with 4xx: null body (422)
+PASS rejected with 4xx: wrong content-type (403)
+PASS rejected with 4xx: MIME spoof: html declared as pdf (422)
+PASS rejected with 4xx: declared mime html (422)
+PASS rejected with 4xx: id with path traversal (422)
+PASS rejected with 4xx: id with lowercase and spaces (422)
+PASS rejected with 4xx: prototype pollution keys (422)
+PASS rejected with 4xx: oversized body (413)
+PASS rejected with 4xx: lat out of range (422)
+PASS rejected with 4xx: negative weight (422)
+PASS rejected with 4xx: future harvest date (422)
+PASS rejected with 4xx: base64 with embedded comma and junk (422)
+PASS API id parameter validated: traversal, markup, long and SQL-like ids -> 400
+PASS no file disclosure via traversal or direct paths (.env, deployment.json, package.json, .run, scripts)
+PASS GET /api/documents only returns a single-use signing challenge
+PASS other methods on /api/documents -> 405
+PASS upload without a wallet signature is refused (401)
+PASS forged signature is refused (401)
+PASS valid signature from a wallet without the Producer role is refused (403)
+PASS a signed upload works once; replaying the same signed request is refused (401)
+PASS altering the expiry of a signed request is refused (401)
+PASS a signature over a different body does not authorise the edited body (403)
+PASS hostile markup accepted by validation as plain text and stored on chain (cid bafkreibswly…)
+PASS hostile farm/area/variety/recall text from chain shown as literal text on /verify, /producer, /inspector, home; no script ran, no dialog
+PASS CSP blocks an external script injected into the page (script-src-elem)
+PASS security-check: 29 checks
+> /opt/node22/bin/node scripts/ui-admin.mjs
+PASS reading from an unregistered sensor is refused 
+PASS administrator registers a sensor in the UI 
+PASS malformed readings and readings of another batch are stopped before signing 
+PASS a reading edited after signing is refused 
+PASS signed reading accepted and shown to consumers as "Cảm biến ký" 
+PASS the same signed reading cannot be sent twice 
+PASS administrator removes the sensor 
+PASS nomination can be withdrawn 
+PASS another wallet gets no accept button 
+PASS nominee accepts; the previous administrator has no role left 
+PASS previous administrator can no longer act 
+PASS chain rewound; the API follows the rewound chain 
+PASS ui-admin: 12 checks
+> /opt/node22/bin/node scripts/metamask-e2e.mjs
+PASS MetaMask 13.x installed and a new test wallet created (recovery phrase never touched) 
+PASS app requested wallet_addEthereumChain; user approved it in MetaMask 
+PASS MetaMask is on Hardhat Local (chainId 31337) 
+PASS Connect Wallet shows role, address, balance, chain from real MetaMask Chưa phân quyền · 0x58A4…4acC · 0.0000 ETH · chain 31337
+PASS fresh MetaMask account funded and granted Producer by admin on chain 0x58a4a833e4025d0e212079786d3bd203cb794acc
+PASS MetaMask showed the upload signature request and the user signed it 
+PASS transaction confirmed in MetaMask, UI shows block, gas and hash Đã xác nhận · Block 73 · Gas 277215 · 0xc47ce13e1f5af6bc148c52306fddf2f69037a3ddf4d01707590e86ea6c87ae6a
+PASS receipt re-read from chain: signed by the MetaMask account, status 1 block 73 gasUsed 277215
+PASS batch on chain belongs to the MetaMask account, IPFS CID and hash match bafkreief3didqxon4pmbv5q4dveg7bkjabeevfuq4hib4hhwvp3d36jhh4
+PASS Reject in MetaMask shown as "Bạn đã từ chối giao dịch" 
+PASS rejected transaction left no batch on chain 
+PASS producer wallet on the Inspector page is refused by the app 
+PASS Disconnect revokes the site permission in MetaMask (eth_accounts is empty) 
+PASS metamask-e2e: 13 checks

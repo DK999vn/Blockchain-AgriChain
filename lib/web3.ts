@@ -1,10 +1,19 @@
 import {BrowserProvider,Contract,id} from 'ethers'
 import config from '../deployment.json'
 import {uploadMessage} from './upload-message'
+import {parseReading} from './reading'
 import type {Web} from './web'
 export type {Web}
 const local=process.env.NEXT_PUBLIC_AGRI_STORAGE==='kubo'
 const roles=['inspector','producer','carrier','retailer','admin']
+// A refusal found while estimating gas arrives as raw bytes. Name it with the contract's ABI so explainError can translate it.
+function decoded(c:Contract,e:any){
+ const data=e?.data??e?.info?.error?.data?.data??e?.info?.error?.data
+ if(e?.revert||typeof data!=='string')return e
+ let name:string|undefined
+ try{name=c.interface.parseError(data)?.name}catch{}
+ return name?Object.assign(Error(name),{revert:{name}}):e
+}
 export function createWeb(w:any):Web{
  const digest=(m:unknown)=>id(JSON.stringify(m))
  return {
@@ -31,7 +40,9 @@ export function createWeb(w:any):Web{
    const balance=Number(await p.getBalance(account.address))/1e18
    // MetaMask caches eth_call results for the "latest" tag; read at an explicit block number so roles are never stale.
    const at={blockTag:await p.getBlockNumber()}
-   return {address:account.address,role:roles[Number(await c.role(account.address,at))-1],balance:balance.toFixed(4),chain:config.chain}
+   const role=roles[Number(await c.role(account.address,at))-1]
+   const nominee=!role&&(await c.pendingAdmin(at)).toLowerCase()===account.address.toLowerCase()
+   return {address:account.address,role,nominee,balance:balance.toFixed(4),chain:config.chain}
   },
   // After a page load: show the wallet only if this site is already permitted on the right network. Never prompts.
   async restore(){
@@ -52,7 +63,10 @@ export function createWeb(w:any):Web{
    if(Number((await p.getNetwork()).chainId)!==config.chain)throw Error('Hãy chuyển sang mạng '+config.chain)
    const c=new Contract(config.address,config.abi,s)
    const at={blockTag:await p.getBlockNumber()}
-   if(!roles.includes(d.role)||Number(await c.role(s.address,at))!==roles.indexOf(d.role)+1)throw Error('Ví không có quyền này.')
+   if(d.action==='acceptAdmin'){
+    // The nominee has no role yet; the contract only lets the nominated wallet through.
+    if((await c.pendingAdmin(at)).toLowerCase()!==s.address.toLowerCase())throw Error('Ví này không phải người được đề cử làm quản trị viên.')
+   }else if(!roles.includes(d.role)||Number(await c.role(s.address,at))!==roles.indexOf(d.role)+1)throw Error('Ví không có quyền này.')
    let args:any[]=[]
    if(d.action==='register'){
     if(await c.get(d.id,at).then((b:any)=>Number(b.state)!==0))throw Error('Mã lô đã tồn tại.')
@@ -84,12 +98,15 @@ export function createWeb(w:any):Web{
     args=[d.partner,id(d.code)]
    }else if(d.action==='confirmHandover')args=[d.code]
    else if(d.action==='measure')args=d.values.map((x:number)=>Math.round(x*10))
+   else if(d.action==='measureSigned'){const r=parseReading(d.reading,d.id);args=[r.temp,r.rh,r.bean,r.signedAt,r.signature]}
    else if(d.action==='approveQuality')args=[d.digest]
    else if(d.note)args=[d.note]
-   const params=d.action==='assign'?[d.wallet,Number(d.level),d.org]:d.action==='revoke'?[d.wallet]:[d.id,...args]
-   const tx=d.action==='createOrg'?await c.createOrg(d.org):
+   const params=d.action==='assign'?[d.wallet,Number(d.level),d.org]:['revoke','proposeAdmin'].includes(d.action)?[d.wallet]:['cancelAdminProposal','acceptAdmin'].includes(d.action)?[]:[d.id,...args]
+   const request=async()=>d.action==='createOrg'?await c.createOrg(d.org):
      ['enableOrg','disableOrg'].includes(d.action)?await c.setOrg(d.org,d.action==='enableOrg'):
+     ['enableDevice','disableDevice'].includes(d.action)?await c.setDevice(d.wallet,d.action==='enableDevice'):
      await c[d.action](...params)
+   const tx=await request().catch((e:any)=>{throw decoded(c,e)})
    d.pending?.(tx.hash)
    const receipt=await tx.wait()
    if(!receipt?.status)throw Error('Giao dịch thất bại.')

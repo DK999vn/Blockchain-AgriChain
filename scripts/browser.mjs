@@ -1,4 +1,5 @@
 import {chromium} from 'playwright'
+import {browserOptions} from './platform.cjs'
 import {spawn} from 'node:child_process'
 import {mkdtempSync,mkdirSync} from 'node:fs'
 import {tmpdir} from 'node:os'
@@ -12,7 +13,7 @@ const base='http://127.0.0.1:31224'
 let browser
 try{
  await once(server.stdout,'data')
- browser=await chromium.launch(process.env.AGRI_BROWSER?{channel:process.env.AGRI_BROWSER}:{})
+ browser=await chromium.launch(browserOptions())
  mkdirSync('evidence',{recursive:true})
  const errors=[]
  for(const width of [390,768,1440]){

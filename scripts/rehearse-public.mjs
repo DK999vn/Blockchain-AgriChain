@@ -9,17 +9,16 @@ import {resolve,join} from 'node:path'
 import assert from 'node:assert/strict'
 import {JsonRpcProvider,Wallet,Contract,id} from 'ethers'
 import {chromium} from 'playwright'
+import {browserOptions,kuboBinary} from './platform.cjs'
 import {createRequire} from 'node:module'
 const {signedPost}=createRequire(import.meta.url)('./signed-upload.cjs')
 const src=resolve('.'),dir=resolve('..','public-rehearsal')
 const RPC='http://127.0.0.1:8546',WEB='http://127.0.0.1:3400',GW=3401
 const children=[],pass=m=>console.log('PASS',m)
-const kill=()=>{for(const c of children)spawnSync('taskkill',['/PID',String(c.pid),'/T','/F'],{stdio:'ignore'})}
+const kill=()=>{for(const c of children)c.kill()}
 process.on('exit',kill)
 const hh=join(src,'node_modules/hardhat/internal/cli/cli.js'),next=join(src,'node_modules/next/dist/bin/next')
-const walk=d=>{for(const e of readdirSync(d,{withFileTypes:true})){const p=join(d,e.name);if(e.isFile()&&e.name==='ipfs.exe')return p;if(e.isDirectory()){const f=walk(p);if(f)return f}}}
-const ipfs=walk(join(src,'node_modules/kubo'))
-import {readdirSync} from 'node:fs'
+const ipfs=kuboBinary()
 // Hardhat's well-known public test accounts #0-#4 (the keys are published in Hardhat's documentation; they hold no real value)
 const KEY0='0xac0974bec39a17e36ba4a6b4d238ff944bacb478cbed5efcae784d7bf4f2ff80'
 const addr=['0xf39Fd6e51aad88F6F4ce6aB8827279cffFb92266','0x70997970C51812dc3A010C7d01b50e0d17dc79C8','0x3C44CdDdB6a900fa2b585dd299e03d12FA4293BC','0x90F79bf6EB2c4f870365E785982E1f101E93b906','0x15d34AAf54267DB7D7c367839AAf71A00a2C6A65']
@@ -77,7 +76,7 @@ try{
  assert.equal(up.status,200);const upj=await up.json();assert.equal(upj.digest,id(body));assert.equal(upj.cid,undefined)
  pass('public-mode /api/documents validates and returns only the digest (no local Kubo pin; the browser pins to Pinata)')
  // 6. browser: labels, QR origin, Sepolia-specific UI
- const b=await chromium.launch({channel:'msedge',headless:true})
+ const b=await chromium.launch(browserOptions())
  try{
   const p=await b.newPage();await p.goto(WEB+'/verify/PUB-1');await p.waitForSelector('#qr svg',{timeout:30000})
   const head=await p.locator('header small').first().innerText();assert.match(head,/Sepolia · Pinata/)

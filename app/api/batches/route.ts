@@ -16,9 +16,9 @@ async function profile(cid:string,digest:string){
  cache.set(key,{until:Date.now()+10000,data})
  return data
 }
-type Index={contract:string,last:number,lastHash:string,directory:Map<string,any>,events:Map<string,any[]>,dest:Map<string,string>,permissions:any[],groups:Map<string,boolean>}
+type Index={contract:string,last:number,lastHash:string,directory:Map<string,any>,events:Map<string,any[]>,dest:Map<string,string>,permissions:any[],groups:Map<string,boolean>,devices:Map<string,boolean>,admin:{current:string,pending:string}}
 const MAX_PERMISSIONS=5000,PAGE=100,MAX_LIMIT=500
-const fresh=(start:number):Index=>({contract:config.address,last:start-1,lastHash:'',directory:new Map(),events:new Map(),dest:new Map(),permissions:[],groups:new Map()})
+const fresh=(start:number):Index=>({contract:config.address,last:start-1,lastHash:'',directory:new Map(),events:new Map(),dest:new Map(),permissions:[],groups:new Map(),devices:new Map(),admin:{current:'',pending:''}})
 let index:Index|null=null
 let syncQueue:Promise<unknown>=Promise.resolve()
 // Folds one contract event into the in-memory index (same mapping the API always used).
@@ -30,8 +30,16 @@ function apply(x:Index,e:EventLog){
   x.permissions.push({...details,role:'admin',action:a.enabled?(x.permissions.some(v=>v.note===a.org)?'enableOrg':'createOrg'):'disableOrg',note:a.org})
  }else if(e.eventName==='Permission'){
   const role=roles[Number(a.assigned)]
+  if(role==='admin')x.admin.current=a.wallet
   x.directory.set(a.wallet,{address:a.wallet,org:a.org,role:role||x.directory.get(a.wallet)?.role,active:!!role})
   x.permissions.push({...details,role:'admin',action:role?'assign':'revoke',note:a.org+' · '+a.wallet})
+ }else if(e.eventName==='DeviceSet'){
+  x.devices.set(a.device,a.enabled)
+  x.permissions.push({...details,role:'admin',action:a.enabled?'enableDevice':'disableDevice',note:a.device})
+ }else if(e.eventName==='AdminProposed')x.admin.pending=a.proposed===ZeroAddress?'':a.proposed
+ else if(e.eventName==='AdminTransferred'){
+  x.admin={current:a.newAdmin,pending:''}
+  x.permissions.push({...details,actor:a.newAdmin,role:'admin',action:'acceptAdmin',note:a.previousAdmin+' → '+a.newAdmin})
  }else if(e.eventName==='Destination')x.dest.set(e.transactionHash,a.recipient)
  else if(e.eventName==='History'){
   const key=a[0],member=x.directory.get(a.actor)
@@ -78,11 +86,12 @@ export async function GET(request:Request){
  if(await provider.getCode(config.address)==='0x')return Response.json({error:'Không tìm thấy hợp đồng. Hãy triển khai lại.'},{status:503})
  const c=new Contract(config.address,config.abi,provider)
  const block=await provider.getBlockNumber()
- const {directory,events,permissions,groups}=await synced(provider,c,block)
+ const {directory,events,permissions,groups,devices,admin}=await synced(provider,c,block)
  const organizations=Array.from(groups,([org,enabled])=>({org,enabled}))
  const members=Array.from(directory.values(),m=>({...m,assigned:m.active,active:m.active&&groups.get(m.org)!==false}))
  const history=[...permissions].reverse()
- if(params.has('directory'))return Response.json({organizations,members,permissions:history,block})
+ const control={administrator:admin.current,pendingAdmin:admin.pending,devices:Array.from(devices,([address,enabled])=>({address,enabled}))}
+ if(params.has('directory'))return Response.json({organizations,members,permissions:history,...control,block})
  const keys=wanted?[wanted]:await recentIds(c,block,offset,limit)
  const rows:any[]=[]
  async function load(key:string){
@@ -100,6 +109,6 @@ export async function GET(request:Request){
   return {id:key,state:Number(b.state),owner:owner?.role,holder:owner?.org,ownerAddress:b.owner,producer:b.producer,measured:b.measured,to:b.recipient===ZeroAddress?null:directory.get(b.recipient)?.role,recipient:b.recipient,digest:b.metadataHash,cid:b.cid,meta,match,issue,history:[...(events.get(key)||[])].reverse()}
  }
  for(let i=0;i<keys.length;i+=4)rows.push(...(await Promise.all(keys.slice(i,i+4).map(load))).filter(Boolean))
- return Response.json(params.has("summary")?{rows,organizations,members,permissions:history,block}:rows)
+ return Response.json(params.has("summary")?{rows,organizations,members,permissions:history,...control,block}:rows)
  }catch{return Response.json({error:'Không đọc được RPC hoặc sự kiện hợp đồng.'},{status:503})}finally{provider.destroy()}
 }
