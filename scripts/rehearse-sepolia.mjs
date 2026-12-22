@@ -76,7 +76,7 @@ try{
  pass('contract deployed from the wallet; administrator and the four roles are correct on chain')
  for(const a of accounts.slice(1))await rpc.send('hardhat_setBalance',[a,'0x0'])
  const before=await rpc.getBalance(accounts[4]);await p.click('#fund');await text('#s4','Đã chia ETH')
- assert.equal(formatEther(await rpc.getBalance(accounts[4])-before),'0.002');pass('test ETH shared with the four role accounts')
+ assert.equal(formatEther(await rpc.getBalance(accounts[4])-before),'0.0025');pass('test ETH shared with the four role accounts')
  const nonce=await rpc.getTransactionCount(accounts[0]);await p.reload();await text('#s1','Đã kết nối 5');await text('#s3','Đã triển khai tại '+dep.address);assert.ok(await p.locator('#deploy').isDisabled())
  await p.click('#fund');await text('#s4','Đã chia ETH');assert.equal(await rpc.getTransactionCount(accounts[0]),nonce);pass('a reload keeps the deployment and accounts; funded accounts are not paid twice')
  for(const a of accounts.slice(1))await rpc.send('hardhat_setBalance',[a,'0x8ac7230489e80000'])

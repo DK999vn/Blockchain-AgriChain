@@ -51,8 +51,10 @@ async function list(asked){
    s.value=order[i];s.onchange=check;row.insertCell().append(s)
    row.insertCell().textContent=Number(ethers.formatEther(await provider().getBalance(a))).toFixed(4)
   }
-  const fee=(await fees()).maxFeePerGas
-  $('cost').textContent='Phí triển khai tối đa khoảng '+Number(ethers.formatEther(fee*4300000n)).toFixed(5)+' ETH theo giá gas hiện tại.'
+  // Gas prices per operation differ between networks, so the network itself estimates this deployment.
+  const fee=(await fees()).maxFeePerGas,data=await new ethers.ContractFactory(info.abi,info.bytecode).getDeployTransaction(...['producer','carrier','retailer','inspector'].map(r=>picked()[r]))
+  const gas=done?0n:await provider().estimateGas({from:accounts[0],data:data.data}).catch(()=>30000000n)
+  $('cost').textContent=done?'':'Phí triển khai tối đa khoảng '+Number(ethers.formatEther(fee*gas)).toFixed(5)+' ETH theo giá gas hiện tại.'
   say('s1','Đã kết nối '+accounts.length+' tài khoản trên Sepolia.','ok');check()
  }catch(e){say('s1',reason(e),'bad')}
 }
@@ -75,7 +77,7 @@ $('fund').onclick=async()=>{
  try{
   const signer=await admin(),p=picked(),value=ethers.parseEther($('amount').value.trim().replace(',','.'))
   if(value<=0n||value>ethers.parseEther('0.05'))throw Error('Chọn số từ 0 đến 0.05 ETH.')
-  for(const r of order.slice(1)){if(await provider().getBalance(p[r])>=value)continue;say('s4','Xác nhận chuyển cho '+labels[r]+' trong MetaMask…');await (await signer.sendTransaction({to:p[r],value,...await fees()})).wait()}
+  for(const r of order.slice(1)){const missing=value-await provider().getBalance(p[r]);if(missing<=0n)continue;say('s4','Xác nhận chuyển cho '+labels[r]+' trong MetaMask…');await (await signer.sendTransaction({to:p[r],value:missing,...await fees()})).wait()}
   say('s4','Đã chia ETH cho 4 tài khoản.','ok')
  }catch(e){say('s4',reason(e),'bad');$('fund').disabled=false}
 }
