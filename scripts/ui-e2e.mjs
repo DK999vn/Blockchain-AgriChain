@@ -41,7 +41,7 @@ try{
  })
  await page.addInitScript(()=>{
   const ls={}
-  window.ethereum={isMetaMask:true,request:async({method,params})=>{try{return await window.__fwd(method,params||[])}catch(e){const m=String(e.message);throw Object.assign(new Error(m),{code:/Unrecognized chain/.test(m)?4902:/User rejected/.test(m)?4001:undefined})}},on:(k,f)=>{ls[k]=f},removeListener(){},__emit:(k,v)=>ls[k]?.(v)}
+  window.ethereum={isMetaMask:true,request:async({method,params})=>{try{return await window.__fwd(method,params||[])}catch(e){const m=String(e.message);throw Object.assign(new Error(m),{code:/Unrecognized chain/.test(m)?4902:/User rejected/.test(m)?4001:undefined})}},on:(k,f)=>{ls[k]=f},removeListener(){},__emit:(k,v)=>ls[k]?.(v),__listening:k=>!!ls[k]}
  })
  // 1 wrong network -> app asks to switch; unknown chain -> app adds Hardhat Local
  state.chain='0x1';state.known=false
@@ -95,6 +95,7 @@ try{
  pass('wrong role wallet rejected by UI role check')
  // 7 accountsChanged / chainChanged handlers reload
  const nav1=page.waitForEvent('load');await page.evaluate(()=>window.ethereum.__emit('accountsChanged',[]));await nav1;pass('accountsChanged triggers reload')
+ await page.waitForSelector('#list');await page.waitForFunction(()=>window.ethereum.__listening('chainChanged')) // the reloaded page must have subscribed again
  const nav2=page.waitForEvent('load');await page.evaluate(()=>window.ethereum.__emit('chainChanged','0x1'));await nav2;pass('chainChanged triggers reload')
  // 8 disconnect
  state.account=producer;state.chain='0x7a69'

@@ -1,8 +1,8 @@
 {
-  "when": "2026-12-22T10:15:15.023Z",
+  "when": "2026-12-22T10:25:49.310Z",
   "note": "test EIP-1193 shim on real Hardhat; not MetaMask",
-  "batch": "UI-MXYJSBHP",
-  "tx": "0x5293ae862d8cb60090e24707b0a3ec9a6302fb05adfe4fc6ea8abe20b8d4bdda",
+  "batch": "UI-MXYK5X3C",
+  "tx": "0xccc3e6e35bc7aad4c8fc4742990e85cdc9e17c20f3f858acb9da7cef7809aa3c",
   "results": [
     {
       "name": "wrong network: wallet_addEthereumChain sent for Hardhat Local (31337)",
@@ -22,18 +22,18 @@
     },
     {
       "name": "confirmed with receipt (block, gas, hash)",
-      "detail": "Đã xác nhận · Block 58 · Gas 277155 · 0x5293ae862d8cb60090e24707b0a3ec9a6302fb05adfe4fc6ea8abe20b8d4bdda"
+      "detail": "Đã xác nhận · Block 58 · Gas 277275 · 0xccc3e6e35bc7aad4c8fc4742990e85cdc9e17c20f3f858acb9da7cef7809aa3c"
     },
     {
       "name": "receipt re-read from chain independently",
-      "detail": "status=1 block=58 gasUsed=277155"
+      "detail": "status=1 block=58 gasUsed=277275"
     },
     {
       "name": "batch readable via app API with real CID and hash match",
-      "detail": "bafkreieq6knfuvgmfipakc6kewhfre6sck637fspel27bimxikjm3klmgq"
+      "detail": "bafkreia7nong7772qpz2zjdvsdsrcqwop5r6uueq753bne35757emerg3a"
     },
     {
-      "name": "consumer opens /verify/UI-MXYJSBHP with no wallet object",
+      "name": "consumer opens /verify/UI-MXYK5X3C with no wallet object",
       "detail": ""
     },
     {

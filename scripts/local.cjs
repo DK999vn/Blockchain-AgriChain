@@ -69,6 +69,8 @@ async function main(){
  await wait('http://127.0.0.1:'+PORT+'/')
  run(process.execPath,['scripts/smoke.cjs'])
  if(process.argv.includes('--verify')){
+  // mode-check serves the Demo Mode build next to the real app
+  if(!existsSync('demo-ui/index.html'))run(process.execPath,['scripts/build-demo.mjs'])
   // live-failures takes the IPFS repository offline and ui-admin rewinds the chain, so those run alone; the rest can overlap.
   run(process.execPath,['scripts/live-failures.cjs'])
   await together(['live-browser.mjs','ui-e2e.mjs','ui-lifecycle.mjs','mode-check.mjs','a11y-check.mjs'])

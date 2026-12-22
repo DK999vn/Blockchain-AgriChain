@@ -4,7 +4,7 @@
 
 <!-- results:begin -->
 
-Lần chạy 2026-12-22 10:17 UTC, Node v22.24.0, linux. Kết quả chung: **đạt**.
+Lần chạy 2026-12-22 10:28 UTC, Node v22.24.0, linux. Kết quả chung: **đạt**.
 
 | Nhóm kiểm thử | Lệnh | Kết quả | Nhật ký |
 |---|---|---|---|
@@ -37,7 +37,7 @@ Gas đo bằng `npm run gas`:
 | `confirmHandover` | 50.923 |
 | `measure` | 42.506 |
 | `setDevice` | 48.847 |
-| `measureSigned` | 73.302 |
+| `measureSigned` | 73.282 |
 | `proposeAdmin` | 52.387 |
 | `acceptAdmin` | 105.822 |
 | `recallBatch` | 48.164 |

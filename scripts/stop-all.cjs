@@ -1,4 +1,5 @@
 // Stops only the processes recorded by start-all.cjs (by PID, verified to be ours).
+process.chdir(require('node:path').join(__dirname,'..'))
 const fs=require('node:fs')
 const {ours,stopTree}=require('./platform.cjs')
 const f='.run/pids.json'

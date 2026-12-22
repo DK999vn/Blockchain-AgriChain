@@ -1,4 +1,5 @@
 // START-ALL backend: starts only what is missing, never redeploys over a live contract.
+process.chdir(require('node:path').join(__dirname,'..'))
 const {spawn,spawnSync}=require('node:child_process')
 const fs=require('node:fs')
 const {join,resolve}=require('node:path')
