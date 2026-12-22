@@ -57,7 +57,7 @@ try{
  assert.equal(spawnSync(ipfs,['init','--empty-repo'],{env:ienv}).status,0)
  const add=spawnSync(ipfs,['--offline','add','-Q','--cid-version=1','--pin=true'],{env:ienv,input:body,encoding:'utf8'});assert.equal(add.status,0)
  const cid=add.stdout.trim()
- const gw=createServer((req,res)=>{const m=req.url.match(/^\/ipfs\/([a-z0-9]+)$/);if(!m){res.statusCode=404;return res.end()}const r=spawnSync(ipfs,['--offline','cat',m[1]],{env:ienv});res.statusCode=r.status===0?200:404;res.end(r.stdout)}).listen(GW,'127.0.0.1')
+ const gw=createServer((req,res)=>{const m=req.url.match(/^\/ipfs\/([a-z0-9]+)$/);if(!m){res.statusCode=404;return res.end()}const r=spawnSync(ipfs,['--offline','cat',m[1]],{env:ienv});res.statusCode=r.status===0?200:404;res.end(r.stdout)}).listen(GW,'127.0.0.1');gw.unref()
  const prod=new Wallet('0x59c6995e998f97a5a0044966f0945389dc9e86dae88c7a8412f4603b6b78690d',rpc)  // Hardhat public test key #1
  await (await c.connect(prod).register(meta.id,id(body),cid,[100000,Math.floor(Date.parse(meta.date)/1000),12680000,108050000,id(meta.doc)])).wait()
  pass('batch PUB-1 registered on the stand-in Sepolia with CID '+cid.slice(0,14)+'…')

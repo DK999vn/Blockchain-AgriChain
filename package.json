@@ -41,6 +41,8 @@
     }
   },
   "dependencies": {
+    "@fontsource-variable/big-shoulders": "^5.3.1",
+    "@fontsource/be-vietnam-pro": "^5.3.1",
     "ethers": "^6.15.0",
     "next": "^15.5.10",
     "qrcode.react": "^4.2.0",

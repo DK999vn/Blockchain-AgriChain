@@ -1,4 +1,4 @@
-PASS Tab order: brand, then Tổng quan → Nông trại → Kiểm định → Vận chuyển → Cửa hàng → Tra cứu 
+PASS Tab order: brand, then Tổng quan → Tra cứu → Nông trại → Kiểm định → Vận chuyển → Cửa hàng 
 PASS focus is visible (outline ≥ 2px) on every one of the first 9 stops 
 PASS Shift+Tab moves focus backwards 
 PASS lookup form submits with Enter and opens /verify/DL-2602 

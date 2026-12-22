@@ -26,8 +26,8 @@ export function Lookup(){
    }
   }catch(e){stop();fail(e)}finally{setBusy(false)}
  }
- return <section><h1>Tra cứu hộ chiếu</h1>
-  <form data-action="lookup" onSubmit={submit}><Field name="id" title="Mã lô" placeholder="Mã lô in trên bao bì"/><button>Tra cứu</button></form>
-  {supported?<><button id="scan" className="light" disabled={busy} onClick={scan}>Quét QR</button><button id="stop" hidden={!live} onClick={stop}>Dừng camera</button><video ref={video} playsInline hidden={!live}/></>:<p>Dùng camera điện thoại mở QR hoặc nhập mã lô.</p>}
- </section>
+ return <div className="lookup"><h1>Tra cứu hộ chiếu</h1><p>Nhập mã lô in trên bao, hoặc quét mã QR bằng camera.</p>
+  <form data-action="lookup" onSubmit={submit}><Field name="id" title="Mã lô" placeholder="DAKLAK-2601" autoCapitalize="characters"/><button>Xem hộ chiếu</button></form>
+  {supported?<><button id="scan" className="light" disabled={busy} onClick={scan}>Quét mã QR</button><button id="stop" className="light" hidden={!live} onClick={stop}>Dừng camera</button><video ref={video} playsInline hidden={!live}/></>:<p className="hint">Trình duyệt này không quét được QR. Hãy mở camera điện thoại và hướng vào mã trên bao.</p>}
+ </div>
 }

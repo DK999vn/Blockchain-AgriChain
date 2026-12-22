@@ -1,4 +1,4 @@
-import {kubo,localIPFS} from '../../../lib/storage'
+import {kubo,localIPFS,pinata,pinataReady} from '../../../lib/storage'
 import {id} from 'ethers'
 import config from '../../../deployment.json'
 import {validate} from '../../../lib/profile.cjs'
@@ -35,11 +35,16 @@ export async function POST(req:Request){
  if(!hit(client(req),IP_LIMIT,60000))return new Response(null,{status:429})
  if(!req.headers.has('content-length')||Number(req.headers.get('content-length'))>3000000)return new Response(null,{status:413})
  const body=await req.text()
- try{validate(JSON.parse(body))}catch(e){return Response.json({error:(e as Error).message},{status:422})}
+ let name='profile.json'
+ try{const profile=JSON.parse(body);validate(profile);name=profile.id+'.json'}catch(e){return Response.json({error:(e as Error).message},{status:422})}
  const digest=id(body)
  const auth=await authorize(req.headers,digest)
  if(!auth.ok)return Response.json({error:auth.error},{status:auth.status})
- if(!localIPFS)return Response.json({digest})
+ if(!localIPFS){
+  if(!pinataReady())return Response.json({digest})
+  try{return Response.json({cid:await pinata(body,name),digest})}
+  catch(e){console.error((e as Error).message);return Response.json({error:'Pinata không nhận hồ sơ. Kiểm tra khóa API và quyền ghi tệp.'},{status:503})}
+ }
  if(config.chain!==31337)return new Response(null,{status:403})
  try{
   const cid=(await kubo(['add','-Q','--cid-version=1','--pin=true'],body)).trim()

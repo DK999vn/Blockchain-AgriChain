@@ -127,7 +127,7 @@ export default function App(){
   <Nav label={wallet.label} connected={wallet.connected} onWallet={()=>showWallet(web,false)} onDisconnect={()=>web.disconnect()}/>
   <main>
    <div id="msg" role="status" className={msg.kind}>{msg.text}</div>
-   {note?'Đang tải hồ sơ…':ready&&(route==='explorer'&&!demo?<Explorer/>:selected?(b?<Detail b={b}/>:<><h1>Không tìm thấy lô</h1><a href="/verify">Tra cứu lại</a></>):verify?<Lookup/>:<Home/>)}
+   {note?<p>Đang tải hồ sơ…</p>:ready&&(route==='explorer'&&!demo?<Explorer/>:selected?(b?<Detail b={b}/>:<><h1>Không tìm thấy lô</h1><a href="/verify">Tra cứu lại</a></>):verify?<Lookup/>:<Home/>)}
   </main>
  </AppContext.Provider></div>
 }

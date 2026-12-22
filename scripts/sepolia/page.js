@@ -1,0 +1,74 @@
+/* global ethers */
+const $=id=>document.getElementById(id),E=window.ethereum
+const labels={admin:'Quản trị',inspector:'Kiểm định',producer:'Nông trại',carrier:'Vận chuyển',retailer:'Cửa hàng'},order=Object.keys(labels)
+let info,accounts=[],done=false
+const say=(id,text,kind='')=>{$(id).textContent=text;$(id).className=kind}
+const reason=e=>e?.code===4001||e?.code==='ACTION_REJECTED'?'Bạn đã từ chối trong MetaMask.':(e?.shortMessage||e?.message||String(e)).slice(0,200)
+const link=(id,text,url,label)=>{$(id).className='ok';$(id).textContent=text+' ';const a=document.createElement('a');a.href=url;a.target='_blank';a.rel='noopener';a.textContent=label;$(id).append(a)}
+const provider=()=>new ethers.BrowserProvider(E)
+const picked=()=>Object.fromEntries([...document.querySelectorAll('select[data-a]')].map(s=>[s.value,s.dataset.a]))
+async function onSepolia(){
+ const hex='0xaa36a7'
+ if(await E.request({method:'eth_chainId'})!==hex)await E.request({method:'wallet_switchEthereumChain',params:[{chainId:hex}]})
+ if(await E.request({method:'eth_chainId'})!==hex)throw Error('MetaMask chưa ở mạng Sepolia.')
+}
+// The active MetaMask account must be the administrator: it pays and becomes the contract's admin.
+async function admin(){
+ await onSepolia()
+ const active=(await E.request({method:'eth_accounts'}))[0],want=picked().admin
+ if(active?.toLowerCase()!==want?.toLowerCase())throw Error('Hãy chuyển MetaMask sang tài khoản quản trị '+want.slice(0,8)+'… rồi bấm lại.')
+ return provider().getSigner(active)
+}
+function check(){
+ const p=picked(),full=order.every(r=>p[r]);$('deploy').disabled=!full||done
+ return full
+}
+$('connect').onclick=async()=>{
+ try{
+  if(!E)throw Error('Chưa thấy MetaMask. Hãy cài tiện ích MetaMask trong trình duyệt này.')
+  await E.request({method:'wallet_requestPermissions',params:[{eth_accounts:{}}]})
+  await onSepolia();accounts=await E.request({method:'eth_accounts'})
+  if(accounts.length<5)throw Error('Mới có '+accounts.length+' tài khoản được kết nối. Bấm lại và chọn đủ 5.')
+  const table=$('roles');while(table.rows.length>1)table.deleteRow(1)
+  for(const [i,a] of accounts.slice(0,5).entries()){
+   const row=table.insertRow(),code=document.createElement('code');code.textContent=a;row.insertCell().append(code)
+   const s=document.createElement('select');s.dataset.a=a;s.setAttribute('aria-label','Vai trò của '+a);for(const r of order){const o=document.createElement('option');o.value=r;o.textContent=labels[r];s.append(o)}
+   s.value=order[i];s.onchange=check;row.insertCell().append(s)
+   row.insertCell().textContent=Number(ethers.formatEther(await provider().getBalance(a))).toFixed(4)
+  }
+  const fee=(await provider().getFeeData()).maxFeePerGas||0n
+  $('cost').textContent='Phí triển khai tối đa khoảng '+Number(ethers.formatEther(fee*4300000n)).toFixed(5)+' ETH theo giá gas hiện tại.'
+  say('s1','Đã kết nối '+accounts.length+' tài khoản trên Sepolia.','ok');check()
+ }catch(e){say('s1',reason(e),'bad')}
+}
+$('deploy').onclick=async()=>{
+ $('deploy').disabled=true
+ try{
+  const signer=await admin(),p=picked()
+  say('s3','Chờ bạn xác nhận trong MetaMask…')
+  const tx=await new ethers.ContractFactory(info.abi,info.bytecode,signer).deploy(p.producer,p.carrier,p.retailer,p.inspector)
+  const hash=tx.deploymentTransaction().hash;say('s3','Đã gửi, chờ ghi khối: '+hash)
+  await tx.waitForDeployment()
+  const r=await fetch('/deployed',{method:'POST',headers:{'Content-Type':'application/json','x-agri-token':info.token},body:JSON.stringify({hash})}),j=await r.json()
+  if(!r.ok)throw Error(j.error)
+  done=true;link('s3','Đã triển khai tại '+j.address,j.explorer,'Xem trên Etherscan');$('fund').disabled=false;say('s5','Đang tạo ứng dụng cho Sepolia, mất khoảng 1 phút…');poll()
+ }catch(e){say('s3',reason(e),'bad');check()}
+}
+$('fund').onclick=async()=>{
+ $('fund').disabled=true
+ try{
+  const signer=await admin(),p=picked(),value=ethers.parseEther($('amount').value.trim().replace(',','.'))
+  if(value<=0n||value>ethers.parseEther('0.05'))throw Error('Chọn số từ 0 đến 0.05 ETH.')
+  for(const r of order.slice(1)){say('s4','Xác nhận chuyển cho '+labels[r]+' trong MetaMask…');await (await signer.sendTransaction({to:p[r],value})).wait()}
+  say('s4','Đã chia ETH cho 4 tài khoản.','ok')
+ }catch(e){say('s4',reason(e),'bad');$('fund').disabled=false}
+}
+async function poll(){
+ for(;;){
+  const s=await (await fetch('/status')).json().catch(()=>({}))
+  if(s.url){link('s5','Ứng dụng đã chạy trên Sepolia.',s.url,'Mở '+s.url);return}
+  if(s.error){say('s5',s.error,'bad');return}
+  await new Promise(r=>setTimeout(r,1500))
+ }
+}
+fetch('/info').then(r=>r.json()).then(j=>{info=j}).catch(()=>say('s1','Mất kết nối với chương trình trên máy. Hãy chạy lại npm run sepolia.','bad'))

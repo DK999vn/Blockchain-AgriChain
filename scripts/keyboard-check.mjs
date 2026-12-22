@@ -25,8 +25,8 @@ try{
  // 1. Tab order through the header: brand, then nav links in visual order
  const seen=[]
  for(let i=0;i<9;i++){await page.keyboard.press('Tab');seen.push(await describe(page))}
- assert.deepEqual(seen.slice(0,7).map(x=>x.href),['/','/','/producer','/inspector','/carrier','/retailer','/verify'],JSON.stringify(seen))
- pass('Tab order: brand, then Tổng quan → Nông trại → Kiểm định → Vận chuyển → Cửa hàng → Tra cứu')
+ assert.deepEqual(seen.slice(0,7).map(x=>x.href),['/','/','/verify','/producer','/inspector','/carrier','/retailer'],JSON.stringify(seen))
+ pass('Tab order: brand, then Tổng quan → Tra cứu → Nông trại → Kiểm định → Vận chuyển → Cửa hàng')
  // 2. every focused element shows a visible focus indicator
  for(const x of seen)assert.ok(x&&x.outline!=='none'&&x.width>=2,'no focus ring on '+JSON.stringify(x))
  pass('focus is visible (outline ≥ 2px) on every one of the first 9 stops')

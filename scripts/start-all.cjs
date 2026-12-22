@@ -63,6 +63,9 @@ async function main(){
  }
  // Compile (cached) and deploy only when no contract bytecode exists at the recorded address
  step([hh,'compile'])
+ // Coming back from Sepolia mode: put the local deployment record back so local data is kept.
+ const localDep=join(run,'deployment-local.json')
+ if(fs.existsSync('deployment.json')&&JSON.parse(fs.readFileSync('deployment.json','utf8')).chain!==31337&&fs.existsSync(localDep)){say('switching deployment.json back to the local chain');fs.copyFileSync(localDep,'deployment.json')}
  let dep=fs.existsSync('deployment.json')?JSON.parse(fs.readFileSync('deployment.json','utf8')):null
  const code=dep?await rpc('eth_getCode',[dep.address,'latest']):'0x'
  let deployed=false

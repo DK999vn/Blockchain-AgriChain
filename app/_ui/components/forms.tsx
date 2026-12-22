@@ -11,4 +11,4 @@ export function Form({action,red,children}:{action:string;red?:boolean;children?
  return <form data-action={action} onSubmit={submit}>{children}<button className={red?'warn':''}>{actionNames[action]}</button></form>
 }
 export const ReasonField=()=><Field name="note" title="Lý do" maxLength={200} pattern=".*\S.*"/>
-export const CodeField=()=><Field name="code" title="Mã bàn giao riêng · ít nhất 6 ký tự" type="password" minLength={6} autoComplete="new-password"/>
+export const CodeField=()=><Field name="code" title="Mã bàn giao riêng (ít nhất 6 ký tự)" type="password" minLength={6} autoComplete="new-password"/>

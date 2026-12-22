@@ -25,7 +25,23 @@ export const tone=(b:Batch)=>isDanger(b)?'red':b.state===1||b.to?'amber':''
 export const readingSource=(note?:string)=>note==='device-signed'?'Cảm biến ký':'Tự khai'
 export const shortAddr=(a:string)=>a.slice(0,6)+'…'+a.slice(-4)
 
-export function statistics(items:Batch[]){
- const defs:[string,number|string][]=[['Tổng lô',0],['Chờ duyệt',1],['Đã duyệt',2],['Đang vận chuyển','carrier'],['Đã giao','retailer'],['Đã bán',5],['Từ chối',3],['Thu hồi',6],['Vi phạm',4]]
- return defs.map(([k,v],i)=>[k,!i?items.length:items.filter(b=>typeof v==='string'?b.state===2&&b.owner===v:b.state===v).length] as [string,number])
+// The road of a lot. A stopped lot (rejected, compromised, recalled) keeps the last stage it reached.
+export const stages=['Chờ kiểm định','Tại nông trại','Đang vận chuyển','Tại cửa hàng','Đã bán']
+export function stageOf(b:Batch){
+ const did=(a:string)=>b.history.some(x=>x.action===a)
+ if(b.state===5||did('sell'))return 4
+ if(b.owner==='retailer')return 3
+ if(b.owner==='carrier')return 2
+ return b.state===2||did('approveQuality')?1:0
+}
+// What the holder of a role has to do next with a lot; empty when it is someone else's turn.
+export function taskOf(b:Batch,role:string,account=''){
+ const mine=(a?:string)=>!account||a?.toLowerCase()===account.toLowerCase()
+ if(role==='inspector')return b.state===1?'Kiểm định hồ sơ':''
+ if(b.state!==2)return ''
+ if(b.to===role)return mine(b.recipient)?'Xác nhận nhận hàng':''
+ if(b.owner!==role||b.to||!mine(b.ownerAddress))return ''
+ if(role==='producer')return 'Bàn giao cho đơn vị vận chuyển'
+ if(!b.measured)return 'Đo điều kiện bảo quản'
+ return role==='carrier'?'Bàn giao cho cửa hàng':'Bán cho khách'
 }

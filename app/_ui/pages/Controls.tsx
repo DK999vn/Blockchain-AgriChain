@@ -17,8 +17,8 @@ export function Controls({b}:{b:Batch}){
  if(b.state===2){
   if(b.match&&b.to===role)out.push(<Form key="c" action="confirmHandover"><CodeField/></Form>)
   if(b.owner===role){
-   if(role!=='producer')out.push(<Form key="m" action="measure"><h3>Điều kiện bảo quản</h3><p>15–25 °C · RH ≤ 65% · Hạt ≤ 12,5%</p>
-    <div className="trio">{['Nhiệt (°C)','RH (%)','Hạt (%)'].map((v,i)=><Field key={v} name={'v'+i} title={v} type="number" step="0.1" min={i?0:-100} max={100} defaultValue={[21,58,11][i]}/>)}</div></Form>)
+   if(role!=='producer')out.push(<Form key="m" action="measure"><h3>Điều kiện bảo quản</h3><p>Ngưỡng cho phép: 15 đến 25 °C, độ ẩm không khí tối đa 65%, độ ẩm hạt tối đa 12,5%. Vượt ngưỡng thì lô bị khóa.</p>
+    <div className="trio">{['Nhiệt độ (°C)','Không khí (%)','Hạt (%)'].map((v,i)=><Field key={v} name={'v'+i} title={v} type="number" step="0.1" min={i?0:-100} max={100} defaultValue={[21,58,11][i]}/>)}</div></Form>)
    if(role!=='producer'&&!demo)out.push(<details key="ms"><summary>Gửi số đo có chữ ký cảm biến</summary><Form action="measureSigned"><label>Dữ liệu JSON từ cảm biến<textarea name="reading" required rows={5} spellCheck={false}/></label></Form></details>)
    if(b.to)out.push(<Form key="x" action="cancelHandover"/>)
    else if(role!=='producer'&&!b.measured)out.push(<p key="n" className="notice amber">Cần đo bảo quản trước khi chuyển hoặc bán.</p>)
@@ -27,5 +27,5 @@ export function Controls({b}:{b:Batch}){
   }
  }
  if(['producer','inspector'].includes(role)&&b.state!==6)out.push(<details key="rc"><summary>Thu hồi khẩn cấp</summary><Form action="recallBatch" red><ReasonField/></Form></details>)
- return out.length?<section><h2>{roleNames[role]}</h2>{out}</section>:null
+ return <section className="actions"><h2>Thao tác của {roleNames[role]}</h2>{out.length?out:<p>Không có việc nào cho {roleNames[role].toLowerCase()} ở bước này.</p>}</section>
 }

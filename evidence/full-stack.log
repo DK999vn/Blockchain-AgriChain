@@ -5,7 +5,7 @@
   AgriChain extra
     deployment
       ✔ sets administrator, immutable constants and initial roles
-      ✔ rejects a zero address or duplicate wallet at deployment (41ms)
+      ✔ rejects a zero address or duplicate wallet at deployment
     register
       ✔ stores hash, CID, proof and emits History
       ✔ only a producer can register (a refused)
@@ -89,7 +89,7 @@
       ✔ removing a device invalidates its future readings; only the admin manages devices
       ✔ keeps the same rules as measure (wrong holder role or ranges)
     guided walk to Sold, then invariants
-      ✔ Sold is terminal except recall; nothing else moves it and immutable data is unchanged (117ms)
+      ✔ Sold is terminal except recall; nothing else moves it and immutable data is unchanged (72ms)
       ✔ a Sold batch can also be recalled by its producer
 
   AgriChain
@@ -100,19 +100,19 @@
     ✔ locks 251,650,125
     ✔ locks 200,651,125
     ✔ locks 200,650,126
-    ✔ separates admin and inspection; supports second carrier and suspension (50ms)
+    ✔ separates admin and inspection; supports second carrier and suspension
     ✔ rejects invalid declarations
     ✔ suspends the group without restoring wallets revoked individually
 
   AgriChain fuzz and properties
-    ✔ register accepts exactly the valid profiles (random boundary inputs) (182ms)
-    ✔ measure locks a batch exactly when a reading leaves the limits (471ms)
+    ✔ register accepts exactly the valid profiles (random boundary inputs) (180ms)
+    ✔ measure locks a batch exactly when a reading leaves the limits (400ms)
       random walk: 720 steps in 8 episodes, states reached: Pending, Approved, Rejected, Recalled
-    ✔ random walk: invariants hold after every step (terminal states, immutability, no outsider access) (3453ms)
+    ✔ random walk: invariants hold after every step (terminal states, immutability, no outsider access) (2657ms)
     ✔ events: addresses are indexed, filterable and still decode by name
 
 
-  86 passing (7s)
+  86 passing (6s)
 
 > /opt/node22/bin/node ./node_modules/hardhat/internal/cli/cli.js run scripts/deploy.js --network localhost
 0x5FbDB2315678afecb367f032d93F642f64180aa3
@@ -120,7 +120,7 @@
    ▲ Next.js 15.5.31
 
    Creating an optimized production build ...
- ✓ Compiled successfully in 6.8s
+ ✓ Compiled successfully in 5.7s
    Linting and checking validity of types ...
    Collecting page data ...
    Generating static pages (0/3) ...
@@ -130,7 +130,7 @@
 
 Route (app)                                 Size  First Load JS
 ┌ ○ /_not-found                            992 B         104 kB
-├ ƒ /[[...path]]                         17.6 kB         120 kB
+├ ƒ /[[...path]]                         20.1 kB         123 kB
 ├ ƒ /api/batches                           130 B         103 kB
 ├ ƒ /api/documents                         130 B         103 kB
 └ ƒ /wallet-config.json                    130 B         103 kB
@@ -189,10 +189,10 @@ PASS wrong network: wallet_addEthereumChain sent for Hardhat Local (31337)
 PASS connect shows address, role, balance, chain Nông trại · 0x7099…79C8 · 9999.9958 ETH · chain 31337
 PASS user rejection (4001) shown as "Bạn đã từ chối giao dịch" 
 PASS rejected transaction left no batch on chain 
-PASS confirmed with receipt (block, gas, hash) Đã xác nhận · Block 58 · Gas 277275 · 0xccc3e6e35bc7aad4c8fc4742990e85cdc9e17c20f3f858acb9da7cef7809aa3c
-PASS receipt re-read from chain independently status=1 block=58 gasUsed=277275
-PASS batch readable via app API with real CID and hash match bafkreia7nong7772qpz2zjdvsdsrcqwop5r6uueq753bne35757emerg3a
-PASS consumer opens /verify/UI-MXYK5X3C with no wallet object 
+PASS confirmed with receipt (block, gas, hash) Đã xác nhận · Block 58 · Gas 277215 · 0x8fe77d98a228f952ba5d64117a96c70df637fe7bef18cdafc5074145d14f6933
+PASS receipt re-read from chain independently status=1 block=58 gasUsed=277215
+PASS batch readable via app API with real CID and hash match bafkreiakhmeexeicvbbpepsbd7nlythfyjevxh3fwfmbwx2tyempintt4i
+PASS consumer opens /verify/UI-MXYSOW9Z with no wallet object 
 PASS wrong role wallet rejected by UI role check 
 PASS accountsChanged triggers reload 
 PASS chainChanged triggers reload 
@@ -203,49 +203,49 @@ PASS Web3 read-only browser 390
 PASS Web3 read-only browser 768
 PASS Web3 read-only browser 1440
 > scripts/ui-lifecycle.mjs
-PASS producer register E2E-MXYK5UKP-A Đã xác nhận · Block 53 · Gas 278109 · 0xc6bd0ac3608f66dad7db
-PASS inspector approveQuality E2E-MXYK5UKP-A block 54 gas 42700
-PASS producer initiateHandover E2E-MXYK5UKP-A block 55 gas 116961
-PASS carrier confirmHandover E2E-MXYK5UKP-A block 56 gas 51175
-PASS carrier measure E2E-MXYK5UKP-A block 57 gas 42638
-PASS carrier initiateHandover E2E-MXYK5UKP-A block 59 gas 117160
-PASS retailer confirmHandover E2E-MXYK5UKP-A block 60 gas 54031
-PASS retailer measure E2E-MXYK5UKP-A block 61 gas 42678
-PASS retailer sell E2E-MXYK5UKP-A block 62 gas 44537
+PASS producer register E2E-MXYSOTTX-A Đã xác nhận · Block 53 · Gas 278037 · 0x1c7d6fb6e243db9d5870
+PASS inspector approveQuality E2E-MXYSOTTX-A block 54 gas 42688
+PASS producer initiateHandover E2E-MXYSOTTX-A block 55 gas 116961
+PASS carrier confirmHandover E2E-MXYSOTTX-A block 56 gas 51175
+PASS carrier measure E2E-MXYSOTTX-A block 57 gas 42638
+PASS carrier initiateHandover E2E-MXYSOTTX-A block 59 gas 117160
+PASS retailer confirmHandover E2E-MXYSOTTX-A block 60 gas 54031
+PASS retailer measure E2E-MXYSOTTX-A block 61 gas 42678
+PASS retailer sell E2E-MXYSOTTX-A block 62 gas 44537
 PASS consumer (no wallet) sees sold passport
 PASS passport shows origin, variety, hash match, IPFS CID, blocks
-PASS inspector recallBatch E2E-MXYK5UKP-A block 63 gas 48587
+PASS inspector recallBatch E2E-MXYSOTTX-A block 63 gas 48587
 PASS consumer sees red RECALLED with reason
-PASS producer register E2E-MXYK5UKP-B Đã xác nhận · Block 64 · Gas 278109 · 0x018c4cc5ef2e4f6ded63
-PASS inspector approveQuality E2E-MXYK5UKP-B block 65 gas 42700
-PASS producer initiateHandover E2E-MXYK5UKP-B block 66 gas 116961
-PASS carrier confirmHandover E2E-MXYK5UKP-B block 67 gas 51175
-PASS carrier measure E2E-MXYK5UKP-B block 68 gas 47328
+PASS producer register E2E-MXYSOTTX-B Đã xác nhận · Block 64 · Gas 278049 · 0x25600c61ee0374364bde
+PASS inspector approveQuality E2E-MXYSOTTX-B block 65 gas 42700
+PASS producer initiateHandover E2E-MXYSOTTX-B block 66 gas 116961
+PASS carrier confirmHandover E2E-MXYSOTTX-B block 67 gas 51175
+PASS carrier measure E2E-MXYSOTTX-B block 68 gas 47328
 PASS 70% RH locks batch as Compromised, consumer sees warning
-PASS ui-lifecycle: 15 on-chain steps, CID bafkreiaeehellh4hgnnrgpwq5pwwsw3vyktyvsd6rnbpy2m5kzvyaubebq
+PASS ui-lifecycle: 15 on-chain steps, CID bafkreiez4mn2lkkja4ws435bj5t7574lon3qhoxtfyg4r7xg2zxck7x4cm
 > scripts/a11y-check.mjs
-PASS desktop / 22 rules passed
+PASS desktop / 26 rules passed
 PASS desktop /producer 23 rules passed
 PASS desktop /inspector 22 rules passed
 PASS desktop /carrier 22 rules passed
 PASS desktop /retailer 22 rules passed
-PASS desktop /admin 22 rules passed
-PASS desktop /verify 20 rules passed
-PASS desktop /explorer 21 rules passed
-PASS desktop /verify/FAIL-MXYK5SPF 20 rules passed
-PASS desktop /producer?id=FAIL-MXYK5SPF 24 rules passed
-PASS desktop /inspector?id=FAIL-MXYK5SPF 20 rules passed
-PASS phone / 23 rules passed
+PASS desktop /admin 24 rules passed
+PASS desktop /verify 21 rules passed
+PASS desktop /explorer 24 rules passed
+PASS desktop /verify/FAIL-MXYSORYB 25 rules passed
+PASS desktop /producer?id=FAIL-MXYSORYB 29 rules passed
+PASS desktop /inspector?id=FAIL-MXYSORYB 25 rules passed
+PASS phone / 27 rules passed
 PASS phone /producer 24 rules passed
 PASS phone /inspector 23 rules passed
 PASS phone /carrier 23 rules passed
 PASS phone /retailer 23 rules passed
-PASS phone /admin 23 rules passed
-PASS phone /verify 21 rules passed
-PASS phone /explorer 22 rules passed
-PASS phone /verify/FAIL-MXYK5SPF 21 rules passed
-PASS phone /producer?id=FAIL-MXYK5SPF 25 rules passed
-PASS phone /inspector?id=FAIL-MXYK5SPF 21 rules passed
+PASS phone /admin 25 rules passed
+PASS phone /verify 22 rules passed
+PASS phone /explorer 25 rules passed
+PASS phone /verify/FAIL-MXYSORYB 26 rules passed
+PASS phone /producer?id=FAIL-MXYSORYB 30 rules passed
+PASS phone /inspector?id=FAIL-MXYSORYB 26 rules passed
 PASS a11y-check: 22 page views, 0 WCAG A/AA violations
 > /opt/node22/bin/node scripts/security-check.mjs
 PASS security headers on pages: CSP, nosniff, frame deny, referrer, no X-Powered-By
@@ -274,7 +274,7 @@ PASS valid signature from a wallet without the Producer role is refused (403)
 PASS a signed upload works once; replaying the same signed request is refused (401)
 PASS altering the expiry of a signed request is refused (401)
 PASS a signature over a different body does not authorise the edited body (403)
-PASS hostile markup accepted by validation as plain text and stored on chain (cid bafkreibziov…)
+PASS hostile markup accepted by validation as plain text and stored on chain (cid bafkreidemib…)
 PASS hostile farm/area/variety/recall text from chain shown as literal text on /verify, /producer, /inspector, home; no script ran, no dialog
 PASS CSP blocks an external script injected into the page (script-src-elem)
 PASS security-check: 29 checks
@@ -296,12 +296,12 @@ PASS ui-admin: 12 checks
 PASS MetaMask 13.x installed and a new test wallet created (recovery phrase never touched) 
 PASS app requested wallet_addEthereumChain; user approved it in MetaMask 
 PASS MetaMask is on Hardhat Local (chainId 31337) 
-PASS Connect Wallet shows role, address, balance, chain from real MetaMask Chưa phân quyền · 0x0411…2c45 · 0.0000 ETH · chain 31337
-PASS fresh MetaMask account funded and granted Producer by admin on chain 0x04113f9defd42cecaddd5ab53360d57214772c45
+PASS Connect Wallet shows role, address, balance, chain from real MetaMask Chưa phân quyền · 0x9db7…d5eb · 0.0000 ETH · chain 31337
+PASS fresh MetaMask account funded and granted Producer by admin on chain 0x9db7bed22f1d7c1cfcd08bed85b1300eedacd5eb
 PASS MetaMask showed the upload signature request and the user signed it 
-PASS transaction confirmed in MetaMask, UI shows block, gas and hash Đã xác nhận · Block 73 · Gas 277275 · 0xe378f5e7c55207557965b2e17db1bbc9b9921bd71afe3ff1d0ec779329736ad4
-PASS receipt re-read from chain: signed by the MetaMask account, status 1 block 73 gasUsed 277275
-PASS batch on chain belongs to the MetaMask account, IPFS CID and hash match bafkreid2h3a3yftjmm44l2cblabcqivt3jmlnuoa4uvd2scno2uengh5ua
+PASS transaction confirmed in MetaMask, UI shows block, gas and hash Đã xác nhận · Block 73 · Gas 277215 · 0x6b5b2490704466cf57dcf61ed59db1bd93abf426a4ae9b38477170edbed9278b
+PASS receipt re-read from chain: signed by the MetaMask account, status 1 block 73 gasUsed 277215
+PASS batch on chain belongs to the MetaMask account, IPFS CID and hash match bafkreif5i4wukrc5xgcc5eqguxwtnxnjnwdnkwpn73v5sxatnz4uloghei
 PASS Reject in MetaMask shown as "Bạn đã từ chối giao dịch" 
 PASS rejected transaction left no batch on chain 
 PASS producer wallet on the Inspector page is refused by the app 

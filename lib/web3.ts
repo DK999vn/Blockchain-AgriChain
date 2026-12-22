@@ -70,6 +70,7 @@ export function createWeb(w:any):Web{
    let args:any[]=[]
    if(d.action==='register'){
     if(await c.get(d.id,at).then((b:any)=>Number(b.state)!==0))throw Error('Mã lô đã tồn tại.')
+    if(!local&&!confirm('Hồ sơ và chứng từ sẽ công khai trên IPFS. Tiếp tục?'))throw Error('Đã hủy.')
     {
      const body=JSON.stringify(d.meta),bodyDigest=digest(d.meta)
      // The server only accepts uploads authorised by a wallet signature over this exact body (single-use challenge).
@@ -81,10 +82,10 @@ export function createWeb(w:any):Web{
      if(!res.ok)throw Error((await res.json().catch(()=>({}))).error||'Không lưu được chứng từ. Kiểm tra dung lượng và máy chủ.')
      const stored=await res.json()
      if(stored.digest!==digest(d.meta))throw Error('Mã băm khi tải lên không khớp.')
-     if(local)args=[stored.digest,stored.cid]
+     if(stored.cid)args=[stored.digest,stored.cid]
+     else if(local)throw Error('Máy chủ không trả về CID.')
     }
-    if(!local){
-     if(!confirm('Hồ sơ và chứng từ sẽ công khai trên IPFS. Tiếp tục?'))throw Error('Đã hủy.')
+    if(!args.length){ // the server has no Pinata key: the user supplies one for this upload only
      const jwt=prompt('Nhập JWT Pinata có quyền pin file (chỉ dùng cho lần tải này)')
      if(!jwt)throw Error('Thiếu JWT')
      const fd=new FormData()

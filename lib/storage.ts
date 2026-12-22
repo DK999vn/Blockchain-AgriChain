@@ -26,10 +26,29 @@ function invoke(args:string[],input:string):Promise<string>{
   child.stdin.end(input)
  })
 }
+// Public IPFS through Pinata. The key stays on the server (PINATA_JWT) and never reaches the browser.
+export const pinataReady=()=>!localIPFS&&!!process.env.PINATA_JWT
+export async function pinata(body:string,name:string):Promise<string>{
+ const form=new FormData()
+ form.append('network','public')
+ form.append('name',name)
+ form.append('file',new Blob([body],{type:'application/json'}),name)
+ const r=await fetch(process.env.PINATA_UPLOAD_URL||'https://uploads.pinata.cloud/v3/files',{method:'POST',headers:{Authorization:'Bearer '+process.env.PINATA_JWT},body:form,signal:AbortSignal.timeout(30000)})
+ if(!r.ok)throw Error('Pinata HTTP '+r.status)
+ const cid=(await r.json()).data?.cid
+ if(!/^[a-zA-Z0-9]{20,100}$/.test(cid||''))throw Error('Pinata CID')
+ return cid
+}
+// The caller compares the profile with the hash on chain, so any public gateway can serve it.
+const gateways=process.env.IPFS_GATEWAY?[process.env.IPFS_GATEWAY]:['https://gateway.pinata.cloud/ipfs/','https://ipfs.io/ipfs/','https://dweb.link/ipfs/']
 export async function readProfile(cid:string){
  if(!/^[a-zA-Z0-9]{20,100}$/.test(cid))throw Error('CID')
  if(localIPFS)return JSON.parse(await kubo(['cat',cid]))
- const r=await fetch((process.env.IPFS_GATEWAY||'https://gateway.pinata.cloud/ipfs/')+cid,{cache:'no-store',signal:AbortSignal.timeout(9000)})
- if(!r.ok)throw Error('IPFS')
- return r.json()
+ for(const base of gateways){
+  try{
+   const r=await fetch(base+cid,{cache:'no-store',signal:AbortSignal.timeout(9000)})
+   if(r.ok)return await r.json()
+  }catch{}
+ }
+ throw Error('IPFS')
 }
