@@ -1,7 +1,11 @@
+
+> qa
+> node scripts/build-demo.mjs && node scripts/upload-auth-check.mjs && node scripts/regression.mjs && node scripts/check.mjs && node scripts/wallet-check.mjs && node scripts/integration.mjs
+
    ▲ Next.js 15.5.31
 
    Creating an optimized production build ...
- ✓ Compiled successfully in 6.3s
+ ✓ Compiled successfully in 5.5s
    Linting and checking validity of types ...
    Collecting page data ...
    Generating static pages (0/4) ...
@@ -96,6 +100,10 @@ Demo API + QR OK
 PASS mock admin organization create, suspend, restore, assign, revoke and unauthorized role
 PASS mock wallet rejection (4001)
 PASS wallet, upload, roles, wrong network, handover and units (mock signer, contract and Kubo)
+(node:7297) ExperimentalWarning: stripTypeScriptTypes is an experimental feature and might change at any time
+(Use `node --trace-warnings ...` to show where the warning was created)
 PASS mock group suspension preserves registered wallets and historical roles
 PASS: API mapping, measurements, recall, tampering, IPFS failure, absent contract and network mismatch (mock RPC/IPFS)
 PASS simulated RPC outage returns HTTP 503
+(node:7304) ExperimentalWarning: stripTypeScriptTypes is an experimental feature and might change at any time
+(Use `node --trace-warnings ...` to show where the warning was created)
