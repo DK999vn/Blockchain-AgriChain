@@ -13,7 +13,7 @@ const rpc=async(method,params=[])=>{
  return r.result
 }
 const state={account:producer,chain:'0x7a69',reject:false,known:true,log:[]}
-const browser=await chromium.launch()
+const browser=await chromium.launch(process.env.AGRI_BROWSER?{channel:process.env.AGRI_BROWSER}:{})
 const out=[]
 const pass=(n,d='')=>{out.push({name:n,detail:d});console.log('PASS',n,d)}
 try{

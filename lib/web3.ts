@@ -1,5 +1,6 @@
 import {BrowserProvider,Contract,id} from 'ethers'
 import config from '../deployment.json'
+import {uploadMessage} from './upload-message'
 const local=process.env.NEXT_PUBLIC_AGRI_STORAGE==='kubo'
 const roles=['inspector','producer','carrier','retailer','admin']
 export type Web={
@@ -62,7 +63,13 @@ export function createWeb(w:any):Web{
    if(d.action==='register'){
     if(await c.get(d.id,at).then((b:any)=>Number(b.state)!==0))throw Error('Mã lô đã tồn tại.')
     {
-     const res=await fetch('/api/documents',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify(d.meta)})
+     const body=JSON.stringify(d.meta),bodyDigest=digest(d.meta)
+     // The server only accepts uploads authorised by a wallet signature over this exact body (single-use challenge).
+     const challenge=await fetch('/api/documents',{cache:'no-store'})
+     if(!challenge.ok)throw Error('Không lấy được thử thách ký từ máy chủ.')
+     const {nonce,expires}=await challenge.json()
+     const signature=await s.signMessage(uploadMessage({chain:config.chain,contract:config.address,digest:bodyDigest,nonce,expires}))
+     const res=await fetch('/api/documents',{method:'POST',headers:{'Content-Type':'application/json','x-agri-nonce':nonce,'x-agri-expires':String(expires),'x-agri-signature':signature},body})
      if(!res.ok)throw Error((await res.json().catch(()=>({}))).error||'Không lưu được chứng từ. Kiểm tra dung lượng và máy chủ.')
      const stored=await res.json()
      if(stored.digest!==digest(d.meta))throw Error('Mã băm khi tải lên không khớp.')

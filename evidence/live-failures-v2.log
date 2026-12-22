@@ -1,0 +1,28 @@
+PASS carrier cannot register reverted WrongRole
+PASS inspector cannot register reverted WrongRole
+PASS zero weight rejected reverted InvalidProfile
+PASS latitude out of range rejected reverted InvalidProfile
+PASS lowercase batch id rejected reverted InvalidId
+PASS duplicate batch id rejected reverted BatchExists
+PASS producer cannot approve quality reverted WrongRole
+PASS inspector approve with wrong hash rejected reverted HashMismatch
+PASS handover blocked before approval reverted WrongState
+PASS cannot approve twice (state order) reverted WrongState
+PASS retailer cannot sell batch it does not own reverted NotOwner
+PASS producer cannot hand over straight to retailer reverted WrongRole
+PASS wrong confirmation code rejected reverted CodeMismatch
+PASS non-recipient cannot confirm reverted NotRecipient
+PASS handover code cannot be reused reverted InvalidCode
+PASS admin cannot approve quality reverted WrongRole
+PASS non-admin cannot assign roles reverted Unauthorized
+PASS tampered/mismatched metadata flagged by API issue=Hồ sơ hoặc khai báo không khớp
+PASS cross-origin upload rejected (403) 
+PASS invalid batch id rejected (400) 
+PASS unknown batch returns empty list 
+PASS invalid metadata rejected (422) 
+PASS /verify/<id> served without wallet 
+PASS unknown QR route renders (client shows not found) 
+PASS IPFS unavailable: upload returns 503 
+PASS IPFS unavailable: batch shown as unverified, no fake data issue=Không đọc được hồ sơ IPFS hợp lệ
+PASS IPFS restored: same CID returned (content addressed) 
+PASS live failure suite: 27 checks

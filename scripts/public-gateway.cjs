@@ -36,10 +36,11 @@ function handleRpc(req,res){
 function handleWeb(req,res){
  const headers={...req.headers}
  // The document upload endpoint only trusts same-origin requests from a local host. Check the PUBLIC origin here, then present it as local.
- if(req.method==='POST'&&req.url.split('?')[0]==='/api/documents'){
+ if(['POST','GET'].includes(req.method)&&req.url.split('?')[0]==='/api/documents'){
   const host=req.headers.host,origin=req.headers.origin
-  if(!host||origin!=='https://'+host&&origin!=='http://'+host)return send(res,403,{error:'forbidden'})
-  headers.host='127.0.0.1:'+WEB;headers.origin='http://127.0.0.1:'+WEB
+  // POST must come from the public origin itself; GET (signing challenge) has no origin header.
+  if(!host||req.method==='POST'&&origin!=='https://'+host&&origin!=='http://'+host)return send(res,403,{error:'forbidden'})
+  headers.host='127.0.0.1:'+WEB;if(req.method==='POST')headers.origin='http://127.0.0.1:'+WEB
  }
  const r=http.request({host:'127.0.0.1',port:WEB,method:req.method,path:req.url,headers},up=>{res.writeHead(up.statusCode||502,up.headers);up.pipe(res)})
  r.on('error',()=>{if(!res.headersSent)res.writeHead(502);res.end('web app not reachable')})

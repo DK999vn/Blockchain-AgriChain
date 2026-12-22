@@ -8,16 +8,27 @@ const read=f=>readFileSync(new URL('../'+f,import.meta.url),'utf8')
 const clean=s=>stripTypeScriptTypes(s.replace(/^import .*$/gm,'').replaceAll('export ',''))
 const id=x=>createHash('keccak-256').update(x).digest('hex')
 const roles=['admin','farm','carrier','shop']
-const config={roles,chain:31337}
+const config={roles,chain:31337,address:'0xAbC0000000000000000000000000000000000001'}
 let account=1,chainId=31337n,uploaded,call
-const POST=vm.runInNewContext(clean(read('app/api/documents/route.ts'))+'\nPOST',{config,id,Response,validate:validation.validate,localIPFS:true,kubo:async(args,input)=>{uploaded=input;return 'bafy'+'a'.repeat(50)}})
-function upload(body,origin='http://127.0.0.1:3000'){
- return POST(new Request('http://127.0.0.1:3000/api/documents',{method:'POST',body,headers:{host:'127.0.0.1:3000',origin,'content-type':'application/json','content-length':String(Buffer.byteLength(body))}}))
+// The real signature checks live in lib/upload-auth.ts and are covered by scripts/upload-auth-check.mjs.
+// Here the route gets a stand-in that only requires the three x-agri-* headers the client must send.
+let challenges=0,signed
+const authorize=async(headers,digest)=>{
+ const ok=headers.get('x-agri-nonce')==='nonce-1'&&headers.get('x-agri-expires')==='2000000000'&&headers.get('x-agri-signature')==='signed:'+digest
+ return ok?{ok:true,wallet:'farm'}:{ok:false,status:401,error:'unsigned'}
+}
+const POST=vm.runInNewContext(clean(read('app/api/documents/route.ts'))+'\nPOST',{config,id,Response,validate:validation.validate,localIPFS:true,authorize,issueChallenge:()=>({nonce:'nonce-1',expires:2000000000}),hit:()=>true,process:{env:{}},kubo:async(args,input)=>{uploaded=input;return 'bafy'+'a'.repeat(50)}})
+let uploaded0
+function upload(body,origin='http://127.0.0.1:3000',extra={}){
+ uploaded0=body
+ return POST(new Request('http://127.0.0.1:3000/api/documents',{method:'POST',body,headers:{...Object.fromEntries(Object.entries(extra).filter(([k])=>k.toLowerCase()!=='content-type')),host:'127.0.0.1:3000',origin,'content-type':'application/json','content-length':String(Buffer.byteLength(body))}}))
 }
 assert.equal((await upload('{}')).status,422)
+const plain=JSON.stringify({id:'DL-X'})
+assert.equal((await upload(plain)).status,422,'validation runs before authorization')
 assert.equal((await upload('{}','https://other.example')).status,403)
 class BrowserProvider{
- async getSigner(){return {address:roles[account]}}
+ async getSigner(){return {address:roles[account],signMessage:async text=>{signed=text;return 'signed:'+text.match(/Digest: (\S+)/)[1]}}}
  async getNetwork(){return {chainId}}
  async getBalance(){return 10n**18n}
  async getBlockNumber(){return 1}
@@ -27,7 +38,7 @@ class Contract{
 }
 const src=read('lib/web3.ts')
 const code=src.slice(src.indexOf('const local='))
-const ctx={window:{ethereum:{}},process:{env:{NEXT_PUBLIC_AGRI_STORAGE:'kubo'}},location:{origin:'http://127.0.0.1:3000',hostname:'127.0.0.1'},BrowserProvider,Contract,config,id,fetch:(_,opt)=>upload(opt.body)}
+const ctx={window:{ethereum:{}},process:{env:{NEXT_PUBLIC_AGRI_STORAGE:'kubo'}},location:{origin:'http://127.0.0.1:3000',hostname:'127.0.0.1'},BrowserProvider,Contract,config,id,uploadMessage:vm.runInNewContext(clean(read('lib/upload-message.ts'))+'\nuploadMessage',{}),fetch:async(url,opt)=>{if(!opt||!opt.method){challenges++;return Response.json({nonce:'nonce-1',expires:2000000000})}const r=await upload(opt.body,undefined,opt.headers);if(!r.ok&&process.env.DBG)console.log(r.status,await r.clone().text());return r}}
 vm.runInNewContext(clean(code),ctx)
 ctx.window.agri=vm.runInContext('createWeb(window)',ctx)
 const wallet=ctx.window.agri
@@ -36,6 +47,9 @@ const meta={id:'DL-NEW',date:'2026-12-01',weight:100,lat:12,lng:108,area:'Buôn 
 const send=(role,action,extra={})=>wallet.send({role,action,id:meta.id,...extra})
 await send('producer','register',{meta})
 assert.equal(uploaded,JSON.stringify(meta))
+assert.equal(challenges,1,'client asks for one challenge per upload')
+assert.match(signed,/^AgriChain document upload\nChain: 31337\nContract: /)
+assert.ok(signed.includes('Digest: '+id(JSON.stringify(meta))),'client signs the digest of the exact body')
 assert.equal(call[2],id(uploaded))
 await assert.rejects(send('inspector','approveQuality'))
 account=0

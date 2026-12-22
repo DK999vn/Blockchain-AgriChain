@@ -12,7 +12,7 @@ const base='http://127.0.0.1:31224'
 let browser
 try{
  await once(server.stdout,'data')
- browser=await chromium.launch()
+ browser=await chromium.launch(process.env.AGRI_BROWSER?{channel:process.env.AGRI_BROWSER}:{})
  mkdirSync('evidence',{recursive:true})
  const errors=[]
  for(const width of [390,768,1440]){

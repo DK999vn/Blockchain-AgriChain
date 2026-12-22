@@ -3,12 +3,21 @@ import {chromium} from 'playwright'
 import assert from 'node:assert/strict'
 import {readFileSync} from 'node:fs'
 import {JsonRpcProvider,Contract} from 'ethers'
+import {createRequire} from 'node:module'
+const {authHeaders}=createRequire(import.meta.url)('./signed-upload.cjs')
 const url='http://127.0.0.1:'+(process.env.AGRI_PORT||3000)
 const cfg=JSON.parse(readFileSync('deployment.json','utf8'))
 const n=[];const pass=m=>{n.push(m);console.log('PASS',m)}
 const pdf='data:application/pdf;base64,'+Buffer.from('%PDF-1.4\n1 0 obj<<>>endobj\ntrailer<<>>\n%%EOF\n').toString('base64')
 const meta=(over={})=>({id:'SEC-'+Date.now().toString(36).toUpperCase()+Math.floor(Math.random()*1e4),area:'Buôn Ma Thuột',variety:'Robusta',farm:'HTX',lat:'12.68',lng:'108.05',weight:'100',date:'2026-01-01',kind:'COA',mime:'application/pdf',doc:pdf,...over})
-const post=(body,headers={})=>fetch(url+'/api/documents',{method:'POST',headers:{host:'127.0.0.1:'+new URL(url).port,origin:url,'content-type':'application/json',...headers},body:typeof body==='string'?body:JSON.stringify(body)})
+const chain=new JsonRpcProvider('http://127.0.0.1:8545',{chainId:31337,name:'hardhat'},{cacheTimeout:-1})
+const signer=await chain.getSigner(cfg.roles[1]),stranger=await chain.getSigner((await chain.send('eth_accounts',[]))[9])
+// Signed by default (the route validates the body first, then the wallet signature).
+const post=async(body,headers={},who=signer)=>{
+ const text=typeof body==='string'?body:JSON.stringify(body)
+ const auth=who?await authHeaders(url,who,text):{}
+ return fetch(url+'/api/documents',{method:'POST',headers:{host:'127.0.0.1:'+new URL(url).port,origin:url,'content-type':'application/json',...auth,...headers},body:text})
+}
 
 // 1. Headers
 const head=await fetch(url+'/')
@@ -46,10 +55,22 @@ for(const p of ['/verify/..%2f..%2fpackage.json','/verify/%3Cscript%3E','/.env',
  assert.ok(!/"name":\s*"agrichain|private key|"abi"|\[fonts\]/i.test(t),p+' leaked content')
 }
 pass('no file disclosure via traversal or direct paths (.env, deployment.json, package.json, .run, scripts)')
-const get=await fetch(url+'/api/documents');assert.ok([404,405].includes(get.status));pass('upload endpoint refuses GET ('+get.status+')')
+const get=await fetch(url+'/api/documents');assert.equal(get.status,200);const ch=await get.json();assert.match(ch.nonce,/^[0-9a-f]{32}\.\d+\.[0-9a-f]{64}$/);assert.equal(get.headers.get('cache-control'),'no-store');pass('GET /api/documents only returns a single-use signing challenge')
+for(const m of ['PUT','DELETE','PATCH'])assert.equal((await fetch(url+'/api/documents',{method:m})).status,405)
+pass('other methods on /api/documents -> 405')
+{const body=JSON.stringify(meta())
+ assert.equal((await post(body,{},null)).status,401);pass('upload without a wallet signature is refused (401)')
+ const forged=await post(body,{'x-agri-signature':'0x'+'ab'.repeat(65)});assert.equal(forged.status,401);pass('forged signature is refused (401)')
+ const other=await post(body,{},stranger);assert.equal(other.status,403);pass('valid signature from a wallet without the Producer role is refused (403)')
+ const auth=await authHeaders(url,signer,body)
+ const sendWith=h=>fetch(url+'/api/documents',{method:'POST',headers:{host:'127.0.0.1:'+new URL(url).port,origin:url,'content-type':'application/json',...h},body})
+ const first=await sendWith(auth);assert.equal(first.status,200);const replay=await sendWith(auth);assert.equal(replay.status,401)
+ pass('a signed upload works once; replaying the same signed request is refused (401)')
+ const swapped=await sendWith({...auth,'x-agri-expires':String(Number(auth['x-agri-expires'])+1)});assert.equal(swapped.status,401);pass('altering the expiry of a signed request is refused (401)')
+ const edited=await fetch(url+'/api/documents',{method:'POST',headers:{host:'127.0.0.1:'+new URL(url).port,origin:url,'content-type':'application/json',...await authHeaders(url,signer,body)},body:body.replace('Robusta','Arabica')});assert.ok(edited.status===403||edited.status===401);pass('a signature over a different body does not authorise the edited body ('+edited.status+')')}
 
 // 3. Hostile text stored ON CHAIN is rendered as text, never executed
-const rpc=new JsonRpcProvider('http://127.0.0.1:8545',{chainId:31337,name:'hardhat'},{cacheTimeout:-1})
+const rpc=chain
 const producer=await rpc.getSigner(cfg.roles[1]),inspector=await rpc.getSigner(cfg.roles[0])
 const c=new Contract(cfg.address,cfg.abi,rpc)
 const payload='<img src=x onerror="window.__xss=1">'

@@ -12,7 +12,7 @@
     "local": "node scripts/local.cjs",
     "smoke": "node scripts/smoke.cjs",
     "browser": "node scripts/browser.mjs",
-    "qa": "node scripts/regression.mjs && node scripts/check.mjs && node scripts/wallet-check.mjs && node scripts/integration.mjs && node scripts/html-check.mjs",
+    "qa": "node scripts/upload-auth-check.mjs && node scripts/regression.mjs && node scripts/check.mjs && node scripts/wallet-check.mjs && node scripts/integration.mjs && node scripts/html-check.mjs",
     "verify": "node scripts/verify.cjs",
     "live": "node scripts/live-failures.cjs && node scripts/ui-e2e.mjs && node scripts/ui-lifecycle.mjs",
     "metamask": "node scripts/metamask-e2e.mjs",

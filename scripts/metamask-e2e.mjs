@@ -97,6 +97,8 @@ try{
  const ok='MM-'+stamp
  await fill(ok)
  await dapp.waitForFunction(()=>/MetaMask/.test(document.querySelector('#msg')?.textContent||''),null,{timeout:30000})
+ await decide(true,'sign the upload challenge (personal_sign)')
+ pass('MetaMask showed the upload signature request and the user signed it')
  await decide(true,'confirm register tx')
  await dapp.waitForFunction(()=>/Đã xác nhận · Block \d+ · Gas \d+ · 0x[0-9a-f]{64}/.test(sessionStorage.getItem('agri-result')||document.body.innerText),null,{timeout:90000})
  let rep;for(let i=0;i<20&&!rep;i++){try{rep=await dapp.evaluate(()=>sessionStorage.getItem('agri-result')||document.body.innerText.match(/Đã xác nhận[^\n]*/)?.[0])}catch{await dapp.waitForTimeout(300)}}
@@ -112,7 +114,7 @@ try{
  const rej='MM-REJ-'+stamp
  await fill(rej)
  await dapp.waitForFunction(()=>/MetaMask/.test(document.querySelector('#msg')?.textContent||''),null,{timeout:30000})
- await decide(false,'reject register tx')
+ await decide(false,'reject the upload signature (first MetaMask request)')
  await dapp.waitForFunction(()=>/từ chối giao dịch/.test(document.querySelector('#msg')?.textContent||''),null,{timeout:30000})
  pass('Reject in MetaMask shown as "Bạn đã từ chối giao dịch"')
  assert.deepEqual(await (await fetch(origin+'/api/batches?id='+rej)).json(),[]);pass('rejected transaction left no batch on chain')

@@ -1,0 +1,13 @@
+PASS wrong network: wallet_addEthereumChain sent for Hardhat Local (31337) 
+PASS connect shows address, role, balance, chain Nông trại · 0x7099…79C8 · 9999.9955 ETH · chain 31337
+PASS user rejection (4001) shown as "Bạn đã từ chối giao dịch" 
+PASS rejected transaction left no batch on chain 
+PASS confirmed with receipt (block, gas, hash) Đã xác nhận · Block 59 · Gas 277155 · 0xb4aafc50c73cbb3d0e3b8fdd2e876685a33b26d61f3a87e4fc4d46ebc5a24c81
+PASS receipt re-read from chain independently status=1 block=59 gasUsed=277155
+PASS batch readable via app API with real CID and hash match bafkreib74mjbyvwowkj6bygkbcekqkigsbeq622cpre5zlbk7g72e7d6nu
+PASS consumer opens /verify/UI-MXYHGQQQ with no wallet object 
+PASS wrong role wallet rejected by UI role check 
+PASS accountsChanged triggers reload 
+PASS chainChanged triggers reload 
+PASS disconnect revokes dapp permission (wallet_revokePermissions) 
+PASS ui-e2e: 12 checks

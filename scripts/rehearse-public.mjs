@@ -9,6 +9,8 @@ import {resolve,join} from 'node:path'
 import assert from 'node:assert/strict'
 import {JsonRpcProvider,Wallet,Contract,id} from 'ethers'
 import {chromium} from 'playwright'
+import {createRequire} from 'node:module'
+const {signedPost}=createRequire(import.meta.url)('./signed-upload.cjs')
 const src=resolve('.'),dir=resolve('..','public-rehearsal')
 const RPC='http://127.0.0.1:8546',WEB='http://127.0.0.1:3400',GW=3401
 const children=[],pass=m=>console.log('PASS',m)
@@ -71,7 +73,7 @@ try{
  const row=Array.isArray(api)?api[0]:api.rows?.[0]
  assert.ok(row,'batch missing in API');assert.equal(row.match,true,'profile hash must match via gateway: '+row.issue);assert.equal(row.cid,cid);assert.equal(row.meta.farm,'HTX Public')
  pass('public-mode API reads the batch from chain + gateway: hash match, CID '+row.cid.slice(0,14)+'…')
- const up=await fetch(WEB+'/api/documents',{method:'POST',headers:{host:'127.0.0.1:3400',origin:WEB,'content-type':'application/json'},body})
+ const up=await signedPost(WEB,new Wallet('0x59c6995e998f97a5a0044966f0945389dc9e86dae88c7a8412f4603b6b78690d'),body,{origin:WEB,config:cfg})
  assert.equal(up.status,200);const upj=await up.json();assert.equal(upj.digest,id(body));assert.equal(upj.cid,undefined)
  pass('public-mode /api/documents validates and returns only the digest (no local Kubo pin; the browser pins to Pinata)')
  // 6. browser: labels, QR origin, Sepolia-specific UI

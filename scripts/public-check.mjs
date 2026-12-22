@@ -5,6 +5,8 @@ import {readFileSync} from 'node:fs'
 import assert from 'node:assert/strict'
 import {JsonRpcProvider,Wallet,Contract,id} from 'ethers'
 import {chromium} from 'playwright'
+import {createRequire} from 'node:module'
+const {signedPost}=createRequire(import.meta.url)('./signed-upload.cjs')
 const url=readFileSync('.run/public-url.txt','utf8').trim(),cfg=JSON.parse(readFileSync('deployment.json','utf8'))
 const pass=m=>console.log('PASS',m)
 const rpc=async(method,params=[])=>(await (await fetch(url+'/rpc',{method:'POST',headers:{'content-type':'application/json'},body:JSON.stringify({jsonrpc:'2.0',id:1,method,params})})).json())
@@ -16,9 +18,9 @@ pass('hardhat_*, evm_*, eth_sendTransaction and eth_accounts are refused through
 const id1='PUBW3-'+Date.now().toString(36).toUpperCase()
 const meta={id:id1,area:'Buôn Ma Thuột',variety:'Robusta',farm:'HTX Public Demo',lat:'12.68',lng:'108.05',weight:'100',date:'2026-01-01',kind:'COA',mime:'application/pdf',doc:'data:application/pdf;base64,'+Buffer.from('%PDF-1.4\n1 0 obj<<>>endobj\ntrailer<<>>\n%%EOF\n').toString('base64')}
 const body=JSON.stringify(meta)
-const up=await fetch(url+'/api/documents',{method:'POST',headers:{origin:url,'content-type':'application/json'},body});assert.equal(up.status,200,'upload via public origin');const upj=await up.json()
+const up=await signedPost(url,new Wallet('0x59c6995e998f97a5a0044966f0945389dc9e86dae88c7a8412f4603b6b78690d'),body);assert.equal(up.status,200,'upload via public origin');const upj=await up.json()
 assert.equal(upj.digest,id(body));assert.ok(upj.cid);pass('document uploaded through the public address, Keccak256 and real CID returned ('+upj.cid.slice(0,14)+'…)')
-const bad=await fetch(url+'/api/documents',{method:'POST',headers:{origin:'https://evil.example','content-type':'application/json'},body});assert.equal(bad.status,403);pass('upload from a foreign origin is refused (403)')
+const bad=await signedPost(url,new Wallet('0x59c6995e998f97a5a0044966f0945389dc9e86dae88c7a8412f4603b6b78690d'),body,{origin:'https://evil.example'});assert.equal(bad.status,403);pass('upload from a foreign origin is refused (403)')
 const p=new JsonRpcProvider(url+'/rpc',{chainId:31337,name:'hardhat'},{cacheTimeout:-1,staticNetwork:true})
 const prod=new Wallet('0x59c6995e998f97a5a0044966f0945389dc9e86dae88c7a8412f4603b6b78690d',p)
 const c=new Contract(cfg.address,cfg.abi,prod)

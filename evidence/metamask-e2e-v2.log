@@ -1,0 +1,14 @@
+PASS MetaMask 13.x installed and a new test wallet created (recovery phrase never touched) 
+PASS app requested wallet_addEthereumChain; user approved it in MetaMask 
+PASS MetaMask is on Hardhat Local (chainId 31337) 
+PASS Connect Wallet shows role, address, balance, chain from real MetaMask Chưa phân quyền · 0x7960…948e · 0.0000 ETH · chain 31337
+PASS fresh MetaMask account funded and granted Producer by admin on chain 0x7960edcb88ae6a9f9be8490aafdb8a59c1c6948e
+PASS MetaMask showed the upload signature request and the user signed it 
+PASS transaction confirmed in MetaMask, UI shows block, gas and hash Đã xác nhận · Block 77 · Gas 277275 · 0xdb1f98de89c5662f836536125b3d235548843c0295f5e2e45980227ebc8107aa
+PASS receipt re-read from chain: signed by the MetaMask account, status 1 block 77 gasUsed 277275
+PASS batch on chain belongs to the MetaMask account, IPFS CID and hash match bafkreiht2rsgdooo52dcxw5g2cnbyvmayiwvycsn2ljs4hyjq6clbrcbcu
+PASS Reject in MetaMask shown as "Bạn đã từ chối giao dịch" 
+PASS rejected transaction left no batch on chain 
+PASS producer wallet on the Inspector page is refused by the app 
+PASS Disconnect revokes the site permission in MetaMask (eth_accounts is empty) 
+PASS metamask-e2e: 13 checks

@@ -1,16 +1,16 @@
 {
-  "when": "2026-12-21T21:47:50.892Z",
+  "when": "2026-12-22T09:09:53.674Z",
   "contract": "0x5FbDB2315678afecb367f032d93F642f64180aa3",
   "results": [
     {
       "name": "carrier cannot register",
       "ok": true,
-      "detail": "reverted InvalidTransition"
+      "detail": "reverted WrongRole"
     },
     {
       "name": "inspector cannot register",
       "ok": true,
-      "detail": "reverted InvalidTransition"
+      "detail": "reverted WrongRole"
     },
     {
       "name": "zero weight rejected",
@@ -25,52 +25,52 @@
     {
       "name": "lowercase batch id rejected",
       "ok": true,
-      "detail": "reverted InvalidTransition"
+      "detail": "reverted InvalidId"
     },
     {
       "name": "duplicate batch id rejected",
       "ok": true,
-      "detail": "reverted InvalidTransition"
+      "detail": "reverted BatchExists"
     },
     {
       "name": "producer cannot approve quality",
       "ok": true,
-      "detail": "reverted InvalidTransition"
+      "detail": "reverted WrongRole"
     },
     {
       "name": "inspector approve with wrong hash rejected",
       "ok": true,
-      "detail": "reverted InvalidTransition"
+      "detail": "reverted HashMismatch"
     },
     {
       "name": "handover blocked before approval",
       "ok": true,
-      "detail": "reverted InvalidTransition"
+      "detail": "reverted WrongState"
     },
     {
       "name": "cannot approve twice (state order)",
       "ok": true,
-      "detail": "reverted InvalidTransition"
+      "detail": "reverted WrongState"
     },
     {
       "name": "retailer cannot sell batch it does not own",
       "ok": true,
-      "detail": "reverted InvalidTransition"
+      "detail": "reverted NotOwner"
     },
     {
       "name": "producer cannot hand over straight to retailer",
       "ok": true,
-      "detail": "reverted Unauthorized"
+      "detail": "reverted WrongRole"
     },
     {
       "name": "wrong confirmation code rejected",
       "ok": true,
-      "detail": "reverted InvalidTransition"
+      "detail": "reverted CodeMismatch"
     },
     {
       "name": "non-recipient cannot confirm",
       "ok": true,
-      "detail": "reverted InvalidTransition"
+      "detail": "reverted NotRecipient"
     },
     {
       "name": "handover code cannot be reused",
@@ -80,7 +80,7 @@
     {
       "name": "admin cannot approve quality",
       "ok": true,
-      "detail": "reverted InvalidTransition"
+      "detail": "reverted WrongRole"
     },
     {
       "name": "non-admin cannot assign roles",

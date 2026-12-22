@@ -6,7 +6,7 @@ import assert from 'node:assert/strict'
 const {stamp,chain,address,receipts}=JSON.parse(readFileSync('evidence/receipts.json','utf8'))
 assert.equal(chain,31337)
 const origin='http://127.0.0.1:'+(process.env.AGRI_PORT||3000)
-const browser=await chromium.launch()
+const browser=await chromium.launch(process.env.AGRI_BROWSER?{channel:process.env.AGRI_BROWSER}:{})
 try{
  for(const width of [390,768,1440]){
   const page=await browser.newPage({viewport:{width,height:880}})

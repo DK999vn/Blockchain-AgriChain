@@ -16,6 +16,8 @@ class Contract{
  filters={History:()=>({})}
  async queryFilter(){return [{eventName:'Organization',args:{time:1,org:'farm',enabled:false,actor:'root'}},...['admin','farm','shop'].map((wallet,i)=>({eventName:'Permission',args:{time:1,wallet,assigned:[1,2,4][i],actor:'root',org:wallet}})),...logs]}
  async get(){return batch}
+ async batchCount(){return 1n}
+ async list(from,count){return ['DL-01'].slice(from,from+count)}
  async role(a){return {farm:2,shop:4,admin:1}[a]}
 }
 let offline=false
@@ -23,6 +25,7 @@ class JsonRpcProvider{
  async getNetwork(){if(offline)throw Error('RPC offline');return {chainId}}
  async getCode(){return code}
  async getBlockNumber(){return 100}
+ async getBlock(n){return {hash:'0xblock'+n}}
  destroy(){}
 }
 const storage=stripTypeScriptTypes(readFileSync(new URL('../lib/storage.ts',import.meta.url),'utf8').replace(/^import .*$/gm,'').replaceAll('export ',''))

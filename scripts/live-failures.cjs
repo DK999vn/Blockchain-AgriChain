@@ -2,12 +2,14 @@
 const assert=require('node:assert/strict')
 const fs=require('node:fs')
 const {Contract,JsonRpcProvider,id}=require('ethers')
+const {signedPost}=require('./signed-upload.cjs')
 const cfg=require('../deployment.json')
 const url='http://127.0.0.1:'+(process.env.AGRI_PORT||3000)
 const rpc=new JsonRpcProvider('http://127.0.0.1:8545',{chainId:31337,name:'hardhat'},{cacheTimeout:-1})
 const results=[]
 const ok=(name,detail='')=>{results.push({name,ok:true,detail});console.log('PASS',name,detail)}
-const post=(body,origin=url)=>fetch(url+'/api/documents',{method:'POST',headers:{Origin:origin,'Content-Type':'application/json'},body})
+let uploader
+const post=async(body,origin=url)=>signedPost(url,uploader||(uploader=await rpc.getSigner(cfg.roles[1])),body,{origin})
 async function revert(name,p){
  try{await p;assert.fail('did not revert')}catch(e){
   if(e.code==='ERR_ASSERTION')throw Error(name+': expected revert but succeeded')

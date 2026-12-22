@@ -1,5 +1,6 @@
 const assert=require('node:assert/strict')
 const {Contract,JsonRpcProvider,id}=require('ethers')
+const {signedPost}=require('./signed-upload.cjs')
 const cfg=require('../deployment.json')
 const url='http://127.0.0.1:'+(process.env.AGRI_PORT||3000)
 const rpc=new JsonRpcProvider('http://127.0.0.1:8545',{chainId:31337,name:'hardhat'},{cacheTimeout:-1})
@@ -34,7 +35,7 @@ async function main(){
   const key='DL-'+stamp+'-'+suffix
   const m={id:key,area:'Cư M’gar',variety:'Robusta (mẫu)',weight:'100',date:'2026-01-01',lat:'12.68',lng:'108.05',farm:'Farm 01',kind:'COA',mime:'application/pdf',doc,sample:true}
   const body=JSON.stringify(m)
-  const upload=await fetch(url+'/api/documents',{method:'POST',headers:{Origin:url,'Content-Type':'application/json'},body})
+  const upload=await signedPost(url,await rpc.getSigner(cfg.roles[1]),body)
   assert.equal(upload.status,200,'Kubo upload '+upload.status)
   const {cid,digest}=await upload.json()
   assert.equal(digest,id(body))

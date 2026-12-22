@@ -1,0 +1,20 @@
+PASS producer register E2E-MXYHGVVD-A Đã xác nhận · Block 60 · Gas 278049 · 0x0e317ce2f9cc7a850a6d
+PASS inspector approveQuality E2E-MXYHGVVD-A block 61 gas 42700
+PASS producer initiateHandover E2E-MXYHGVVD-A block 62 gas 116961
+PASS carrier confirmHandover E2E-MXYHGVVD-A block 63 gas 51175
+PASS carrier measure E2E-MXYHGVVD-A block 64 gas 42638
+PASS carrier initiateHandover E2E-MXYHGVVD-A block 65 gas 117160
+PASS retailer confirmHandover E2E-MXYHGVVD-A block 66 gas 54031
+PASS retailer measure E2E-MXYHGVVD-A block 67 gas 42678
+PASS retailer sell E2E-MXYHGVVD-A block 68 gas 44537
+PASS consumer (no wallet) sees sold passport
+PASS passport shows origin, variety, hash match, IPFS CID, blocks
+PASS inspector recallBatch E2E-MXYHGVVD-A block 69 gas 48587
+PASS consumer sees red RECALLED with reason
+PASS producer register E2E-MXYHGVVD-B Đã xác nhận · Block 70 · Gas 278049 · 0xa4cc8d98a52fd78aa916
+PASS inspector approveQuality E2E-MXYHGVVD-B block 71 gas 42700
+PASS producer initiateHandover E2E-MXYHGVVD-B block 72 gas 116961
+PASS carrier confirmHandover E2E-MXYHGVVD-B block 73 gas 51175
+PASS carrier measure E2E-MXYHGVVD-B block 74 gas 47328
+PASS 70% RH locks batch as Compromised, consumer sees warning
+PASS ui-lifecycle: 15 on-chain steps, CID bafkreifyzxyctwextz7ittpyheyct55aa365nfngjef6642657iurxetuu

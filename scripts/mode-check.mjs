@@ -7,7 +7,7 @@ import assert from 'node:assert/strict'
 const web3=`http://127.0.0.1:${process.env.AGRI_PORT||3000}`,demoPort=3200,demo=`http://127.0.0.1:${demoPort}`
 const out=[],pass=(n,d='')=>{out.push({name:n,detail:d});console.log('PASS',n,d)}
 const proc=spawn(process.execPath,['demo.cjs'],{env:{...process.env,PORT:String(demoPort)},stdio:'ignore',windowsHide:true})
-const browser=await chromium.launch()
+const browser=await chromium.launch(process.env.AGRI_BROWSER?{channel:process.env.AGRI_BROWSER}:{})
 try{
  for(let i=0;i<30;i++){try{if((await fetch(demo+'/api/batches')).ok)break}catch{};await new Promise(r=>setTimeout(r,300))}
  const rows=await (await fetch(demo+'/api/batches')).json()

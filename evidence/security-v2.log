@@ -1,0 +1,30 @@
+PASS security headers on pages: CSP, nosniff, frame deny, referrer, no X-Powered-By
+PASS API responses carry nosniff
+PASS rejected with 4xx: invalid JSON (422)
+PASS rejected with 4xx: array body (422)
+PASS rejected with 4xx: null body (422)
+PASS rejected with 4xx: wrong content-type (403)
+PASS rejected with 4xx: MIME spoof: html declared as pdf (422)
+PASS rejected with 4xx: declared mime html (422)
+PASS rejected with 4xx: id with path traversal (422)
+PASS rejected with 4xx: id with lowercase and spaces (422)
+PASS rejected with 4xx: prototype pollution keys (422)
+PASS rejected with 4xx: oversized body (413)
+PASS rejected with 4xx: lat out of range (422)
+PASS rejected with 4xx: negative weight (422)
+PASS rejected with 4xx: future harvest date (422)
+PASS rejected with 4xx: base64 with embedded comma and junk (422)
+PASS API id parameter validated: traversal, markup, long and SQL-like ids -> 400
+PASS no file disclosure via traversal or direct paths (.env, deployment.json, package.json, .run, scripts)
+PASS GET /api/documents only returns a single-use signing challenge
+PASS other methods on /api/documents -> 405
+PASS upload without a wallet signature is refused (401)
+PASS forged signature is refused (401)
+PASS valid signature from a wallet without the Producer role is refused (403)
+PASS a signed upload works once; replaying the same signed request is refused (401)
+PASS altering the expiry of a signed request is refused (401)
+PASS a signature over a different body does not authorise the edited body (403)
+PASS hostile markup accepted by validation as plain text and stored on chain (cid bafkreiacp7k…)
+PASS hostile farm/area/variety/recall text from chain shown as literal text on /verify, /producer, /inspector, home; no script ran, no dialog
+PASS CSP blocks an external script injected into the page (script-src-elem)
+PASS security-check: 29 checks
