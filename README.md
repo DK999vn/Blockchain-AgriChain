@@ -35,6 +35,8 @@ Mở http://127.0.0.1:3000. Nhật ký dịch vụ nằm trong `.run/*.log`. Đ�
 
 `start-all` ghi lại từng khối vào `.run/chain-journal.jsonl` rồi phát lại ở lần khởi động sau, nên lô không mất khi tắt máy. Muốn bắt đầu chain trống, chạy `npm run start-all -- --reset`.
 
+Kiểm tra chứng từ của một lô mà không cần qua web: `npm run proof -- <mã lô>` đọc CID và mã băm trên hợp đồng, tải nội dung từ IPFS rồi tính lại cả hai.
+
 ## Kết nối MetaMask
 
 1. Chạy hệ thống rồi bấm **Kết nối ví**. Ứng dụng tự đề nghị thêm mạng (RPC `http://127.0.0.1:8545`, Chain ID `31337`, ký hiệu `ETH`).

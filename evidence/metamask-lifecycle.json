@@ -1,0 +1,409 @@
+{
+ "when": "2026-12-22T15:09:53.619Z",
+ "metamask": "13.61.1.0",
+ "contract": "0x5FbDB2315678afecb367f032d93F642f64180aa3",
+ "wallets": {
+  "admin": "0xfce310f12eb71408e25c2e3ae6d4fcd8dd69fefb",
+  "producer": "0x20a2095b55300dc87475547a99555bd7bdf9084b",
+  "inspector": "0x675e9ad6918388bd4251713677939e8bc27589f5",
+  "carrier": "0x51b0da3f995ff0781a641df0677ffdb9c2752bcb",
+  "retailer": "0x4dd840f694089b238699496c9c88b918c20a67f0"
+ },
+ "batch": {
+  "id": "DAKLAK-2601",
+  "state": 6,
+  "owner": "retailer",
+  "holder": "Retail 01",
+  "ownerAddress": "0x4dd840f694089B238699496c9C88B918c20a67F0",
+  "producer": "0x20A2095b55300DC87475547a99555bd7BdF9084b",
+  "measured": true,
+  "to": null,
+  "recipient": "0x0000000000000000000000000000000000000000",
+  "digest": "0x0f38a264d530932098687d4aef15b6da9d1163a1acbab906a218c5ce59946e9b",
+  "cid": "bafkreiec3sbizwefoo6spizr3gtfirwsbc7k2hznrgdrd56uwnv2kkrmbe",
+  "meta": {
+   "id": "DAKLAK-2601",
+   "variety": "Robusta Fine",
+   "weight": "150",
+   "date": "2026-11-20",
+   "farm": "Farm 01",
+   "area": "Cư M’gar",
+   "lat": "12.86",
+   "lng": "108.08",
+   "kind": "VietGAP",
+   "mime": "application/pdf"
+  },
+  "match": true,
+  "issue": "",
+  "history": [
+   {
+    "actor": "0x675e9aD6918388bd4251713677939e8Bc27589F5",
+    "tx": "0xfbc9400ce62adbc60b7eb1dec6886177a65df7b387e443ae3b9ce3746a96ccc6",
+    "block": 34,
+    "time": 1797952148000,
+    "role": "inspector",
+    "org": "Lab",
+    "action": "recallBatch",
+    "note": "Phát hiện dư lượng vượt mức khi kiểm tra lại mẫu lưu",
+    "values": null
+   },
+   {
+    "actor": "0x4dd840f694089B238699496c9C88B918c20a67F0",
+    "tx": "0xf82fd4701a1f2e3955aa5ce86b82533bab25923599b993ca4488e01f8d5f09eb",
+    "block": 21,
+    "time": 1797952026000,
+    "role": "retailer",
+    "org": "Retail 01",
+    "action": "sell",
+    "note": "",
+    "values": null
+   },
+   {
+    "actor": "0x4dd840f694089B238699496c9C88B918c20a67F0",
+    "tx": "0xb741deef3751640ab8a9981eae6294b40ebb42bc7d167bcac86f499c571280ee",
+    "block": 20,
+    "time": 1797952015000,
+    "role": "retailer",
+    "org": "Retail 01",
+    "action": "measure",
+    "note": "",
+    "values": [
+     22,
+     60,
+     11.2
+    ]
+   },
+   {
+    "actor": "0x4dd840f694089B238699496c9C88B918c20a67F0",
+    "tx": "0x218a2630d19438991712db064770b616503b6e18e22ac0eba29c97233d84e1d6",
+    "block": 19,
+    "time": 1797952006000,
+    "role": "retailer",
+    "org": "Retail 01",
+    "action": "confirmHandover",
+    "note": "",
+    "values": null
+   },
+   {
+    "actor": "0x51b0dA3F995ff0781a641dF0677FFdB9C2752BcB",
+    "tx": "0xb12314467e43e8872ebbb85e2ab8d4284aa043fbe8d03dfe50f3ed6242ff337d",
+    "block": 18,
+    "time": 1797952000000,
+    "role": "carrier",
+    "org": "Transport 01",
+    "action": "initiateHandover",
+    "note": "0x4dd840f694089B238699496c9C88B918c20a67F0",
+    "values": null
+   },
+   {
+    "actor": "0x51b0dA3F995ff0781a641dF0677FFdB9C2752BcB",
+    "tx": "0xa18be119049362c1afedaf7ab5aad33b3d9df9d65c04450726eac119b4401317",
+    "block": 17,
+    "time": 1797951992000,
+    "role": "carrier",
+    "org": "Transport 01",
+    "action": "measure",
+    "note": "",
+    "values": [
+     21,
+     58,
+     11
+    ]
+   },
+   {
+    "actor": "0x51b0dA3F995ff0781a641dF0677FFdB9C2752BcB",
+    "tx": "0xbabf0830976b47dee2c3c11c45fec3a9ad25a9766cea16dcc5020b53ffd5c27c",
+    "block": 16,
+    "time": 1797951983000,
+    "role": "carrier",
+    "org": "Transport 01",
+    "action": "confirmHandover",
+    "note": "",
+    "values": null
+   },
+   {
+    "actor": "0x20A2095b55300DC87475547a99555bd7BdF9084b",
+    "tx": "0x9a78f77d16b2fa1a00f1078b624a96f5855a39f7241d8bf928fc03b1f06d3500",
+    "block": 15,
+    "time": 1797951969000,
+    "role": "producer",
+    "org": "Farm 01",
+    "action": "initiateHandover",
+    "note": "0x51b0dA3F995ff0781a641dF0677FFdB9C2752BcB",
+    "values": null
+   },
+   {
+    "actor": "0x675e9aD6918388bd4251713677939e8Bc27589F5",
+    "tx": "0x9a3a58f1333186dc33070f154220793c57510ed5b9d8eb5e2ed213d137bcd048",
+    "block": 14,
+    "time": 1797951958000,
+    "role": "inspector",
+    "org": "Lab",
+    "action": "approveQuality",
+    "note": "",
+    "values": null
+   },
+   {
+    "actor": "0x20A2095b55300DC87475547a99555bd7BdF9084b",
+    "tx": "0x323194bc89903cd9cda88b184288f2c2c69ef578ae612075af96a10743fa2403",
+    "block": 13,
+    "time": 1797951945000,
+    "role": "producer",
+    "org": "Farm 01",
+    "action": "register",
+    "note": "bafkreiec3sbizwefoo6spizr3gtfirwsbc7k2hznrgdrd56uwnv2kkrmbe",
+    "values": null
+   }
+  ]
+ },
+ "steps": [
+  {
+   "who": "admin",
+   "action": "acceptAdmin",
+   "block": 8,
+   "gas": 105822,
+   "hash": "0x308603ab4cf61617a2c507301ec846cf8a8d5a0e1bb86d955deb4949dd0f81b2",
+   "from": "0xFcE310f12EB71408e25c2e3AE6D4fCd8dd69FefB"
+  },
+  {
+   "who": "admin",
+   "action": "assign",
+   "id": null,
+   "block": 9,
+   "gas": 98680,
+   "hash": "0x97093b2f48dafc5f075d669e15251b9d7697819bbc562f966535cbd1520a537a",
+   "from": "0xFcE310f12EB71408e25c2e3AE6D4fCd8dd69FefB"
+  },
+  {
+   "who": "admin",
+   "action": "assign",
+   "id": null,
+   "block": 10,
+   "gas": 98632,
+   "hash": "0x2cb07f098eaadaee26558a5eb9a5221ec5a1e266f60df68763c43e2458502a3b",
+   "from": "0xFcE310f12EB71408e25c2e3AE6D4fCd8dd69FefB"
+  },
+  {
+   "who": "admin",
+   "action": "assign",
+   "id": null,
+   "block": 11,
+   "gas": 98740,
+   "hash": "0xb788eadb6cf7c55b236376e3cce3dde1ee3109ce8cc91c2fd77909a325faa7e3",
+   "from": "0xFcE310f12EB71408e25c2e3AE6D4fCd8dd69FefB"
+  },
+  {
+   "who": "admin",
+   "action": "assign",
+   "id": null,
+   "block": 12,
+   "gas": 98704,
+   "hash": "0xa2cd184e53da9918ff8c54ea14905016fa0ea9111e7a4460b313389f85c4b3be",
+   "from": "0xFcE310f12EB71408e25c2e3AE6D4fCd8dd69FefB"
+  },
+  {
+   "who": "producer",
+   "action": "register",
+   "id": null,
+   "block": 13,
+   "gas": 294507,
+   "hash": "0x323194bc89903cd9cda88b184288f2c2c69ef578ae612075af96a10743fa2403",
+   "from": "0x20A2095b55300DC87475547a99555bd7BdF9084b"
+  },
+  {
+   "who": "inspector",
+   "action": "approveQuality",
+   "id": "DAKLAK-2601",
+   "block": 14,
+   "gas": 42664,
+   "hash": "0x9a3a58f1333186dc33070f154220793c57510ed5b9d8eb5e2ed213d137bcd048",
+   "from": "0x675e9aD6918388bd4251713677939e8Bc27589F5"
+  },
+  {
+   "who": "producer",
+   "action": "initiateHandover",
+   "id": "DAKLAK-2601",
+   "block": 15,
+   "gas": 116937,
+   "hash": "0x9a78f77d16b2fa1a00f1078b624a96f5855a39f7241d8bf928fc03b1f06d3500",
+   "from": "0x20A2095b55300DC87475547a99555bd7BdF9084b"
+  },
+  {
+   "who": "carrier",
+   "action": "confirmHandover",
+   "id": "DAKLAK-2601",
+   "refused": "Mã bàn giao không khớp. (CodeMismatch)"
+  },
+  {
+   "who": "carrier",
+   "action": "confirmHandover",
+   "id": "DAKLAK-2601",
+   "block": 16,
+   "gas": 51055,
+   "hash": "0xbabf0830976b47dee2c3c11c45fec3a9ad25a9766cea16dcc5020b53ffd5c27c",
+   "from": "0x51b0dA3F995ff0781a641dF0677FFdB9C2752BcB"
+  },
+  {
+   "who": "carrier",
+   "action": "measure",
+   "id": "DAKLAK-2601",
+   "block": 17,
+   "gas": 42602,
+   "hash": "0xa18be119049362c1afedaf7ab5aad33b3d9df9d65c04450726eac119b4401317",
+   "from": "0x51b0dA3F995ff0781a641dF0677FFdB9C2752BcB"
+  },
+  {
+   "who": "carrier",
+   "action": "initiateHandover",
+   "id": "DAKLAK-2601",
+   "block": 18,
+   "gas": 117124,
+   "hash": "0xb12314467e43e8872ebbb85e2ab8d4284aa043fbe8d03dfe50f3ed6242ff337d",
+   "from": "0x51b0dA3F995ff0781a641dF0677FFdB9C2752BcB"
+  },
+  {
+   "who": "retailer",
+   "action": "confirmHandover",
+   "id": "DAKLAK-2601",
+   "block": 19,
+   "gas": 53911,
+   "hash": "0x218a2630d19438991712db064770b616503b6e18e22ac0eba29c97233d84e1d6",
+   "from": "0x4dd840f694089B238699496c9C88B918c20a67F0"
+  },
+  {
+   "who": "retailer",
+   "action": "measure",
+   "id": "DAKLAK-2601",
+   "block": 20,
+   "gas": 42642,
+   "hash": "0xb741deef3751640ab8a9981eae6294b40ebb42bc7d167bcac86f499c571280ee",
+   "from": "0x4dd840f694089B238699496c9C88B918c20a67F0"
+  },
+  {
+   "who": "retailer",
+   "action": "sell",
+   "id": "DAKLAK-2601",
+   "block": 21,
+   "gas": 44501,
+   "hash": "0xf82fd4701a1f2e3955aa5ce86b82533bab25923599b993ca4488e01f8d5f09eb",
+   "from": "0x4dd840f694089B238699496c9C88B918c20a67F0"
+  },
+  {
+   "who": "producer",
+   "action": "register",
+   "id": null,
+   "block": 22,
+   "gas": 277407,
+   "hash": "0xab8241e3245c5d6e713bf4b2f585bf6baab6edb9dee3d4ab7ff409513c6650a8",
+   "from": "0x20A2095b55300DC87475547a99555bd7BdF9084b"
+  },
+  {
+   "who": "inspector",
+   "action": "approveQuality",
+   "id": "DAKLAK-2602",
+   "block": 23,
+   "gas": 42664,
+   "hash": "0x2e2e7851bf45c5f465a960da5e4fd95d84733016ebbceca70f77a9416fff7815",
+   "from": "0x675e9aD6918388bd4251713677939e8Bc27589F5"
+  },
+  {
+   "who": "producer",
+   "action": "initiateHandover",
+   "id": "DAKLAK-2602",
+   "block": 24,
+   "gas": 116925,
+   "hash": "0x20c789d73e47b0e3d9f0f37818958e7d4e019fb44ae3d1562da49da5f9ce4e74",
+   "from": "0x20A2095b55300DC87475547a99555bd7BdF9084b"
+  },
+  {
+   "who": "carrier",
+   "action": "confirmHandover",
+   "id": "DAKLAK-2602",
+   "block": 25,
+   "gas": 51055,
+   "hash": "0xf28f458ee92d75808ddfe52e253b4d36aafbeb4dc7d99ffdc75196ffdf1a4205",
+   "from": "0x51b0dA3F995ff0781a641dF0677FFdB9C2752BcB"
+  },
+  {
+   "who": "carrier",
+   "action": "measure",
+   "id": "DAKLAK-2602",
+   "block": 26,
+   "gas": 47292,
+   "hash": "0x6b5c8a5d8e3c3d11933fde74608ced185d2e7a95a381ef2fc1256b1f76f9fd46",
+   "from": "0x51b0dA3F995ff0781a641dF0677FFdB9C2752BcB"
+  },
+  {
+   "who": "producer",
+   "action": "register",
+   "id": null,
+   "block": 27,
+   "gas": 277407,
+   "hash": "0xa6fdc22c67ef383d30120138618a9eeab6ffe6de6c2e5f7997e3298ee9894046",
+   "from": "0x20A2095b55300DC87475547a99555bd7BdF9084b"
+  },
+  {
+   "who": "inspector",
+   "action": "approveQuality",
+   "id": "DAKLAK-2603",
+   "block": 28,
+   "gas": 42664,
+   "hash": "0xa54da81bb6813c8f8b780e8dc69151d6dd9f14508c143d09ea68c0ec5eaa4d0a",
+   "from": "0x675e9aD6918388bd4251713677939e8Bc27589F5"
+  },
+  {
+   "who": "producer",
+   "action": "initiateHandover",
+   "id": "DAKLAK-2603",
+   "block": 29,
+   "gas": 116937,
+   "hash": "0xe684469a0fcad6840fde8fca1d335748ff0089f028c1788931a9afb8974a98ab",
+   "from": "0x20A2095b55300DC87475547a99555bd7BdF9084b"
+  },
+  {
+   "who": "carrier",
+   "action": "confirmHandover",
+   "id": "DAKLAK-2603",
+   "block": 30,
+   "gas": 51055,
+   "hash": "0x72bd2a8e4399b87daf4c77a7b5d85cf62bd0328d4c4b0e624b9d4085016c0493",
+   "from": "0x51b0dA3F995ff0781a641dF0677FFdB9C2752BcB"
+  },
+  {
+   "who": "admin",
+   "action": "enableDevice",
+   "id": null,
+   "block": 31,
+   "gas": 48835,
+   "hash": "0x8f3cfd63fa6b30be2c490ff18b4abffb427cd7b014b3928a8ff3ba68712d2d17",
+   "from": "0xFcE310f12EB71408e25c2e3AE6D4fCd8dd69FefB"
+  },
+  {
+   "who": "carrier",
+   "action": "measureSigned",
+   "id": "DAKLAK-2603",
+   "block": 32,
+   "gas": 76178,
+   "hash": "0x4e9415f25cb620d0b9a386a1fed9ebc59628f2aa5a48ef10d23129602d9fe430",
+   "from": "0x51b0dA3F995ff0781a641dF0677FFdB9C2752BcB"
+  },
+  {
+   "who": "producer",
+   "action": "register",
+   "id": null,
+   "block": 33,
+   "gas": 277407,
+   "hash": "0x0ef97b7e993697bdc90ad832ac2b98438e9df09aa9673a6a0d7949f8064aacbf",
+   "from": "0x20A2095b55300DC87475547a99555bd7BdF9084b"
+  },
+  {
+   "who": "inspector",
+   "action": "recallBatch",
+   "id": "DAKLAK-2601",
+   "block": 34,
+   "gas": 49987,
+   "hash": "0xfbc9400ce62adbc60b7eb1dec6886177a65df7b387e443ae3b9ce3746a96ccc6",
+   "from": "0x675e9aD6918388bd4251713677939e8Bc27589F5"
+  }
+ ]
+}

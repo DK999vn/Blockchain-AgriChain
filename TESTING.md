@@ -52,7 +52,7 @@ Gas đo bằng `npm run gas`:
 - **Giao diện** (`ui-e2e.mjs`, `ui-lifecycle.mjs`, `ui-admin.mjs`): trình duyệt thật và Hardhat thật, nhưng ví là một shim EIP-1193. Mỗi giao dịch được đọc lại receipt từ chuỗi.
 - **MetaMask** (`metamask-e2e.mjs`): tiện ích MetaMask thật trong hồ sơ trình duyệt tạm, ví mới với mật khẩu ngẫu nhiên. Bài thử thêm mạng, kết nối, ký tải lên, Confirm, Reject, sai vai trò và ngắt kết nối. Không đọc cụm khôi phục.
 - **Bảo mật** (`security-check.mjs`): tiêu đề HTTP, đầu vào xấu, giả chữ ký và phát lại chữ ký, văn bản độc hại lưu trên chuỗi.
-- **Vòng đời với 5 ví MetaMask thật** (`metamask-lifecycle.mjs`): năm hồ sơ trình duyệt, mỗi vai trò một ví. Chạy riêng trên chain trống: `npm run start-all -- --reset`, rồi `npm run e2e:metamask-lifecycle`.
+- **Vòng đời với 5 ví MetaMask thật** (`metamask-lifecycle.mjs`): năm hồ sơ trình duyệt, mỗi vai trò một ví. Chạy riêng trên chain trống: `npm run start-all -- --reset`, rồi `npm run e2e:metamask-lifecycle`. Kết quả lần chạy gần nhất ở `evidence/metamask-lifecycle.json`.
 - **Sepolia** (`rehearse-sepolia.mjs`): đi hết trang triển khai và đăng ký một lô qua Pinata, với chain, ví và Pinata giả lập.
 - **Sepolia bằng lệnh** (`rehearse-public.mjs`): chạy đúng các lệnh triển khai trên một chain cục bộ báo Chain ID 11155111. Đây là diễn tập, không phải Sepolia thật.
 

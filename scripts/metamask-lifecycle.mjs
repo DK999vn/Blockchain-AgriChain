@@ -21,7 +21,8 @@ assert.equal((await chain.administrator()).toLowerCase(),cfg.roles[4].toLowerCas
 const options=process.env.AGRI_CHROMIUM||process.env.AGRI_BROWSER?platform.browserOptions():{channel:'chromium',headless:true}
 const names=['admin','producer','inspector','carrier','retailer'],W={},steps=[],profiles=[]
 const T=(p,id)=>p.getByTestId(id)
-const shot=(p,n,full=false)=>p.screenshot({path:join(out,n+'.png'),fullPage:full})
+// web pages animate when they open: wait until the pictures are at rest
+const shot=async(p,n,full=false)=>{if(p.url().startsWith('http'))await p.waitForTimeout(3000);return p.screenshot({path:join(out,n+'.png'),fullPage:full})}
 
 async function open(name){
  const dir=mkdtempSync(join(tmpdir(),'agri-mm-'+name+'-'));profiles.push(dir)
@@ -122,16 +123,16 @@ try{
  await desk.goto(origin+'/verify/'+A);await desk.waitForSelector('#qr svg');await desk.waitForTimeout(800);await shot(desk,'10-passport',true);await desk.locator('#qr').screenshot({path:join(out,'10-qr.png')})
  // Two more lots: a storage breach and a signed sensor reading.
  await act('producer','register',null,lot(B,'Krông Pắc','Robusta Honey',420,12.71,108.31));await act('inspector','approveQuality',B);await give('producer','carrier',B,'BMT-5T1P-02')
- await act('carrier','measure',B,{v0:24,v1:70,v2:11.5},{after:'11-breach'});await see(B,'11-phone-breach','Vi phạm|CẢNH BÁO')
+ await act('carrier','measure',B,{v0:24,v1:70,v2:11.5},{after:'11-breach'});await see(B,'11-phone-breach','Vi phạm|Cảnh báo')
  await act('producer','register',null,lot(C,'Buôn Hồ','Robusta Natural',300,12.92,108.27));await act('inspector','approveQuality',C);await give('producer','carrier',C,'BMT-8R6W-03')
  const sensor=Wallet.createRandom();await act('admin','enableDevice',null,{wallet:sensor.address},{after:'12-admin'})
  await act('carrier','measureSigned',C,{reading:JSON.stringify(await device.signReading(sensor,cfg,{id:C,temp:21.5,rh:60,bean:11.2}))},{before:'12-signed-form',after:'12-signed'})
  await act('producer','register',null,lot(D,'Ea Kar','Robusta Washed',250,12.81,108.45))
  await desk.goto(origin+'/');await desk.waitForSelector('#list');await desk.waitForTimeout(1500);await shot(desk,'13-dashboard',true)
- await act('inspector','recallBatch',A,{note:'Phát hiện dư lượng vượt mức khi kiểm tra lại mẫu lưu'},{confirm:'14-recall-mm',after:'14-recalled'});await see(A,'14-phone-recalled','THU HỒI')
+ await act('inspector','recallBatch',A,{note:'Phát hiện dư lượng vượt mức khi kiểm tra lại mẫu lưu'},{confirm:'14-recall-mm',after:'14-recalled'});await see(A,'14-phone-recalled','Đã thu hồi')
  await desk.goto(origin+'/explorer');await desk.waitForTimeout(2000);await desk.evaluate(()=>{const d=document.querySelector('details');if(d)d.open=true});await shot(desk,'15-explorer',true)
  // MetaMask's own activity list for two of the wallets
- for(const n of ['producer','inspector','retailer','carrier']){const m=W[n].mm;await m.setViewportSize({width:420,height:760});await m.goto(`chrome-extension://${W[n].ext}/home.html`);await m.waitForTimeout(2500);await shot(m,'mm-7-home-'+n);const tab=m.getByText('Activity',{exact:true}).first();if(await tab.count()){await tab.click().catch(()=>{});await m.waitForTimeout(3000);await shot(m,'mm-7-activity-'+n)}}
+ for(const n of ['producer','inspector','retailer','carrier']){const m=W[n].mm;await m.setViewportSize({width:420,height:760});await m.goto(`chrome-extension://${W[n].ext}/home.html`);await m.waitForTimeout(2500);await shot(m,'mm-7-home-'+n);const tab=m.getByText('Activity',{exact:true}).first();if(await tab.count()){await tab.click().catch(()=>{});await m.waitForTimeout(3000);await shot(m,'mm-7-activity-'+n);await m.getByText('Contract interaction').first().click().catch(()=>{});await m.waitForTimeout(2000);await shot(m,'mm-8-detail-'+n)}}
  const [batch]=await (await fetch(origin+'/api/batches?id='+A)).json()
  writeFileSync(join(out,'lifecycle.json'),JSON.stringify({when:new Date().toISOString(),metamask:JSON.parse(readFileSync(join(ext,'manifest.json'),'utf8')).version,contract:cfg.address,wallets:Object.fromEntries(names.map(n=>[n,W[n].address])),batch,steps},(k,v)=>k==='doc'?undefined:v,1))
  await viewer.close();console.log('PASS metamask-lifecycle: '+steps.filter(s=>s.hash).length+' transactions signed in five MetaMask wallets')

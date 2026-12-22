@@ -25,6 +25,7 @@
     "public-check": "node scripts/public-check.mjs",
     "persistence": "node scripts/persistence-check.cjs",
     "gas": "hardhat run scripts/gas.cjs",
+    "proof": "node scripts/ipfs-proof.mjs",
     "build:demo": "node scripts/build-demo.mjs",
     "typecheck": "tsc --noEmit",
     "lint": "eslint app lib --max-warnings 0",
