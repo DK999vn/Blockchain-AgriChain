@@ -1,0 +1,34 @@
+{
+ "deploy": [
+  4221428,
+  26
+ ],
+ "register": [
+  294507,
+  11
+ ],
+ "approveQuality": [
+  42664,
+  0
+ ],
+ "initiateHandover": [
+  116925,
+  3
+ ],
+ "confirmHandover": [
+  51019,
+  0
+ ],
+ "measure": [
+  42602,
+  0
+ ],
+ "sell": [
+  44501,
+  0
+ ],
+ "recallBatch": [
+  49987,
+  0
+ ]
+}

@@ -1,0 +1,104 @@
+{
+ "network": "Sepolia",
+ "chainId": 11155111,
+ "date": "2026-12-23",
+ "contract": "0x47Fcb6E109E42c08DC8112aD4f24B57b7515F951",
+ "deploy": {
+  "tx": "0x02caab82625d86790d7af1a3e61c0c84014c49a5dc8693faec5d7666b41a715e",
+  "block": 12392938,
+  "gas": 28246858,
+  "feeEth": "0.002824686816886888",
+  "from": "0x7dB6279bbf6A19B7F6459b5649347381c298E99a"
+ },
+ "batch": {
+  "id": "DAKLAK-2601",
+  "cid": "bafkreiego3lrrrhgtpbumnuvla4o2axdfxtdxbhrwifqqf4gxjl73bdqw4",
+  "keccak256": "0x6b16ce40becc29d9684c0aa74644071b7fed22faa0ec8eb278475c5c45eef3a9",
+  "sha256": "0x8676d718c4e69bc34636955838ed02e32de63b84f1b20b081786ba57fd8470b7",
+  "bytes": 1210,
+  "state": "Recalled"
+ },
+ "note": "Role transactions were sent through MetaMask's DelegationManager 0xdb9B1e94B5b69Df7e401DDbedE43491141047dB3 (Added protection), so Etherscan lists the calls to AgriChain as internal transactions and their gas includes this detour.",
+ "transactions": [
+  {
+   "role": "producer",
+   "action": "register",
+   "from": "0x0a11ba53Ce1a69C9Ab4417232ec90FE1A57d9A14",
+   "tx": "0xa6e6755945caf81c762962596a8df41fab3bf13a642212c03c33ba1bc196e9a7",
+   "block": 12393066,
+   "gas": 1435881
+  },
+  {
+   "role": "inspector",
+   "action": "approveQuality",
+   "from": "0xE6fEB318AB830bfe3E6F2676f169B81541BfAB17",
+   "tx": "0xb1ed0295cc4af15981d6fa8a593fc9a5af9af1231073b553dd9bbefd8e0122f1",
+   "block": 12393099,
+   "gas": 266290
+  },
+  {
+   "role": "producer",
+   "action": "initiateHandover",
+   "from": "0x0a11ba53Ce1a69C9Ab4417232ec90FE1A57d9A14",
+   "tx": "0xf08c4afaac6bba9d6de4a6f6dde7a42ca18ff7d311b2d8c9d399c84d52455d18",
+   "block": 12393132,
+   "gas": 554335
+  },
+  {
+   "role": "carrier",
+   "action": "confirmHandover",
+   "from": "0x7E708fA5ad0d030e64128008Bdac542e4970555E",
+   "tx": "0xa4a23a9da0ed3f954c591921d81f9f33ec8475cfde176e1a4e2687ea7d857c1b",
+   "block": 12393230,
+   "gas": 275488
+  },
+  {
+   "role": "carrier",
+   "action": "measure",
+   "from": "0x7E708fA5ad0d030e64128008Bdac542e4970555E",
+   "tx": "0x6c3d739d93c9c21bb8c985f8efcaa324f905353f53684c297261221aab9ef478",
+   "block": 12393239,
+   "gas": 223249
+  },
+  {
+   "role": "carrier",
+   "action": "initiateHandover",
+   "from": "0x7E708fA5ad0d030e64128008Bdac542e4970555E",
+   "tx": "0xafa9082df1083e0b3152068335f1527aca3df9f46183dc5244cb7d687a622751",
+   "block": 12393257,
+   "gas": 554522
+  },
+  {
+   "role": "retailer",
+   "action": "confirmHandover",
+   "from": "0x7CCFE21dE2Ef9444F4f121e34deACFE7C3B265Da",
+   "tx": "0xd9ff0e2e992d4ad97cc1ac7186a3e242f52024b4139e6bc412f1691c4f3c3b97",
+   "block": 12393283,
+   "gas": 285544
+  },
+  {
+   "role": "retailer",
+   "action": "measure",
+   "from": "0x7CCFE21dE2Ef9444F4f121e34deACFE7C3B265Da",
+   "tx": "0x40dc3c822bb503ccebb78dd9a0a338ea3b0051b7cf628637093c2a4724d1802c",
+   "block": 12393294,
+   "gas": 223289
+  },
+  {
+   "role": "retailer",
+   "action": "sell",
+   "from": "0x7CCFE21dE2Ef9444F4f121e34deACFE7C3B265Da",
+   "tx": "0xd6288bc5406851b3a2e2f43079550031912c4d5cb4215008150c4367aab57f23",
+   "block": 12393321,
+   "gas": 225103
+  },
+  {
+   "role": "inspector",
+   "action": "recallBatch",
+   "from": "0xE6fEB318AB830bfe3E6F2676f169B81541BfAB17",
+   "tx": "0xafe6864ecc15022632fd2875c3a255eeb74dfbdd343697c173e2f7ea4686eee3",
+   "block": 12393443,
+   "gas": 230595
+  }
+ ]
+}

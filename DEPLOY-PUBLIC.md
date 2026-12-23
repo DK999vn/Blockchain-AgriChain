@@ -1,7 +1,7 @@
 # Đưa AgriChain lên mạng công khai (Sepolia + Pinata + tên miền)
 
 Chỉ dùng **mạng thử nghiệm Sepolia** và **ví thử nghiệm tạo riêng cho việc này**. Không dùng ví chứa tiền thật, không dùng mainnet.
-Quy trình mới được diễn tập bằng chain giả lập, chưa chạy trên Sepolia thật.
+Các bước 1 đến 3 đã chạy trên Sepolia thật ngày 23/12/2026 ([kết quả](evidence/sepolia-run.json)). Bước 4 chưa chạy thật.
 
 ## 1. Chuẩn bị (khoảng 15 phút, bạn tự làm)
 
@@ -46,7 +46,7 @@ Lệnh build là `npm run build`, lệnh chạy là `npm start`. Bản triển k
 
 ## 5. Các điểm chưa được kiểm chứng (cần thử và sửa nếu lỗi)
 
-- Đường Pinata (máy chủ tải hồ sơ lên, đọc lại qua cổng IPFS công khai) mới được kiểm thử bằng mô phỏng, chưa chạy với tài khoản thật. Cổng IPFS công khai có thể chậm hoặc giới hạn tốc độ.
+- Đường Pinata đã chạy thật với một lô. Cổng IPFS công khai có thể chậm hoặc giới hạn tốc độ khi có nhiều lô.
 - Chưa đo độ trễ và giới hạn tốc độ của RPC công khai khi đọc lịch sử sự kiện (mỗi lần quét 4.000 khối).
 - Giới hạn tốc độ tải tài liệu (60 yêu cầu mỗi phút theo IP, 20 theo ví) đặt trong bộ nhớ của một tiến trình, nên không đúng khi chạy nhiều bản sao.
 - Nền tảng serverless có thể không cho phép chạy lệnh Kubo; vì vậy chế độ `pinata` là bắt buộc trên bản công khai.

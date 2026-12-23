@@ -18,4 +18,4 @@
 
 **Dự phòng:** nếu ví hoặc mạng trục trặc, chạy Demo Mode (`npm run build:demo`, `npm run demo`) và nói rõ đó là mô phỏng. Dữ liệu mẫu gồm DL-2601 đã bán, 2602 đã giao, 2603 vi phạm bảo quản, 2604 đang chuyển, 2605 chờ duyệt, 2606 bị từ chối, 2607 đã duyệt, 2608 đã thu hồi.
 
-**Nói đúng phạm vi:** đây là chain Hardhat cục bộ, chưa phải Sepolia.
+**Nói đúng phạm vi:** kịch bản này chạy trên chain Hardhat cục bộ. Bản chạy trên Sepolia ở [sepolia-run.json](evidence/sepolia-run.json).

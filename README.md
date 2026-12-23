@@ -8,14 +8,18 @@ Mỗi lô cà phê có một "hộ chiếu" trên blockchain. Hồ sơ lô và c
 | [DEMO.md](DEMO.md) | Kịch bản trình diễn khoảng 8 phút |
 | [TESTING.md](TESTING.md) | Kết quả kiểm thử lần gần nhất và cách chạy lại |
 | [THREAT-MODEL.md](THREAT-MODEL.md) | Mối đe dọa, giả định và giới hạn |
-| [DEPLOY-PUBLIC.md](DEPLOY-PUBLIC.md) | Quy trình đưa lên Sepolia và Pinata (chưa chạy thật) |
+| [DEPLOY-PUBLIC.md](DEPLOY-PUBLIC.md) | Quy trình đưa lên Sepolia và Pinata |
 | [REVIEW-REQUEST.md](REVIEW-REQUEST.md) | Phạm vi nhờ người ngoài rà soát |
 
 ## Công nghệ
 
-Solidity 0.8.24 và Hardhat (Chain ID 31337, có cấu hình Sepolia), Next.js 15, React 19, TypeScript, Tailwind CSS, Three.js, ethers v6, MetaMask, IPFS (Kubo 0.43.2) và mã QR.
+Solidity 0.8.24 và Hardhat (Chain ID 31337), mạng thử Sepolia, Next.js 15, React 19, TypeScript, Tailwind CSS, Three.js, ethers v6, MetaMask, IPFS (Kubo 0.43.2, Pinata) và mã QR.
 
-Dự án chỉ dùng tài khoản thử nghiệm trên mạng cục bộ. Không nhập khóa của ví thật.
+Dự án chỉ dùng tài khoản thử nghiệm. Không nhập khóa của ví thật.
+
+## Bản chạy trên Sepolia
+
+Hợp đồng: [0x47Fcb6E109E42c08DC8112aD4f24B57b7515F951](https://sepolia.etherscan.io/address/0x47Fcb6E109E42c08DC8112aD4f24B57b7515F951). Lô `DAKLAK-2601` đã đi đủ vòng đời từ đăng ký đến thu hồi ngày 23/12/2026, hồ sơ nằm trên Pinata. Mã giao dịch, khối và gas ở [sepolia-run.json](evidence/sepolia-run.json). MetaMask gửi các giao dịch qua hợp đồng trung gian của nó, nên trên Etherscan hãy xem tab **Internal Transactions** (bật Advanced mode) hoặc **Events**.
 
 ## Chạy nhanh
 
@@ -115,9 +119,9 @@ Số liệu lần chạy gần nhất ở [TESTING.md](TESTING.md).
 
 ## Giới hạn
 
-- Chưa triển khai lên Sepolia hay mạng chính. Hardhat do một máy điều khiển nên không có tính phi tập trung.
-- Kubo chạy offline: CID là thật nhưng máy khác không tải được. Đường Pinata mới kiểm tra bằng mô phỏng.
+- Mới chạy trên mạng thử Sepolia, chưa lên mạng chính. Mã nguồn chưa được xác minh trên Etherscan. Trang web chạy trên một máy, chưa có máy chủ công khai.
+- Kubo chạy offline: CID là thật nhưng máy khác không tải được. Hồ sơ trên Pinata tải được từ mọi nơi nhưng chỉ có một bản ghim.
 - Hợp đồng xác nhận hồ sơ không bị sửa, không xác nhận chứng chỉ do đúng tổ chức cấp.
 - Số đo tự khai phụ thuộc người nhập. Số đo có chữ ký phụ thuộc việc giữ khóa trong cảm biến, và hiện mới có cảm biến mô phỏng.
 - QR có thể bị sao chép sang sản phẩm khác.
-- Chưa có kiểm toán độc lập và chưa quét QR bằng điện thoại thật.
+- Chưa có kiểm toán độc lập.

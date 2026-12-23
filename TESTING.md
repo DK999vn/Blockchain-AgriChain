@@ -71,4 +71,6 @@ Lần chạy 22/12/2026 (0.11.x) có hai kết quả mức thấp về `block.ti
 
 ## Chưa kiểm tra
 
-Sepolia và Pinata thật, quét QR bằng điện thoại, trình đọc màn hình, Echidna hoặc Foundry, kiểm toán độc lập.
+Vi phạm bảo quản và số đo có chữ ký trên Sepolia, máy chủ công khai, trình đọc màn hình, Echidna hoặc Foundry, kiểm toán độc lập.
+
+Đã chạy tay ngày 23/12/2026, không nằm trong bộ kiểm thử tự động: vòng đời đầy đủ của một lô trên Sepolia với Pinata ([kết quả](evidence/sepolia-run.json)) và quét QR bằng một điện thoại thật.
