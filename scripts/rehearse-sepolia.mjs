@@ -10,6 +10,7 @@ import assert from 'node:assert/strict'
 import {JsonRpcProvider,Contract,formatEther} from 'ethers'
 import {chromium} from 'playwright'
 import platform from './platform.cjs'
+import sepolia from './sepolia.cjs'
 const src=resolve('.'),dir=resolve('..','sepolia-rehearsal'),RPC='http://127.0.0.1:8547',PAGE='http://localhost:3710',WEB='http://localhost:3510',GW=3511
 const JWT='rehearsal.not-a.key',children=[],results=[],shots=process.env.AGRI_SHOTS
 const pass=m=>{results.push(m);console.log('PASS',m)}
@@ -42,6 +43,9 @@ try{
  children.push(tool);let log='';tool.stdout.on('data',d=>log+=d);tool.stderr.on('data',d=>log+=d)
  await until(async()=>(await fetch(PAGE)).ok,'deployment page').catch(e=>{throw Error(e.message+'\n'+log.slice(-800))})
  pass('npm run sepolia starts the deployment page on localhost')
+ const nic=ip=>[{family:'IPv4',internal:false,address:ip}]
+ assert.equal(sepolia.lan({'vEthernet (WSL)':nic('192.168.48.1'),Ethernet:nic('192.168.1.5'),'Wi-Fi':nic('10.0.0.8')}),'10.0.0.8');assert.equal(sepolia.lan({'vEthernet (WSL)':nic('192.168.48.1')}),undefined)
+ pass('phone mode uses the Wi-Fi address, never a virtual adapter')
  const forged=await fetch(PAGE+'/deployed',{method:'POST',body:JSON.stringify({hash:'0x'+'0'.repeat(64)})});assert.equal(forged.status,404)
  pass('the page endpoint refuses a request without its one-time token')
  const accounts=(await rpc.send('eth_accounts',[])).slice(0,5)

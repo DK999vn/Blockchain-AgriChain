@@ -36,7 +36,12 @@ function verifyInput(){ // the file Etherscan asks for under "Solidity (Standard
  const {buildInfo}=JSON.parse(fs.readFileSync('artifacts/contracts/AgriChain.sol/AgriChain.dbg.json','utf8'))
  fs.writeFileSync(join(run,'etherscan-input.json'),JSON.stringify(JSON.parse(fs.readFileSync(resolve('artifacts/contracts/AgriChain.sol',buildInfo),'utf8')).input))
 }
-const lan=()=>Object.values(os.networkInterfaces()).flat().find(a=>a.family==='IPv4'&&!a.internal&&/^(192\.168|10\.|172\.(1[6-9]|2\d|3[01]))/.test(a.address))?.address
+// Virtual adapters (WSL, Hyper-V, VirtualBox, VPN...) also have private addresses that a phone cannot reach: skip them, prefer Wi-Fi.
+function lan(nets=os.networkInterfaces()){
+ const found=Object.entries(nets).filter(([n])=>!/vethernet|wsl|hyper-v|virtual|vmware|vmnet|vbox|docker|^br-|tailscale|zerotier|vpn|loopback|^(tun|tap)/i.test(n))
+  .flatMap(([n,l])=>l.filter(a=>a.family==='IPv4'&&!a.internal&&/^(192\.168|10\.|172\.(1[6-9]|2\d|3[01]))/.test(a.address)).map(a=>({n,ip:a.address})))
+ return (found.find(x=>/wi-?fi|wlan|wlp|wireless/i.test(x.n))||found[0])?.ip
+}
 async function startApp(dep,jwt){
  const pids=fs.existsSync(pidFile)?JSON.parse(fs.readFileSync(pidFile,'utf8')):{}
  if(pids.next){if(ours(pids.next)){say('Dừng bản web đang chạy trên máy.');stopTree(pids.next)}delete pids.next}
@@ -78,7 +83,8 @@ function deployPage(){
   send(404,{error:'not found'})
  }).on('error',e=>{console.error('[SEPOLIA] LỖI: '+e.message);process.exit(1)}).listen(PAGE,'127.0.0.1',()=>{const url='http://localhost:'+PAGE;say('Mở '+url+' trong trình duyệt có MetaMask.');openBrowser(url)})
 }
-;(async()=>{
+module.exports={lan}
+if(require.main===module)(async()=>{
  const c=spawnSync(process.execPath,[require.resolve('hardhat/internal/cli/cli.js'),'compile'],{stdio:'inherit',windowsHide:true});if(c.status!==0)throw Error('Không biên dịch được hợp đồng.')
  verifyInput()
  if(fs.existsSync(FILE)&&!args.includes('--new')&&savedKey()){say('Dùng hợp đồng đã triển khai trong '+FILE+' (thêm --new để triển khai mới).');openBrowser(await startApp(JSON.parse(fs.readFileSync(FILE,'utf8')),savedKey()));return}
