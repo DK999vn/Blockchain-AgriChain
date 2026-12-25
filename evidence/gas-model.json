@@ -1,0 +1,101 @@
+{
+ "deploy": {
+  "local": 4221428,
+  "fresh": 26,
+  "changed": 0,
+  "cleared": 0,
+  "recalculated": 28244246,
+  "sepolia": 28246858,
+  "rest": 2612
+ },
+ "register": {
+  "local": 294507,
+  "fresh": 11,
+  "changed": 0,
+  "cleared": 0,
+  "recalculated": 1261627,
+  "sepolia": 1435881,
+  "rest": 174254
+ },
+ "approveQuality": {
+  "local": 42664,
+  "fresh": 0,
+  "changed": 1,
+  "cleared": 0,
+  "recalculated": 49764,
+  "sepolia": 266290,
+  "rest": 216526
+ },
+ "initiateHandover": {
+  "local": 116925,
+  "fresh": 3,
+  "changed": 0,
+  "cleared": 0,
+  "recalculated": 380685,
+  "sepolia": 554335,
+  "rest": 173650
+ },
+ "confirmHandover": {
+  "local": 51019,
+  "fresh": 0,
+  "changed": 3,
+  "cleared": 2,
+  "recalculated": 58687,
+  "sepolia": 275488,
+  "rest": 216801
+ },
+ "measure": {
+  "local": 42602,
+  "fresh": 0,
+  "changed": 1,
+  "cleared": 0,
+  "recalculated": 49702,
+  "sepolia": 223249,
+  "rest": 173547
+ },
+ "initiateHandover2": {
+  "local": 117124,
+  "fresh": 3,
+  "changed": 0,
+  "cleared": 0,
+  "recalculated": 380884,
+  "sepolia": 554522,
+  "rest": 173638
+ },
+ "confirmHandover2": {
+  "local": 53875,
+  "fresh": 0,
+  "changed": 4,
+  "cleared": 2,
+  "recalculated": 68643,
+  "sepolia": 285544,
+  "rest": 216901
+ },
+ "measure2": {
+  "local": 42642,
+  "fresh": 0,
+  "changed": 1,
+  "cleared": 0,
+  "recalculated": 49742,
+  "sepolia": 223289,
+  "rest": 173547
+ },
+ "sell": {
+  "local": 44501,
+  "fresh": 0,
+  "changed": 1,
+  "cleared": 0,
+  "recalculated": 51601,
+  "sepolia": 225103,
+  "rest": 173502
+ },
+ "recallBatch": {
+  "local": 49987,
+  "fresh": 0,
+  "changed": 1,
+  "cleared": 0,
+  "recalculated": 57087,
+  "sepolia": 230595,
+  "rest": 173508
+ }
+}

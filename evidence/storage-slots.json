@@ -1,34 +1,68 @@
 {
  "deploy": [
   4221428,
-  26
+  26,
+  0,
+  0
  ],
  "register": [
   294507,
-  11
+  11,
+  0,
+  0
  ],
  "approveQuality": [
   42664,
+  0,
+  1,
   0
  ],
  "initiateHandover": [
   116925,
-  3
+  3,
+  0,
+  0
  ],
  "confirmHandover": [
   51019,
-  0
+  0,
+  3,
+  2
  ],
  "measure": [
   42602,
+  0,
+  1,
+  0
+ ],
+ "initiateHandover2": [
+  117124,
+  3,
+  0,
+  0
+ ],
+ "confirmHandover2": [
+  53875,
+  0,
+  4,
+  2
+ ],
+ "measure2": [
+  42642,
+  0,
+  1,
   0
  ],
  "sell": [
   44501,
+  0,
+  1,
   0
  ],
  "recallBatch": [
   49987,
+  0,
+  1,
   0
  ]
 }

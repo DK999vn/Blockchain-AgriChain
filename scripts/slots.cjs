@@ -1,5 +1,5 @@
-// Counts the new storage slots each AgriChain function fills, with a transaction trace on the in-process Hardhat network.
-// Usage: npx hardhat run scripts/slots.cjs   Output: evidence/storage-slots.json, { function: [gas, new slots] }
+// Counts the storage slots each AgriChain function fills or changes, with a transaction trace on the in-process Hardhat network.
+// Usage: npx hardhat run scripts/slots.cjs   Output: evidence/storage-slots.json, { function: [gas, new slots, changed slots, cleared slots] }
 const {ethers}=require('hardhat')
 const fs=require('node:fs')
 async function main(){
@@ -7,8 +7,13 @@ async function main(){
  const add=async(name,pending)=>{
   const rc=await (await pending).wait()
   const trace=await ethers.provider.send('debug_traceTransaction',[rc.hash,{disableMemory:true}])
-  // An SSTORE costs at least 20,000 gas only when it turns a zero slot into a non-zero one.
-  if(!out[name])out[name]=[Number(rc.gasUsed),trace.structLogs.filter(l=>l.op==='SSTORE'&&l.gasCost>=20000).length]
+  const writes=trace.structLogs.filter(l=>l.op==='SSTORE')
+  // Gas of an SSTORE before the Glamsterdam upgrade: 20,000 or more fills an empty slot, 2,900 or 5,000 changes a used one.
+  const fresh=writes.filter(l=>l.gasCost>=20000).length,changed=writes.filter(l=>l.gasCost>=2900&&l.gasCost<20000).length
+  // A cleared slot earns a refund. The new value is the second item from the top of the stack.
+  const cleared=writes.filter(l=>l.gasCost>=2900&&BigInt('0x'+l.stack.at(-2).replace(/^0x/,''))===0n).length
+  const key=out[name]?name+'2':name
+  out[key]=[Number(rc.gasUsed),fresh,changed,cleared]
  }
  const b=await ethers.deployContract('AgriChain',[p.address,c.address,r.address,a.address])
  await add('deploy',b.deploymentTransaction())
